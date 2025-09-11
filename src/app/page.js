@@ -68,7 +68,7 @@ export default function Home() {
           <div className={styles.introGrid} style={{gridTemplateColumns: '1fr 300px'}}>
             <div className={styles.introContent}>
               <h2>PRICKLY PEAR OIL ANTI-AGING SERUM</h2>
-              <p>Our concentrated serum features pure prickly pear oil - one of nature's most expensive and effective anti-aging ingredients. Each drop contains powerful compounds that regenerate skin cells and restore youthful radiance.</p>
+              <p>Our concentrated serum features pure prickly pear oil - one of nature&apos;s most expensive and effective anti-aging ingredients. Each drop contains powerful compounds that regenerate skin cells and restore youthful radiance.</p>
               <ul className={styles.benefitsList}>
                 <li>100% pure prickly pear oil concentrate</li>
                 <li>Reduces fine lines and wrinkles</li>
@@ -118,8 +118,8 @@ export default function Home() {
       <section className={styles.about}>
         <div className="container">
           <div className={styles.aboutContent}>
-            <h2>We're really into Skin</h2>
-            <p>Discover the Pub Thera difference in skincare</p>
+            <h2>We&apos;re really into Skin</h2>
+            <p>Discover the world&apos;s most precious skincare ingredient</p>
             <a href="#about" className="btn btn-primary">SEE THE PUB THERA DIFFERENCE</a>
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function Home() {
           <div className={styles.ceramidesContent}>
             <div className={styles.ceramidesText}>
               <h3>Pub Thera contains 3 essential ceramides</h3>
-              <p>to help restore your skin's natural barrier, helping to lock in moisture and seal out impurities.</p>
+              <p>to help restore your skin&apos;s natural barrier, helping to lock in moisture and seal out impurities.</p>
             </div>
           </div>
           <a href="#ceramides" className="btn btn-primary">SEE THE CERAMIDES DIFFERENCE</a>

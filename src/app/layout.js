@@ -2,6 +2,7 @@
 
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from 'next/link';
 import Image from "next/image";
 import styles from "./page.module.css";
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
@@ -47,7 +48,7 @@ function LayoutContent({ children }) {
               <h1>Pub Thera</h1>
             </div>
             <div className={styles.navMenu}>
-              <a href="/">{content[language].nav.home}</a>
+              <Link href="/">{content[language].nav.home}</Link>
               <a href="/about">{content[language].nav.about}</a>
               <div className={`${styles.navItem} ${activeDropdown === 'products' ? styles.active : ''}`} onClick={() => toggleDropdown('products')}>
                 <a href="/products" onClick={(e) => e.preventDefault()}>{content[language].nav.products}</a>
@@ -112,7 +113,7 @@ function LayoutContent({ children }) {
             <div className={styles.footerSection}>
               <div className={styles.footerLogo}>
                 <h3>Pub Thera</h3>
-                <p>Premium skincare with ultra-rare prickly pear oil. Experience the luxury of nature's most precious ingredients.</p>
+                <p>Premium skincare with ultra-rare prickly pear oil. Experience the luxury of nature&apos;s most precious ingredients.</p>
               </div>
             </div>
             <div className={styles.footerSection}>

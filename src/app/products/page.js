@@ -138,7 +138,7 @@ export default function Products() {
           <div className={styles.reasonsGrid}>
             <div className={styles.reason}>
               <h3>🌵 Ultra-Rare Ingredient</h3>
-              <p>Our prickly pear oil is one of the world's most expensive skincare ingredients at 100,000 EGP per liter raw.</p>
+              <p>Experience the world&apos;s most precious skincare ingredient</p>
             </div>
             <div className={styles.reason}>
               <h3>💎 Premium Quality</h3>
