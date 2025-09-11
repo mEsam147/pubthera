@@ -1,0 +1,18 @@
+<svg width="120" height="160" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Moisturizer Bottle -->
+  <rect x="25" y="40" width="70" height="100" rx="8" fill="#E03C31" stroke="#000" stroke-width="2"/>
+  <rect x="30" y="45" width="60" height="90" rx="5" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Pump/Cap -->
+  <rect x="45" y="20" width="30" height="25" rx="4" fill="#C8C9C7" stroke="#000" stroke-width="1"/>
+  <rect x="55" y="15" width="10" height="10" rx="2" fill="#000"/>
+  
+  <!-- Label -->
+  <rect x="35" y="60" width="50" height="30" rx="2" fill="#ffffff" stroke="#E03C31" stroke-width="1"/>
+  <text x="60" y="72" text-anchor="middle" font-family="Arial" font-size="8" fill="#E03C31" font-weight="bold">PUB</text>
+  <text x="60" y="82" text-anchor="middle" font-family="Arial" font-size="8" fill="#E03C31" font-weight="bold">THERA</text>
+  
+  <!-- Decorative elements -->
+  <circle cx="40" cy="110" r="3" fill="#E03C31" opacity="0.3"/>
+  <circle cx="80" cy="120" r="2" fill="#E03C31" opacity="0.3"/>
+</svg>

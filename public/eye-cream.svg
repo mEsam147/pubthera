@@ -1,0 +1,21 @@
+<svg width="120" height="160" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Eye Cream Jar -->
+  <ellipse cx="60" cy="140" rx="30" ry="8" fill="#C8C9C7" opacity="0.5"/>
+  <ellipse cx="60" cy="90" rx="35" ry="50" fill="#E03C31" stroke="#000" stroke-width="2"/>
+  <ellipse cx="60" cy="85" rx="30" ry="45" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Lid -->
+  <ellipse cx="60" cy="45" rx="32" ry="8" fill="#C8C9C7" stroke="#000" stroke-width="1"/>
+  <ellipse cx="60" cy="40" rx="25" ry="6" fill="#000"/>
+  
+  <!-- Label -->
+  <ellipse cx="60" cy="90" rx="22" ry="15" fill="#ffffff" stroke="#E03C31" stroke-width="1"/>
+  <text x="60" y="87" text-anchor="middle" font-family="Arial" font-size="6" fill="#E03C31" font-weight="bold">EYE</text>
+  <text x="60" y="95" text-anchor="middle" font-family="Arial" font-size="6" fill="#E03C31" font-weight="bold">CARE</text>
+  
+  <!-- Sparkles -->
+  <path d="M25 60 L27 62 L25 64 L23 62 Z" fill="#E03C31" opacity="0.6"/>
+  <path d="M95 70 L97 72 L95 74 L93 72 Z" fill="#E03C31" opacity="0.6"/>
+  <circle cx="30" cy="100" r="1" fill="#E03C31" opacity="0.6"/>
+  <circle cx="90" cy="110" r="1" fill="#E03C31" opacity="0.6"/>
+</svg>

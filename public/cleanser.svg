@@ -1,0 +1,21 @@
+<svg width="120" height="160" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cleanser Tube -->
+  <ellipse cx="60" cy="140" rx="25" ry="8" fill="#C8C9C7" opacity="0.5"/>
+  <rect x="35" y="30" width="50" height="110" rx="25" fill="#E03C31" stroke="#000" stroke-width="2"/>
+  <rect x="40" y="35" width="40" height="100" rx="20" fill="#ffffff" opacity="0.9"/>
+  
+  <!-- Cap -->
+  <rect x="50" y="15" width="20" height="20" rx="10" fill="#C8C9C7" stroke="#000" stroke-width="1"/>
+  <rect x="55" y="10" width="10" height="10" rx="5" fill="#000"/>
+  
+  <!-- Label -->
+  <rect x="42" y="60" width="36" height="25" rx="2" fill="#ffffff" stroke="#E03C31" stroke-width="1"/>
+  <text x="60" y="70" text-anchor="middle" font-family="Arial" font-size="7" fill="#E03C31" font-weight="bold">FACIAL</text>
+  <text x="60" y="80" text-anchor="middle" font-family="Arial" font-size="7" fill="#E03C31" font-weight="bold">CLEANSER</text>
+  
+  <!-- Foam bubbles -->
+  <circle cx="25" cy="50" r="4" fill="#ffffff" opacity="0.8"/>
+  <circle cx="95" cy="60" r="3" fill="#ffffff" opacity="0.8"/>
+  <circle cx="20" cy="70" r="2" fill="#ffffff" opacity="0.8"/>
+  <circle cx="100" cy="80" r="2" fill="#ffffff" opacity="0.8"/>
+</svg>
