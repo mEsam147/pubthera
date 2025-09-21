@@ -3,6 +3,7 @@
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCart } from '../../contexts/CartContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import styles from './product.module.css';
@@ -161,8 +162,8 @@ export default function ProductDetail() {
       <div className="container">
         {/* Breadcrumb */}
         <nav className={styles.breadcrumb}>
-          <a href="/">{content[language].productDetail.breadcrumb.home}</a> / 
-          <a href="/products">{content[language].productDetail.breadcrumb.products}</a> / 
+          <Link href="/">{content[language].productDetail.breadcrumb.home}</Link> / 
+          <Link href="/products">{content[language].productDetail.breadcrumb.products}</Link> / 
           <span>{language === 'ar' ? product.nameAr : product.name}</span>
         </nav>
 

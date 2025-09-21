@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./products.module.css";
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
@@ -166,7 +167,7 @@ export default function Products() {
                   >
                     {content[language].products.products.cleanser.addToCart}
                   </button>
-                  <a href="/product/cleanser-1" className="btn btn-secondary">{content[language].products.products.cleanser.moreDetails}</a>
+                  <Link href="/product/cleanser-1" className="btn btn-secondary">{content[language].products.products.cleanser.moreDetails}</Link>
                 </div>
               </div>
             </div>
@@ -205,7 +206,7 @@ export default function Products() {
                   >
                     {content[language].products.products.serum.addToCart}
                   </button>
-                  <a href="/product/serum-1" className="btn btn-secondary">{content[language].products.products.serum.moreDetails}</a>
+                  <Link href="/product/serum-1" className="btn btn-secondary">{content[language].products.products.serum.moreDetails}</Link>
                 </div>
               </div>
             </div>
@@ -244,7 +245,7 @@ export default function Products() {
                   >
                     {content[language].products.products.moisturizer.addToCart}
                   </button>
-                  <a href="/product/moisturizer-1" className="btn btn-secondary">{content[language].products.products.moisturizer.moreDetails}</a>
+                  <Link href="/product/moisturizer-1" className="btn btn-secondary">{content[language].products.products.moisturizer.moreDetails}</Link>
                 </div>
               </div>
             </div>
