@@ -1,0 +1,496 @@
+.productDetail {
+  min-height: 100vh;
+  background: white;
+  padding: 2rem 0;
+  --primary-color: #E03C31;
+  --secondary-color: #C8C9C7;
+  --accent-color: #000000;
+  --white: #ffffff;
+  --light-gray: #f5f5f5;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --text-color: #555555;
+}
+
+/* Not Found */
+.notFound {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.notFound h1 {
+  color: var(--accent-color);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.notFound p {
+  color: var(--text-color);
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.breadcrumb a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-color);
+}
+
+.breadcrumb span {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* Product Layout */
+.productLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+.productImageSection {
+  position: relative;
+}
+
+.mainImage {
+  background: var(--light-gray);
+  border-radius: 20px;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.mainImage img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+.productBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--primary-color);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Product Info */
+.productInfo h1 {
+  color: var(--accent-color);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.currentPrice {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.codBadge {
+  background: #28a745;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.shortDescription {
+  margin-bottom: 2rem;
+}
+
+.shortDescription p {
+  color: var(--text-color);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Purchase Section */
+.purchaseSection {
+  background: var(--light-gray);
+  padding: 2rem;
+  border-radius: 15px;
+  margin-bottom: 2rem;
+}
+
+.quantitySelector {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.quantitySelector label {
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quantityBtn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: background 0.3s ease;
+}
+
+.quantityBtn:hover {
+  background: #c02d24;
+}
+
+.quantityBtn:focus,
+.quantityBtn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.quantity {
+  font-weight: bold;
+  font-size: 1.2rem;
+  min-width: 40px;
+  text-align: center;
+  color: var(--accent-color);
+}
+
+.addToCartBtn {
+  width: 100%;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.addToCartBtn:hover {
+  background: #c02d24;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(224, 60, 49, 0.3);
+}
+
+.addToCartBtn:focus,
+.addToCartBtn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Key Features */
+.keyFeatures {
+  background: var(--white);
+  border: 2px solid var(--light-gray);
+  border-radius: 15px;
+  padding: 2rem;
+}
+
+.keyFeatures h3 {
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.keyFeatures ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.keyFeatures li {
+  color: var(--text-color);
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+  padding-left: 0.5rem;
+}
+
+/* Product Tabs */
+.productTabs {
+  margin-bottom: 4rem;
+}
+
+.tabHeaders {
+  display: flex;
+  border-bottom: 2px solid var(--light-gray);
+  margin-bottom: 2rem;
+}
+
+.tabHeader {
+  background: none;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+}
+
+.tabHeader:hover {
+  color: var(--primary-color);
+}
+
+.tabHeader.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.tabHeader:focus,
+.tabHeader:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.tabContent {
+  background: var(--light-gray);
+  padding: 2rem;
+  border-radius: 15px;
+}
+
+.tabPane h3 {
+  color: var(--accent-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.tabPane p {
+  color: var(--text-color);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.ingredientsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ingredientsList li {
+  background: var(--white);
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 1rem;
+  border-left: 4px solid var(--primary-color);
+}
+
+/* Related Products */
+.relatedProducts {
+  margin-top: 4rem;
+}
+
+.relatedProducts h2 {
+  color: var(--accent-color);
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.relatedCard {
+  background: var(--light-gray);
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.relatedCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.relatedCard img {
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.relatedCard h4 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.relatedCard p {
+  color: var(--text-color);
+  font-weight: bold;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .productLayout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .productInfo h1 {
+    font-size: 2rem;
+  }
+  
+  .currentPrice {
+    font-size: 1.5rem;
+  }
+  
+  .price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .tabHeaders {
+    flex-direction: column;
+  }
+  
+  .tabHeader {
+    text-align: left;
+    padding: 1rem;
+  }
+  
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .purchaseSection {
+    padding: 1.5rem;
+  }
+  
+  .quantitySelector {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .productDetail {
+    padding: 1rem 0;
+  }
+  
+  .mainImage {
+    padding: 2rem;
+  }
+  
+  .productInfo h1 {
+    font-size: 1.8rem;
+  }
+  
+  .tabContent {
+    padding: 1.5rem;
+  }
+  
+  .keyFeatures {
+    padding: 1.5rem;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] .productDetail {
+  direction: rtl;
+}
+
+[dir="rtl"] .breadcrumb {
+  text-align: right;
+}
+
+[dir="rtl"] .productLayout {
+  direction: rtl;
+}
+
+[dir="rtl"] .productBadge {
+  left: 1rem;
+  right: auto;
+}
+
+[dir="rtl"] .price {
+  direction: rtl;
+}
+
+[dir="rtl"] .quantitySelector {
+  direction: rtl;
+}
+
+[dir="rtl"] .tabHeaders {
+  direction: rtl;
+}
+
+[dir="rtl"] .tabHeader {
+  text-align: center;
+}
+
+[dir="rtl"] .keyFeatures li {
+  padding-right: 0.5rem;
+  padding-left: 0;
+  text-align: right;
+}
+
+[dir="rtl"] .ingredientsList li {
+  border-right: 4px solid var(--primary-color);
+  border-left: none;
+  text-align: right;
+}
+
+[dir="rtl"] .relatedProducts {
+  direction: rtl;
+}
+
+[dir="rtl"] .relatedCard {
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .tabHeader {
+    text-align: center;
+  }
+  
+  [dir="rtl"] .quantitySelector {
+    align-items: center;
+  }
+}

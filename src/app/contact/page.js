@@ -51,12 +51,12 @@ export default function Contact() {
       <section className={styles.contactForm}>
         <div className="container">
           <div className={styles.formGrid}>
-            <div className={styles.formContent}>
-              <h2>{content[language].contact.form.title}</h2>
-              <p>{content[language].contact.form.description}</p>
-            </div>
-            
+
             <form className={styles.form}>
+              <div className={styles.formContent}>
+                <h2>{content[language].contact.form.title}</h2>
+                <p>{content[language].contact.form.description}</p>
+              </div>
               <div className={styles.formRow}>
                 <input type="text" placeholder={content[language].contact.form.namePlaceholder} required />
                 <input type="email" placeholder={content[language].contact.form.emailPlaceholder} required />
@@ -65,7 +65,7 @@ export default function Contact() {
               <textarea placeholder={content[language].contact.form.messagePlaceholder} rows="5" required></textarea>
               <button type="submit" className="btn btn-primary">{content[language].contact.form.sendButton}</button>
             </form>
-            
+
             <div className={styles.contactInfo}>
               <h3>{content[language].contact.info.getInTouch}</h3>
               <div className={styles.infoItem}>
@@ -74,21 +74,21 @@ export default function Contact() {
                   <span key={index}>{line}<br /></span>
                 ))}</p>
               </div>
-              
+
               <div className={styles.infoItem}>
                 <strong>{content[language].contact.info.responseTime}:</strong>
                 <p>{content[language].contact.info.responseTimeText.split('\n').map((line, index) => (
                   <span key={index}>{line}<br /></span>
                 ))}</p>
               </div>
-              
+
               <div className={styles.infoItem}>
                 <strong>{content[language].contact.info.paymentOptions}:</strong>
                 <p>{content[language].contact.info.paymentOptionsText.split('\n').map((line, index) => (
                   <span key={index}>{line}<br /></span>
                 ))}</p>
               </div>
-              
+
               <div className={styles.infoItem}>
                 <strong>{content[language].contact.info.shippingAreas}:</strong>
                 <p>{content[language].contact.info.shippingAreasText.split('\n').map((line, index) => (

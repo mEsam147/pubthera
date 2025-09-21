@@ -147,15 +147,15 @@ export default function Blogs() {
                 <Image src="/serum.svg" alt="Expert Tips" width={300} height={200} />
               </div>
               <div className={styles.cardContent}>
-                <span className={styles.category}>Expert Tips</span>
-                <h3>Dermatologist-Approved Tips for Using Prickly Pear Oil</h3>
-                <p>Get professional advice from dermatologists on how to maximize the benefits of prickly pear oil in your skincare routine.</p>
+                <span className={styles.category}>{content[language].blogs.articles.categories.expert}</span>
+                <h3>{content[language].blogs.articles.posts.expert.title}</h3>
+                <p>{content[language].blogs.articles.posts.expert.excerpt}</p>
                 <div className={styles.cardMeta}>
-                  <span>5 min read</span>
+                  <span>{content[language].blogs.articles.posts.expert.readTime}</span>
                   <span>•</span>
-                  <span>Sep 2024</span>
+                  <span>{content[language].blogs.articles.posts.expert.date}</span>
                 </div>
-                <a href="#article-6" className="btn btn-secondary">Read More</a>
+                <a href="#article-6" className="btn btn-secondary">{content[language].blogs.articles.readMore}</a>
               </div>
             </article>
 
@@ -167,16 +167,16 @@ export default function Blogs() {
       <section className={styles.newsletter}>
         <div className="container">
           <div className={styles.newsletterContent}>
-            <h2>Stay Updated with Pub Thera</h2>
-            <p>Subscribe to our newsletter for the latest skincare tips, product updates, and exclusive offers on our premium prickly pear oil collection.</p>
+            <h2>{content[language].blogs.newsletter.title}</h2>
+            <p>{content[language].blogs.newsletter.description}</p>
             <form className={styles.newsletterForm}>
-              <input type="email" placeholder="Enter your email address" required />
-              <button type="submit" className="btn btn-primary">Subscribe</button>
+              <input type="email" placeholder={content[language].blogs.newsletter.placeholder} required />
+              <button type="submit" className="btn btn-primary">{content[language].blogs.newsletter.subscribe}</button>
             </form>
             <p className={styles.newsletterNote}>
-              🌵 Get exclusive access to new articles about prickly pear oil benefits<br />
-              💎 Be the first to know about new premium products<br />
-              📱 Receive skincare tips directly to your inbox
+              {content[language].blogs.newsletter.benefits.map((benefit, index) => (
+                <span key={index}>{benefit}<br /></span>
+              ))}
             </p>
           </div>
         </div>

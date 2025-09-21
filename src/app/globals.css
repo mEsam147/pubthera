@@ -1,14 +1,14 @@
 html {
   --background: #ffffff;
   --foreground: #171717;
-  --primary-color: #E03C31; /* Red */
-  --secondary-color: #C8C9C7; /* Light Gray */
-  --accent-color: #000000; /* Black */
-  --white: #ffffff;
-  --light-gray: #f5f5f5;
-  --text-dark: #333333;
-  --text-light: #666666;
-  --text-color: #555555;
+  --primary-color: #E03C31; /* Brand Primary Red */
+  --secondary-color: #C8C9C7; /* Brand Secondary Gray */
+  --accent-color: #000000; /* Brand Accent Black */
+  --white: #ffffff; /* Brand White */
+  --light-gray: #f5f5f5; /* Brand Light Gray */
+  --text-dark: #333333; /* Brand Text Dark */
+  --text-light: #666666; /* Brand Text Light */
+  --text-color: #555555; /* Brand Text Color */
   --font-geist-sans: Arial, Helvetica, sans-serif;
 }
 
@@ -32,10 +32,178 @@ body {
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* Arabic Font Support */
+[dir="rtl"] {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-weight: 700;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] div {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .container {
+  direction: rtl;
+}
+
+/* RTL Navigation */
+[dir="rtl"] .nav {
+  direction: rtl;
+}
+
+[dir="rtl"] .navMenu {
+  flex-direction: row-reverse;
+  gap: 2rem;
+}
+
+[dir="rtl"] .navMenu a {
+  text-align: right;
+}
+
+[dir="rtl"] .languageSwitcher {
+  order: -1;
+  margin-right: auto;
+  margin-left: 0;
+}
+
+/* RTL Content */
+[dir="rtl"] .heroGrid {
+  direction: rtl;
+}
+
+[dir="rtl"] .heroContent {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .premiumBadge {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .introGrid {
+  direction: rtl;
+}
+
+[dir="rtl"] .footerContent {
+  direction: rtl;
+}
+
+/* RTL Buttons and Links */
+[dir="rtl"] .heroButtons {
+  justify-content: flex-start;
+  direction: rtl;
+}
+
+[dir="rtl"] .btn {
+  margin-left: 1rem;
+  margin-right: 0;
+}
+
+[dir="rtl"] .btn:first-child {
+  margin-left: 0;
+}
+
+/* RTL Lists */
+[dir="rtl"] ul,
+[dir="rtl"] ol {
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
+[dir="rtl"] li::before {
+  right: -1.5rem;
+  left: auto;
+}
+
+/* RTL Icons and Arrows */
+[dir="rtl"] .footerSection a::before {
+  content: '←';
+  right: 0;
+  left: auto;
+}
+
+[dir="rtl"] .footerSection a {
+  padding-right: 20px;
+  padding-left: 0;
+}
+
+/* RTL Flexbox adjustments */
+[dir="rtl"] .companyInfo {
+  direction: rtl;
+}
+
+[dir="rtl"] .valuesGrid {
+  direction: rtl;
+}
+
+[dir="rtl"] .ingredientsGrid {
+  direction: rtl;
+}
+
+[dir="rtl"] .categoryGrid {
+  direction: rtl;
+}
+
+.container {
+  width: 100%;
+  padding: 0 2rem;
+}
+
+/* Main Layout Padding */
+main {
+  padding: 0;
+}
+
+/* Section Spacing */
+section {
+  position: relative;
+}
+
+section:not(.hero) {
+  padding: 4rem 0;
+}
+
+section:first-child {
+  padding-top: 0;
+}
+
+/* Responsive Container */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
 body {
-  color: var(--text-dark);
-  background: var(--white);
+  color: #333333;
+  background: white;
   line-height: 1.6;
+  margin: 0;
+  padding: 0;
 }
 
 a {
@@ -43,15 +211,11 @@ a {
   text-decoration: none;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
+/* Button Styles */
 .btn {
   display: inline-block;
-  padding: 12px 24px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
   border-radius: 6px;
   font-weight: 600;
   text-align: center;
@@ -77,6 +241,38 @@ a {
 
 .btn-secondary:hover {
   background-color: #b0b1af;
+}
+
+/* Remove ALL focus effects completely */
+*:focus,
+*:focus-visible,
+*:active,
+.btn:focus,
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus,
+div:focus,
+span:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Ensure no focus rings anywhere */
+* {
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-focus-ring-color: transparent !important;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (prefers-color-scheme: dark) {

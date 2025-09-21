@@ -6,7 +6,9 @@ import Link from 'next/link';
 import Image from "next/image";
 import styles from "./page.module.css";
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
+import { CartProvider } from './contexts/CartContext';
 import { useState, useEffect } from 'react';
+import { useCart } from './contexts/CartContext';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,8 +21,10 @@ const geistMono = Geist_Mono({
 });
 
 function LayoutContent({ children }) {
-  const { language, toggleLanguage, content } = useLanguage();
+  const { language, content, toggleLanguage } = useLanguage();
+  const { getCartItemsCount } = useCart();
   const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleDropdown = (dropdownName) => {
     setActiveDropdown(activeDropdown === dropdownName ? null : dropdownName);
@@ -45,41 +49,52 @@ function LayoutContent({ children }) {
         <div className="container">
           <nav className={styles.nav}>
             <div className={styles.logo}>
-              <h1>Pub Thera</h1>
+              <h1>
+                <span style={{color: '#000000'}}>Pub</span>
+                <span style={{color: '#E03C31'}}>Thera</span>
+              </h1>
+              <div className={styles.slogan}>
+                <span style={{color: '#E03C31'}}>CaringFor</span>
+                <span style={{color: '#000000'}}>Public</span>
+              </div>
             </div>
             <div className={styles.navMenu}>
               <Link href="/">{content[language].nav.home}</Link>
               <a href="/about">{content[language].nav.about}</a>
-              <div className={`${styles.navItem} ${activeDropdown === 'products' ? styles.active : ''}`} onClick={() => toggleDropdown('products')}>
-                <a href="/products" onClick={(e) => e.preventDefault()}>{content[language].nav.products}</a>
-                <div className={styles.dropdown}>
-                  <div className={styles.dropdownContent}>
-                    <div className={styles.dropdownColumn}>
-                      <h4>By Category</h4>
-                      <a href="/products#cleansers">Prickly Pear Cleanser</a>
-                      <a href="/products#serums">Anti-Aging Serum</a>
-                      <a href="/products#moisturizers">Luxury Moisturizer</a>
-                      <a href="/products">All Products</a>
-                    </div>
-                    <div className={styles.dropdownColumn}>
-                      <h4>By Skin Type</h4>
-                      <a href="/products#normal">Normal Skin</a>
-                      <a href="/products#dry">Dry Skin</a>
-                      <a href="/products#oily">Oily Skin</a>
-                      <a href="/products#sensitive">Sensitive Skin</a>
-                    </div>
-                    <div className={styles.dropdownColumn}>
-                      <h4>Key Benefits</h4>
-                      <a href="/blogs#anti-aging">Anti-Aging</a>
-                      <a href="/blogs#hydration">Deep Hydration</a>
-                      <a href="/blogs#regeneration">Skin Regeneration</a>
-                      <a href="/products">Premium Care</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <Link href="/products">{content[language].nav.products}</Link>
               <a href="/contact">{content[language].nav.contact}</a>
-              <a href="/blogs">{content[language].nav.blogs}</a>
+              <Link href="/cart" className={styles.cartLink}>
+                🛒 <span className={styles.cartCount}>{getCartItemsCount()}</span>
+              </Link>
+              <div className={styles.languageSwitcher}>
+                <span className={styles.activeLanguage}>{language === 'en' ? 'EN' : 'AR'}</span>
+                <span className={styles.separator}>|</span>
+                <button onClick={toggleLanguage} className={styles.inactiveLanguage}>
+                  {language === 'en' ? 'AR' : 'EN'}
+                </button>
+              </div>
+            </div>
+            
+            {/* Mobile Menu Button */}
+            <button 
+              className={styles.mobileMenuBtn}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+            
+            {/* Mobile Menu */}
+            <div className={`${styles.mobileMenu} ${mobileMenuOpen ? styles.mobileMenuOpen : ''}`}>
+              <Link href="/" onClick={() => setMobileMenuOpen(false)}>{content[language].nav.home}</Link>
+              <a href="/about" onClick={() => setMobileMenuOpen(false)}>{content[language].nav.about}</a>
+              <Link href="/products" onClick={() => setMobileMenuOpen(false)}>{content[language].nav.products}</Link>
+              <a href="/contact" onClick={() => setMobileMenuOpen(false)}>{content[language].nav.contact}</a>
+              <a href="/blogs" onClick={() => setMobileMenuOpen(false)}>{content[language].nav.blogs}</a>
+              <Link href="/cart" onClick={() => setMobileMenuOpen(false)} className={styles.cartLink}>
+                🛒 <span className={styles.cartCount}>{getCartItemsCount()}</span>
+              </Link>
               <div className={styles.languageSwitcher}>
                 <span className={styles.activeLanguage}>{language === 'en' ? 'EN' : 'AR'}</span>
                 <span className={styles.separator}>|</span>
@@ -112,20 +127,74 @@ function LayoutContent({ children }) {
           <div className={styles.footerContent}>
             <div className={styles.footerSection}>
               <div className={styles.footerLogo}>
-                <h3>Pub Thera</h3>
-                <p>Premium skincare with ultra-rare prickly pear oil. Experience the luxury of nature&apos;s most precious ingredients.</p>
+                <h3 style={{borderBottom: '2px solid #E03C31', paddingBottom: '0.5rem', marginBottom: '1rem'}}>
+                  <span style={{color: '#E03C31'}}>Pub</span>
+                  <span style={{color: '#ffffff'}}>Thera</span>
+                </h3>
+                <div style={{fontSize: '1rem', marginBottom: '1.5rem', fontWeight: '500'}}>
+                  <span style={{color: '#E03C31'}}>{content[language].footer.companyInfo.tagline.part1}</span>
+                  <span style={{color: '#ffffff'}}>{content[language].footer.companyInfo.tagline.part2}</span>
+                </div>
+                <p>{content[language].footer.companyInfo.description}</p>
+                <div style={{marginTop: '2rem'}}>
+                  <div style={{color: '#E03C31', fontWeight: 'bold', marginBottom: '0.5rem'}}>{content[language].footer.companyInfo.highlight}</div>
+                  <div style={{color: '#ccc', fontSize: '0.9rem'}}>{content[language].footer.companyInfo.subtitle}</div>
+                </div>
+                <div className={styles.footerSocial}>
+                  <a href="https://wa.me/201234567890" target="_blank" rel="noopener noreferrer">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
+                    </svg>
+                  </a>
+                  <a href="tel:+201234567890">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                  </a>
+                  <a href="mailto:info@pubthera.com">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
+            
             <div className={styles.footerSection}>
               <h4>{content[language].footer.company}</h4>
               <a href="/about">{content[language].footer.aboutUs}</a>
+              <a href="/products">{content[language].footer.premiumCare}</a>
+              <a href="/contact">{content[language].footer.contactUs}</a>
+              <a href="/about#mission">{content[language].footer.ourMission}</a>
+            </div>
+            
+            <div className={styles.footerSection}>
+              <h4>{content[language].footer.products}</h4>
+              <a href="/products#serums">{content[language].footer.antiAgingSerums}</a>
+              <a href="/products#cleansers">{content[language].footer.luxuryCleanser}</a>
+              <a href="/products#moisturizers">{content[language].footer.premiumMoisturizers}</a>
+              <a href="/products">{content[language].footer.viewAllProducts}</a>
+            </div>
+            
+            <div className={styles.footerSection}>
+              <h4>{content[language].footer.resources}</h4>
               <a href="/blogs">{content[language].footer.blogs}</a>
               <a href="/blogs#benefits">{content[language].footer.benefits}</a>
-              <a href="/products">{content[language].footer.premiumCare}</a>
+              <a href="/blogs#skincare">{content[language].footer.skincareScience}</a>
+              <a href="/blogs#tips">{content[language].footer.beautyTips}</a>
             </div>
           </div>
+          
           <div className={styles.footerBottom}>
-            <p>{content[language].footer.copyright}</p>
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem'}}>
+              <p style={{margin: 0, color: '#ccc'}}>{content[language].footer.copyright}</p>
+              <div className={styles.footerBadges}>
+                <span>{content[language].footer.badges.premiumQuality}</span>
+                <span>{content[language].footer.badges.ministryCertified}</span>
+                <span>{content[language].footer.badges.cashOnDelivery}</span>
+                <span>{content[language].footer.badges.worldsMostExpensive}</span>
+              </div>
+            </div>
           </div>
         </div>
       </footer>
@@ -135,11 +204,43 @@ function LayoutContent({ children }) {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <LanguageProvider>
+      <CartProvider>
+        <LayoutWrapper>{children}</LayoutWrapper>
+      </CartProvider>
+    </LanguageProvider>
+  );
+}
+
+function LayoutWrapper({ children }) {
+  const { language } = useLanguage();
+  
+  return (
+    <html lang={language === 'ar' ? 'ar' : 'en'} dir={language === 'ar' ? 'rtl' : 'ltr'}>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={language === 'ar' ? 
+          "بب ثيرا - منتجات العناية الطبيعية بالبشرة بزيت التين الشوكي الأغلى في العالم. منتجات فاخرة معتمدة من وزارة الصحة." :
+          "PubThera - Premium natural skincare products featuring the world's most expensive prickly pear oil. Luxury certified products for exceptional skin care."
+        } />
+        <meta name="keywords" content={language === 'ar' ?
+          "زيت التين الشوكي, العناية بالبشرة, منتجات طبيعية, بب ثيرا, مستحضرات تجميل, العناية الفاخرة" :
+          "prickly pear oil, skincare, natural products, PubThera, cosmetics, luxury skincare, anti-aging"
+        } />
+        <meta name="author" content="PubThera" />
+        <meta property="og:title" content={language === 'ar' ? "بب ثيرا - العناية الفاخرة بالبشرة" : "PubThera - Premium Skincare"} />
+        <meta property="og:description" content={language === 'ar' ?
+          "اكتشف منتجات العناية الطبيعية بالبشرة بزيت التين الشوكي الأغلى في العالم" :
+          "Discover premium natural skincare products featuring the world's most expensive prickly pear oil"
+        } />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" href="/favicon.ico" />
+        <title>{language === 'ar' ? "بب ثيرا - العناية الفاخرة بالبشرة" : "PubThera - Premium Skincare"}</title>
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <LanguageProvider>
-          <LayoutContent>{children}</LayoutContent>
-        </LanguageProvider>
+        <LayoutContent>{children}</LayoutContent>
       </body>
     </html>
   );
