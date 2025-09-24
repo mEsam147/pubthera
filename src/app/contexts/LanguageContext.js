@@ -325,7 +325,7 @@ export const LanguageProvider = ({ children }) => {
             badge: "Best Seller",
             title: "Prickly Pear Oil Gentle Cleanser",
             description:
-              "Luxurious cleansing with the power of rare prickly pear oil. Gently removes impurities while nourishing your skin.",
+              "Luxurious cleansing with the power of rare prickly pear oil. Gently removes impurities ",
             price: "Premium Formula",
             features: {
               oil: "World's most expensive prickly pear oil",

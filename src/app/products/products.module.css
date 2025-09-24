@@ -904,7 +904,7 @@
   font-size: 1.1rem;
   line-height: 1.6;
   margin-bottom: 2rem;
-  text-align: right;
+  text-align: left;
   direction: rtl;
 }
 
@@ -956,7 +956,7 @@
   font-size: 1.1rem;
   line-height: 1.6;
   margin-bottom: 1.5rem;
-  text-align: center;
+  /* text-align: cen; */
 }
 
 .categoryList {
@@ -1374,5 +1374,27 @@
 
   .subFilterTitle h3 {
     font-size: 1rem;
+  }
+
+  .priceInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--light-gray);
+    border-radius: 10px;
+  }
+
+  .price {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 0.7rem;
+  }
+
+  .cod {
+    color: var(--text-light);
+    font-size: 0.6rem;
+    text-transform: uppercase;
   }
 }
