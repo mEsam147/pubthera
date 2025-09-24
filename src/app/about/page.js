@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
 import Image from "next/image";
 import styles from "./about.module.css";
-import { useLanguage } from '../contexts/LanguageContext';
+import { useLanguage } from "../contexts/LanguageContext";
 
 export default function About() {
   const { language, content } = useLanguage();
@@ -10,7 +10,10 @@ export default function About() {
   return (
     <>
       {/* Hero Section */}
-      <section className={styles.hero} style={{ paddingTop: '4rem', minHeight: '20vh' }}>
+      <section
+        className={styles.hero}
+        style={{ paddingTop: "4rem", minHeight: "20vh" }}
+      >
         <div className="container">
           <div className={styles.heroContent}>
             <h1>{content[language].about.hero.title}</h1>
@@ -44,7 +47,7 @@ export default function About() {
       </section>
 
       {/* Our Story Section */}
-      <section className={styles.story}>
+      {/* <section className={styles.story}>
         <div className="container">
           <div className={styles.storyContent}>
             <h2>{content[language].about.story.title}</h2>
@@ -54,7 +57,7 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Vision & Mission Section */}
       <section className={styles.visionMission}>
@@ -95,18 +98,22 @@ export default function About() {
               <div className={styles.categoryIcon}>🏥</div>
               <h3>{content[language].home.sections.healthcare.title}</h3>
               <ul className={styles.categoryList}>
-                {content[language].home.sections.healthcare.content.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
+                {content[language].home.sections.healthcare.content.map(
+                  (item, index) => (
+                    <li key={index}>{item}</li>
+                  )
+                )}
               </ul>
             </div>
             <div className={styles.categoryItem}>
               <div className={styles.categoryIcon}>🧴</div>
               <h3>{content[language].home.sections.skincare.title}</h3>
               <ul className={styles.categoryList}>
-                {content[language].home.sections.skincare.content.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
+                {content[language].home.sections.skincare.content.map(
+                  (item, index) => (
+                    <li key={index}>{item}</li>
+                  )
+                )}
               </ul>
             </div>
           </div>
@@ -120,19 +127,25 @@ export default function About() {
           <div className={styles.ingredientsGrid}>
             <div className={styles.ingredientItem}>
               <h3>{content[language].home.ingredients.pricklyPearOil.title}</h3>
-              <p className={styles.rarity}>{content[language].home.ingredients.pricklyPearOil.rarity}</p>
+              <p className={styles.rarity}>
+                {content[language].home.ingredients.pricklyPearOil.rarity}
+              </p>
               <ul className={styles.benefitsList}>
-                {content[language].home.ingredients.pricklyPearOil.benefits.map((benefit, index) => (
-                  <li key={index}>{benefit}</li>
-                ))}
+                {content[language].home.ingredients.pricklyPearOil.benefits.map(
+                  (benefit, index) => (
+                    <li key={index}>{benefit}</li>
+                  )
+                )}
               </ul>
             </div>
             <div className={styles.ingredientItem}>
               <h3>{content[language].home.ingredients.ceramides.title}</h3>
               <ul className={styles.benefitsList}>
-                {content[language].home.ingredients.ceramides.benefits.map((benefit, index) => (
-                  <li key={index}>{benefit}</li>
-                ))}
+                {content[language].home.ingredients.ceramides.benefits.map(
+                  (benefit, index) => (
+                    <li key={index}>{benefit}</li>
+                  )
+                )}
               </ul>
             </div>
           </div>
@@ -145,17 +158,32 @@ export default function About() {
           <h2>{content[language].about.products.title}</h2>
           <div className={styles.productsGrid}>
             <div className={styles.productCard}>
-              <Image src="/cleanser.svg" alt="Prickly Pear Cleanser" width={200} height={250} />
+              <Image
+                src="/cleanser.svg"
+                alt="Prickly Pear Cleanser"
+                width={200}
+                height={250}
+              />
               <h3>{content[language].about.products.cleanser.title}</h3>
               <p>{content[language].about.products.cleanser.description}</p>
             </div>
             <div className={styles.productCard}>
-              <Image src="/serum.svg" alt="Anti-Aging Serum" width={200} height={250} />
+              <Image
+                src="/serum.svg"
+                alt="Anti-Aging Serum"
+                width={200}
+                height={250}
+              />
               <h3>{content[language].about.products.serum.title}</h3>
               <p>{content[language].about.products.serum.description}</p>
             </div>
             <div className={styles.productCard}>
-              <Image src="/moisturizer.svg" alt="Luxury Moisturizer" width={200} height={250} />
+              <Image
+                src="/moisturizer.svg"
+                alt="Luxury Moisturizer"
+                width={200}
+                height={250}
+              />
               <h3>{content[language].about.products.moisturizer.title}</h3>
               <p>{content[language].about.products.moisturizer.description}</p>
             </div>
