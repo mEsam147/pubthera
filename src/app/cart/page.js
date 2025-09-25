@@ -98,7 +98,7 @@ export default function Cart() {
                       onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
                       className={styles.quantityBtn}
                     >
-                      +
+                      + 
                     </button>
                   </div>
                   <div className={styles.itemTotal}>
