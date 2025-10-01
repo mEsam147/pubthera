@@ -114,7 +114,7 @@ export default function Cart() {
       setPromoCode("");
     } else {
       setPromoError(
-        language === "ar" ? "كود الخصم غير صالح" : "Invalid promo code"
+        language === "ar" ? "كود الخصم غير صالح" : "Invalid promo-code"
       );
       setAppliedPromo(null);
     }
