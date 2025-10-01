@@ -12,10 +12,62 @@ export default function Products() {
   const { addToCart } = useCart();
   const [activeFilter, setActiveFilter] = useState("all");
   const [showSubFilters, setShowSubFilters] = useState(false);
+  const [quantities, setQuantities] = useState({});
+  const [wishlist, setWishlist] = useState({});
 
-  const handleAddToCart = (product) => {
-    addToCart(product);
+  // Products data array
+  const products = [
+    {
+      id: "cleanser-1",
+      category: "cleansers",
+      discount: "-18%",
+      image: "/cleanser.svg",
+      alt: "Prickly Pear Oil Cleanser",
+      oldPrice: "490.00 EGP",
+      price: 399,
+      priceDisplay: "399.00 EGP",
+      contentKey: "cleanser",
+    },
+    {
+      id: "serum-1",
+      category: "skincare",
+      discount: "-26%",
+      image: "/serum.svg",
+      alt: "Prickly Pear Oil Anti-Aging Serum",
+      oldPrice: "950.00 EGP",
+      price: 599,
+      priceDisplay: "699.00 EGP",
+      contentKey: "serum",
+    },
+    {
+      id: "moisturizer-1",
+      category: "moisturizers",
+      discount: "-32%",
+      image: "/moisturizer.svg",
+      alt: "Prickly Pear Oil Luxury Moisturizer",
+      oldPrice: "590.00 EGP",
+      price: 399,
+      priceDisplay: "399.00 EGP",
+      contentKey: "moisturizer",
+    },
+  ];
+
+  const handleAddToCart = (product, productId) => {
+    const quantity = quantities[productId] || 1;
+    addToCart({ ...product, quantity });
     alert(`تم إضافة ${product.name} إلى السلة!`);
+  };
+
+  const handleQuantityChange = (productId, delta) => {
+    setQuantities((prev) => {
+      const currentQty = prev[productId] || 1;
+      const newQty = Math.max(1, currentQty + delta);
+      return { ...prev, [productId]: newQty };
+    });
+  };
+
+  const toggleWishlist = (productId) => {
+    setWishlist((prev) => ({ ...prev, [productId]: !prev[productId] }));
   };
 
   // Close sub-filters when clicking outside
@@ -170,193 +222,105 @@ export default function Products() {
           </section>
 
           <div className={styles.productsGrid}>
-            {/* Product 1: Cleanser */}
-            <div
-              className={`${styles.productCard} ${styles.cleanser}`}
-              data-category="cleansers"
-            >
-              <div className={styles.productBadge}>
-                <span>{content[language].products.badges.new}</span>
-              </div>
-              <div className={styles.productImage}>
-                <Image
-                  src="/cleanser.svg"
-                  alt="Prickly Pear Oil Cleanser"
-                  width={250}
-                  height={300}
-                />
-              </div>
-              <div className={styles.productInfo}>
-                <h3>{content[language].products.products.cleanser.name}</h3>
-                <div className={styles.productDescription}>
-                  <p>
-                    {content[language].products.products.cleanser.description}
-                  </p>
+            {products.map((product) => (
+              <div
+                key={product.id}
+                className={`${styles.productCard} ${
+                  styles[product.contentKey]
+                }`}
+                data-category={product.category}
+              >
+                <div className={styles.discountBadge}>{product.discount}</div>
+                <div className={styles.productImageWrapper}>
+                  <Image
+                    src={product.image}
+                    alt={product.alt}
+                    width={250}
+                    height={300}
+                    className={styles.productImage}
+                  />
+                  <div className={styles.productActions}>
+                    <button
+                      className={`${styles.iconButton} ${
+                        wishlist[product.id] ? styles.active : ""
+                      }`}
+                      onClick={() => toggleWishlist(product.id)}
+                      aria-label="Add to wishlist"
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                      </svg>
+                    </button>
+                    <Link
+                      href={`/product/${product.id}`}
+                      className={styles.iconButton}
+                      aria-label="Quick view"
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </Link>
+                    <button
+                      onClick={() =>
+                        handleAddToCart(
+                          {
+                            id: product.id,
+                            name: content[language].products.products[
+                              product.contentKey
+                            ].name,
+                            price: product.price,
+                            image: product.image,
+                          },
+                          product.id
+                        )
+                      }
+                      className={styles.iconButton}
+                      aria-label="Add to cart"
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      >
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
-                <ul className={styles.benefitsList}>
-                  {content[language].products.products.cleanser.benefits.map(
-                    (benefit, index) => (
-                      <li key={index}>{benefit}</li>
-                    )
-                  )}
-                </ul>
-                <div className={styles.priceInfo}>
-                  <span className={styles.price}>
-                    {content[language].products.products.cleanser.price}
-                  </span>
-                  <span className={styles.cod}>
-                    {content[language].products.badges.cod}
-                  </span>
-                </div>
-                <div className={styles.productActions}>
-                  <button
-                    onClick={() =>
-                      handleAddToCart({
-                        id: "cleanser-1",
-                        name: content[language].products.products.cleanser.name,
-                        price: 299,
-                        image: "/cleanser.svg",
-                      })
-                    }
-                    className="btn btn-primary"
-                  >
-                    {content[language].products.products.cleanser.addToCart}
-                  </button>
-                  <Link
-                    href="/product/cleanser-1"
-                    className="btn btn-secondary"
-                  >
-                    {content[language].products.products.cleanser.moreDetails}
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Product 2: Anti-Aging Serum */}
-            <div
-              className={`${styles.productCard} ${styles.serum}`}
-              data-category="skincare"
-            >
-              <div className={styles.productBadge}>
-                <span>{content[language].products.badges.bestSeller}</span>
-              </div>
-              <div className={styles.productImage}>
-                <Image
-                  src="/serum.svg"
-                  alt="Prickly Pear Oil Anti-Aging Serum"
-                  width={250}
-                  height={300}
-                />
-              </div>
-              <div className={styles.productInfo}>
-                <h3>{content[language].products.products.serum.name}</h3>
-                <div className={styles.productDescription}>
-                  <p>{content[language].products.products.serum.description}</p>
-                </div>
-                <ul className={styles.benefitsList}>
-                  {content[language].products.products.serum.benefits.map(
-                    (benefit, index) => (
-                      <li key={index}>{benefit}</li>
-                    )
-                  )}
-                </ul>
-                <div className={styles.priceInfo}>
-                  <span className={styles.price}>
-                    {content[language].products.products.serum.price}
-                  </span>
-                  <span className={styles.cod}>
-                    {content[language].products.badges.cod}
-                  </span>
-                </div>
-                <div className={styles.productActions}>
-                  <button
-                    onClick={() =>
-                      handleAddToCart({
-                        id: "serum-1",
-                        name: content[language].products.products.serum.name,
-                        price: 599,
-                        image: "/serum.svg",
-                      })
-                    }
-                    className="btn btn-primary"
-                  >
-                    {content[language].products.products.serum.addToCart}
-                  </button>
-                  <Link href="/product/serum-1" className="btn btn-secondary">
-                    {content[language].products.products.serum.moreDetails}
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Product 3: Luxury Moisturizer */}
-            <div
-              className={`${styles.productCard} ${styles.moisturizer}`}
-              data-category="moisturizers"
-            >
-              <div className={styles.productBadge}>
-                <span>{content[language].products.badges.exclusive}</span>
-              </div>
-              <div className={styles.productImage}>
-                <Image
-                  src="/moisturizer.svg"
-                  alt="Prickly Pear Oil Luxury Moisturizer"
-                  width={250}
-                  height={300}
-                />
-              </div>
-              <div className={styles.productInfo}>
-                <h3>{content[language].products.products.moisturizer.name}</h3>
-                <div className={styles.productDescription}>
-                  <p>
+                <div className={styles.productInfo}>
+                  <h3 className={styles.productName}>
                     {
-                      content[language].products.products.moisturizer
-                        .description
+                      content[language].products.products[product.contentKey]
+                        .name
                     }
-                  </p>
-                </div>
-                <ul className={styles.benefitsList}>
-                  {content[language].products.products.moisturizer.benefits.map(
-                    (benefit, index) => (
-                      <li key={index}>{benefit}</li>
-                    )
-                  )}
-                </ul>
-                <div className={styles.priceInfo}>
-                  <span className={styles.price}>
-                    {content[language].products.products.moisturizer.price}
-                  </span>
-                  <span className={styles.cod}>
-                    {content[language].products.badges.cod}
-                  </span>
-                </div>
-                <div className={styles.productActions}>
-                  <button
-                    onClick={() =>
-                      handleAddToCart({
-                        id: "moisturizer-1",
-                        name: content[language].products.products.moisturizer
-                          .name,
-                        price: 399,
-                        image: "/moisturizer.svg",
-                      })
-                    }
-                    className="btn btn-primary"
-                  >
-                    {content[language].products.products.moisturizer.addToCart}
-                  </button>
-                  <Link
-                    href="/product/moisturizer-1"
-                    className="btn btn-secondary"
-                  >
-                    {
-                      content[language].products.products.moisturizer
-                        .moreDetails
-                    }
-                  </Link>
+                  </h3>
+                  <div className={styles.priceInfo}>
+                    <span className={styles.oldPrice}>{product.oldPrice}</span>
+                    <span className={styles.price}>{product.priceDisplay}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
