@@ -55,8 +55,13 @@ function LayoutContent({ children }) {
                 <span style={{ color: "#E03C31" }}>Thera</span>
               </h1>
               <div className={styles.slogan}>
-                <span style={{ color: "#E03C31" }}>Innovative </span>
-                <span style={{ color: "#000000" }}>Care</span>
+                <span style={{ color: "#E03C31" }}>
+                  {content[language].footer.companyInfo.tagline.part1}{" "}
+                </span>
+                <span style={{ color: "#000000" }}>
+                  {" "}
+                  {content[language].footer.companyInfo.tagline.part2}
+                </span>
               </div>
             </div>
             <div className={styles.navMenu}>
