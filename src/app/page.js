@@ -152,10 +152,11 @@ export default function Home() {
           <div className={styles.introGrid}>
             <div className={styles.introImage}>
               <Image
-                src="/cleanser.svg"
+                src="/tein.jpg"
                 alt="Prickly Pear Oil Cleanser"
                 width={300}
                 height={350}
+                style={{ height: "auto", borderRadius: "8px" }}
               />
             </div>
             <div className={styles.introContent}>
@@ -182,7 +183,7 @@ export default function Home() {
       </section>
 
       {/* Second Product Introduction */}
-      <section
+      {/* <section
         className={styles.productIntro}
         style={{ background: "var(--light-gray)" }}
       >
@@ -220,7 +221,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Third Product Introduction */}
       <section className={styles.productIntro}>

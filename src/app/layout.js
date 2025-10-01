@@ -9,6 +9,7 @@ import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
 import { CartProvider } from "./contexts/CartContext";
 import { useState, useEffect } from "react";
 import { useCart } from "./contexts/CartContext";
+import { Facebook, Instagram } from "lucide-react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -200,7 +201,7 @@ function LayoutContent({ children }) {
                   </div>
                 </div>
                 <div className={styles.footerSocial}>
-                  <a
+                  {/* <a
                     href="https://wa.me/201234567890"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -233,7 +234,44 @@ function LayoutContent({ children }) {
                     >
                       <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                     </svg>
-                  </a>
+                  </a> */}
+
+                  <Facebook
+                    style={{ color: "#4267B2", width: "2rem", height: "2rem" }}
+                  />
+                  <Instagram
+                    style={{ color: "#C13584", width: "2rem", height: "2rem" }}
+                  />
+                  <svg
+                    width={40}
+                    height={40}
+                    viewBox="0 0 128 128"
+                    xmlns="http://www.w3.org/2000/svg"
+                    role="img"
+                    aria-label="TikTok Icon"
+                  >
+                    {/* Cyan offset */}
+                    <g transform="translate(-2,0)" opacity="0.95">
+                      <path
+                        d="M74 14c-6 0-11 3-15 7-3 3-6 8-6 14v44.5c0 7.2-5.8 13-13 13s-13-5.8-13-13 5.8-13 13-13c2.8 0 5.4.9 7.6 2.6V36c0-8.3 6.7-15 15-15h0V14z"
+                        fill="#25F4EE"
+                      />
+                    </g>
+
+                    {/* Magenta offset */}
+                    <g transform="translate(2,0)" opacity="0.95">
+                      <path
+                        d="M74 14c-6 0-11 3-15 7-3 3-6 8-6 14v44.5c0 7.2-5.8 13-13 13s-13-5.8-13-13 5.8-13 13-13c2.8 0 5.4.9 7.6 2.6V36c0-8.3 6.7-15 15-15h0V14z"
+                        fill="#ff0033ff"
+                      />
+                    </g>
+
+                    {/* Main black shape */}
+                    <path
+                      d="M72 12c-6 0-11 3-15 7-3 3-6 8-6 14v44.5c0 7.2-5.8 13-13 13s-13-5.8-13-13 5.8-13 13-13c2.8 0 5.4.9 7.6 2.6V34c0-8.3 6.7-15 15-15h0V12z"
+                      fill="#fff"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>

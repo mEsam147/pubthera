@@ -57,11 +57,11 @@ export const LanguageProvider = ({ children }) => {
         beautyTips: "Beauty Tips",
         companyInfo: {
           tagline: {
-            part1: "CaringFor",
-            part2: "Public",
+            part1: "innovative ",
+            part2: "care",
           },
           description:
-            "Premium skincare featuring the world's most expensive oil - prickly pear oil. Specialized in luxury healthcare products, skincare, and nutrition. Our products are certified and registered with the Ministry of Health.",
+            "Premium certified skincare and wellness, powered by the world’s most luxurious oil prickly pear.",
           highlight: "🌵 World's Most Expensive Oil",
           subtitle: "From million seeds to one precious liter",
         },
@@ -775,11 +775,11 @@ export const LanguageProvider = ({ children }) => {
         beautyTips: "نصائح الجمال",
         companyInfo: {
           tagline: {
-            part1: "نهتم",
-            part2: "بالجمهور",
+            part1: "رعاية ",
+            part2: "مبتكرة",
           },
           description:
-            "منتجات عناية فاخرة تحتوي على أغلى زيت في العالم - زيت التين الشوكي. متخصصون في منتجات الرعاية الصحية الفاخرة والعناية بالبشرة والتغذية. منتجاتنا معتمدة ومسجلة بوزارة الصحة.",
+            "عناية فاخرة معتمدة بالبشرة والصحة، مدعومة بأفخر زيوت العالم زيت التين الشوكي",
           highlight: "🌵 أغلى زيت في العالم",
           subtitle: "من مليون بذرة إلى لتر واحد ثمين",
         },

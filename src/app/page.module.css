@@ -1618,6 +1618,10 @@
     display: none;
   }
 
+  .footerSocial {
+    justify-content: center !important;
+  }
+
   .mobileMenuBtn {
     display: flex;
   }
@@ -1664,6 +1668,12 @@
 
   .footerSection a {
     padding-left: 0;
+    text-align: left !important;
+  }
+
+  .footerSection h4 {
+
+    text-align: left !important;
   }
 
   .footerSection a::before {
