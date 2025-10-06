@@ -18,6 +18,7 @@ const products = {
     oldPrice: "950.00 EGP",
     discount: "-26%",
     image: "/serum.svg",
+    images: ["/serum.svg", "/serum.svg", "/serum.svg", "/serum.svg"],
     category: "skincare",
     subcategory: "facial",
     description:
@@ -63,6 +64,7 @@ const products = {
     oldPrice: "590.00 EGP",
     discount: "-32%",
     image: "/moisturizer.svg",
+    images: ["/moisturizer.svg", "/moisturizer.svg", "/moisturizer.svg", "/moisturizer.svg"],
     category: "skincare",
     subcategory: "facial",
     description:
@@ -108,6 +110,7 @@ const products = {
     oldPrice: "490.00 EGP",
     discount: "-18%",
     image: "/cleanser.svg",
+    images: ["/cleanser.svg", "/moisturizer.svg", "/cleanser.svg", "/moisturizer.svg"],
     category: "skincare",
     subcategory: "facial",
     description:
@@ -199,24 +202,22 @@ export default function ProductDetail() {
           <div className={styles.productImageSection}>
             {/* Thumbnail Images */}
             <div className={styles.thumbnailImages}>
-              {[product.image, product.image, product.image, product.image].map(
-                (img, index) => (
-                  <div
-                    key={index}
-                    className={`${styles.thumbnail} ${
-                      selectedImage === index ? styles.activeThumbnail : ""
-                    }`}
-                    onClick={() => setSelectedImage(index)}
-                  >
-                    <Image
-                      src={img}
-                      alt={`${product.name} ${index + 1}`}
-                      width={80}
-                      height={80}
-                    />
-                  </div>
-                )
-              )}
+              {product.images.map((img, index) => (
+                <div
+                  key={index}
+                  className={`${styles.thumbnail} ${
+                    selectedImage === index ? styles.activeThumbnail : ""
+                  }`}
+                  onClick={() => setSelectedImage(index)}
+                >
+                  <Image
+                    src={img}
+                    alt={`${product.name} ${index + 1}`}
+                    width={80}
+                    height={80}
+                  />
+                </div>
+              ))}
             </div>
 
             {/* Main Product Image */}
@@ -229,13 +230,41 @@ export default function ProductDetail() {
               </div>
 
               <div className={styles.mainImage}>
+                {/* Previous Arrow */}
+                <button
+                  className={`${styles.sliderArrow} ${styles.sliderArrowLeft}`}
+                  onClick={() =>
+                    setSelectedImage(
+                      selectedImage === 0
+                        ? product.images.length - 1
+                        : selectedImage - 1
+                    )
+                  }
+                >
+                  ‹
+                </button>
+
                 <Image
-                  src={product.image}
+                  src={product.images[selectedImage]}
                   alt={product.name}
                   width={400}
                   height={500}
                   className={styles.productImg}
                 />
+
+                {/* Next Arrow */}
+                <button
+                  className={`${styles.sliderArrow} ${styles.sliderArrowRight}`}
+                  onClick={() =>
+                    setSelectedImage(
+                      selectedImage === product.images.length - 1
+                        ? 0
+                        : selectedImage + 1
+                    )
+                  }
+                >
+                  ›
+                </button>
 
                 {/* Ingredients Icons */}
                 {/* <div className={styles.ingredientsIcons}>

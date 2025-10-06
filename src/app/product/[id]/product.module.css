@@ -173,8 +173,6 @@
 .ingredientIcon {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: white;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -189,6 +187,47 @@
   justify-content: center;
   font-size: 1.2rem;
   border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Slider Arrows */
+.sliderArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 2.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  line-height: 1;
+  padding: 0;
+}
+
+.sliderArrow:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.sliderArrow:focus,
+.sliderArrow:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.sliderArrowLeft {
+  left: 1rem;
+}
+
+.sliderArrowRight {
+  right: 1rem;
 }
 
 /* Product Info */
@@ -631,7 +670,6 @@
     left: 1rem;
     gap: 0.5rem;
   }
-
   .ingredientIcon {
     font-size: 0.65rem;
   }
@@ -640,6 +678,20 @@
     width: 35px;
     height: 35px;
     font-size: 1rem;
+  }
+
+  .sliderArrow {
+    width: 40px;
+    height: 40px;
+    font-size: 2rem;
+  }
+
+  .sliderArrowLeft {
+    left: 0.5rem;
+  }
+
+  .sliderArrowRight {
+    right: 0.5rem;
   }
 
   .productInfo h1 {
