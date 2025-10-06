@@ -26,9 +26,14 @@ function LayoutContent({ children }) {
   const { getCartItemsCount } = useCart();
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openFooterSection, setOpenFooterSection] = useState(null);
 
   const toggleDropdown = (dropdownName) => {
     setActiveDropdown(activeDropdown === dropdownName ? null : dropdownName);
+  };
+
+  const toggleFooterSection = (sectionName) => {
+    setOpenFooterSection(openFooterSection === sectionName ? null : sectionName);
   };
 
   // Close dropdown when clicking outside
@@ -45,6 +50,22 @@ function LayoutContent({ children }) {
 
   return (
     <div className={styles.page}>
+      {/* Promotional Banner */}
+      <div className={styles.promoBanner}>
+        <div className="container">
+          <div className={styles.promoContent}>
+            <span className={styles.promoText}>
+              {language === "ar" 
+                ? "توصيل مجاني لجميع الطلبات فوق 800 جنيه مصري" 
+                : "Free delivery for all orders over 800 EGP"}
+            </span>
+            <Link href="/products" className={styles.promoLink}>
+              {language === "ar" ? "تسوق الآن" : "Shop Now"}
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* Header */}
       <header className={styles.header}>
         <div className="container">
@@ -87,6 +108,13 @@ function LayoutContent({ children }) {
               </div>
             </div>
 
+            {/* Mobile Cart Icon */}
+            <div className={styles.cartflex}>
+            <Link href="/cart" className={styles.mobileCartIcon}>
+              🛒{" "}
+              <span className={styles.cartCount}>{getCartItemsCount()}</span>
+            </Link>
+
             {/* Mobile Menu Button */}
             <button
               className={styles.mobileMenuBtn}
@@ -96,7 +124,7 @@ function LayoutContent({ children }) {
               <span></span>
               <span></span>
             </button>
-
+        </div>
             {/* Mobile Menu */}
             <div
               className={`${styles.mobileMenu} ${
@@ -118,14 +146,14 @@ function LayoutContent({ children }) {
               <a href="/blogs" onClick={() => setMobileMenuOpen(false)}>
                 {content[language].nav.blogs}
               </a>
-              <Link
+              {/* <Link
                 href="/cart"
                 onClick={() => setMobileMenuOpen(false)}
                 className={styles.cartLink}
               >
                 🛒{" "}
                 <span className={styles.cartCount}>{getCartItemsCount()}</span>
-              </Link>
+              </Link> */}
               <div className={styles.languageSwitcher}>
                 <span className={styles.activeLanguage}>
                   {language === "en" ? "EN" : "AR"}
@@ -282,35 +310,56 @@ function LayoutContent({ children }) {
             </div>
 
             <div className={styles.footerSection}>
-              <h4>{content[language].footer.company}</h4>
-              <a href="/about">{content[language].footer.aboutUs}</a>
-              <a href="/products">{content[language].footer.premiumCare}</a>
-              <a href="/contact">{content[language].footer.contactUs}</a>
-              <a href="/about#mission">{content[language].footer.ourMission}</a>
+              <h4 onClick={() => toggleFooterSection('company')} className={styles.footerHeading}>
+                {content[language].footer.company}
+                <span className={styles.footerToggle}>
+                  {openFooterSection === 'company' ? '−' : '+'}
+                </span>
+              </h4>
+              <div className={`${styles.footerLinks} ${openFooterSection === 'company' ? styles.footerLinksOpen : ''}`}>
+                <a href="/about">{content[language].footer.aboutUs}</a>
+                <a href="/products">{content[language].footer.premiumCare}</a>
+                <a href="/contact">{content[language].footer.contactUs}</a>
+                <a href="/about#mission">{content[language].footer.ourMission}</a>
+              </div>
             </div>
 
             <div className={styles.footerSection}>
-              <h4>{content[language].footer.products}</h4>
-              <a href="/products#serums">
-                {content[language].footer.antiAgingSerums}
-              </a>
-              <a href="/products#cleansers">
-                {content[language].footer.luxuryCleanser}
-              </a>
-              <a href="/products#moisturizers">
-                {content[language].footer.premiumMoisturizers}
-              </a>
-              <a href="/products">{content[language].footer.viewAllProducts}</a>
+              <h4 onClick={() => toggleFooterSection('products')} className={styles.footerHeading}>
+                {content[language].footer.products}
+                <span className={styles.footerToggle}>
+                  {openFooterSection === 'products' ? '−' : '+'}
+                </span>
+              </h4>
+              <div className={`${styles.footerLinks} ${openFooterSection === 'products' ? styles.footerLinksOpen : ''}`}>
+                <a href="/products#serums">
+                  {content[language].footer.antiAgingSerums}
+                </a>
+                <a href="/products#cleansers">
+                  {content[language].footer.luxuryCleanser}
+                </a>
+                <a href="/products#moisturizers">
+                  {content[language].footer.premiumMoisturizers}
+                </a>
+                <a href="/products">{content[language].footer.viewAllProducts}</a>
+              </div>
             </div>
 
             <div className={styles.footerSection}>
-              <h4>{content[language].footer.resources}</h4>
-              <a href="/blogs">{content[language].footer.blogs}</a>
-              <a href="/blogs#benefits">{content[language].footer.benefits}</a>
-              <a href="/blogs#skincare">
-                {content[language].footer.skincareScience}
-              </a>
-              <a href="/blogs#tips">{content[language].footer.beautyTips}</a>
+              <h4 onClick={() => toggleFooterSection('resources')} className={styles.footerHeading}>
+                {content[language].footer.resources}
+                <span className={styles.footerToggle}>
+                  {openFooterSection === 'resources' ? '−' : '+'}
+                </span>
+              </h4>
+              <div className={`${styles.footerLinks} ${openFooterSection === 'resources' ? styles.footerLinksOpen : ''}`}>
+                <a href="/blogs">{content[language].footer.blogs}</a>
+                <a href="/blogs#benefits">{content[language].footer.benefits}</a>
+                <a href="/blogs#skincare">
+                  {content[language].footer.skincareScience}
+                </a>
+                <a href="/blogs#tips">{content[language].footer.beautyTips}</a>
+              </div>
             </div>
           </div>
 

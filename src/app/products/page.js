@@ -109,6 +109,7 @@ export default function Products() {
   };
 
   const handleSubFilterClick = (subCategory) => {
+    setActiveFilter(subCategory);
     setShowSubFilters(false);
     filterProducts(subCategory);
   };
@@ -326,30 +327,33 @@ export default function Products() {
       </section>
 
       {/* Healthcare Category */}
-      <section className={styles.categorySection} id="healthcare">
-        <div className="container">
-          <div className={styles.categoryHeader}>
-            <div className={styles.categoryIcon}>🏥</div>
-            <h2>{content[language].products.categories.healthcare.title}</h2>
+      {(activeFilter === "all" || activeFilter === "healthcare") && (
+        <section className={styles.categorySection} id="healthcare">
+          <div className="container">
+            <div className={styles.categoryHeader}>
+              <div className={styles.categoryIcon}>🏥</div>
+              <h2>{content[language].products.categories.healthcare.title}</h2>
+            </div>
+            <div className={styles.categoryDescription}>
+              <h3>{content[language].products.categories.healthcare.subtitle}</h3>
+              <p>
+                {content[language].products.categories.healthcare.description}
+              </p>
+              <ul className={styles.categoryList}>
+                {content[language].products.categories.healthcare.items.map(
+                  (item, index) => (
+                    <li key={index}>{item}</li>
+                  )
+                )}
+              </ul>
+            </div>
           </div>
-          <div className={styles.categoryDescription}>
-            <h3>{content[language].products.categories.healthcare.subtitle}</h3>
-            <p>
-              {content[language].products.categories.healthcare.description}
-            </p>
-            <ul className={styles.categoryList}>
-              {content[language].products.categories.healthcare.items.map(
-                (item, index) => (
-                  <li key={index}>{item}</li>
-                )
-              )}
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Skincare Category */}
-      <section className={styles.categorySection} id="skincare">
+      {(activeFilter === "all" || activeFilter === "skincare" || activeFilter === "cleansers" || activeFilter === "moisturizers") && (
+        <section className={styles.categorySection} id="skincare">
         <div className="container">
           <div className={styles.categoryHeader}>
             <div className={styles.categoryIcon}>🧴</div>
@@ -445,6 +449,7 @@ export default function Products() {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }
