@@ -60,7 +60,7 @@ function LayoutContent({ children }) {
                 : "Free delivery for all orders over 800 EGP"}
             </span>
             <Link href="/products" className={styles.promoLink}>
-              {language === "ar" ? "تسوق الآن" : "Shop Now"}
+              {language === "ar" ? "تسوق-الآن" : "Shop Now"}
             </Link>
           </div>
         </div>
