@@ -636,8 +636,11 @@ export const LanguageProvider = ({ children }) => {
             },
             shipping: {
               question: "How long does shipping take?",
-              answer:
-                "Cairo & Giza: Same day delivery. Alexandria: Next day. Other governorates: 2-3 business days.",
+              answer: `
+• Cairo & Giza: Delivery within 24 hours.  
+• Alexandria: Delivery within 48 hours.  
+• All other governorates in Egypt: Delivery within 72 hours.
+`,
             },
             returns: {
               question: "Can I return products?",
@@ -1348,8 +1351,11 @@ export const LanguageProvider = ({ children }) => {
             },
             shipping: {
               question: "كم يستغرق الشحن؟",
-              answer:
-                "القاهرة والجيزة: التوصيل في نفس اليوم. الإسكندرية: اليوم التالي. المحافظات الأخرى: 2-3 أيام عمل.",
+              answer: `
+• القاهرة والجيزة: التوصيل خلال 24 ساعة.  
+• الإسكندرية: التوصيل خلال 48 ساعة.  
+• باقي محافظات مصر: التوصيل خلال 72 ساعة.
+`,
             },
             returns: {
               question: "هل يمكنني إرجاع المنتجات؟",
