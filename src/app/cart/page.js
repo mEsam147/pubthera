@@ -68,6 +68,12 @@ export default function Cart() {
       return 0;
     }
 
+    // Free shipping if cart total is more than 800 EGP
+    const subtotal = getCartTotal();
+    if (subtotal > 800) {
+      return 0;
+    }
+
     return deliveryAreas[orderForm.deliveryArea].fee;
   };
 

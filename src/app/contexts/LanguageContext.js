@@ -622,7 +622,7 @@ export const LanguageProvider = ({ children }) => {
             order: {
               question: "How do I place an order?",
               answer:
-                "Simply contact us via WhatsApp, phone, or email with your product selection. We'll confirm your order and arrange cash-on-delivery.",
+                "Simply contact us via website , whatsapp , phone ,and any other social media platforms for PubThera with your product selection. We'll confirm your order and arrange cash-on-delivery.",
             },
             special: {
               question: "What makes prickly pear oil so special?",
@@ -636,8 +636,11 @@ export const LanguageProvider = ({ children }) => {
             },
             shipping: {
               question: "How long does shipping take?",
-              answer:
-                "Cairo & Giza: Same day delivery. Alexandria: Next day. Other governorates: 2-3 business days.",
+              answer: `
+• Cairo & Giza: Delivery within 24 hours.  
+• Alexandria: Delivery within 48 hours.  
+• All other governorates in Egypt: Delivery within 72 hours.
+`,
             },
             returns: {
               question: "Can I return products?",
@@ -647,7 +650,7 @@ export const LanguageProvider = ({ children }) => {
             sensitive: {
               question: "Are your products suitable for sensitive skin?",
               answer:
-                "Our prickly pear oil products are gentle and suitable for all skin types, including sensitive skin. However, we recommend patch testing first.",
+                "Our prickly pear oil products are gentle and suitable for all skin types, including sensitive skin.",
             },
           },
         },
@@ -1334,7 +1337,7 @@ export const LanguageProvider = ({ children }) => {
             order: {
               question: "كيف أقوم بطلب منتج؟",
               answer:
-                "ببساطة تواصل معنا عبر واتساب أو الهاتف أو الإيميل مع اختيارك للمنتج. سنؤكد طلبك ونرتب الدفع عند الاستلام.",
+                "تواصل معنا عبر موقعنا الإلكتروني، أو واتساب، أو الهاتف، أو أي منصة تواصل اجتماعي أخرى لـ PubThera لاختيار منتجك. سنؤكد طلبك ونرتب خدمة الدفع عند الاستلام.",
             },
             special: {
               question: "ما الذي يجعل زيت التين الشوكي مميزاً؟",
@@ -1348,8 +1351,11 @@ export const LanguageProvider = ({ children }) => {
             },
             shipping: {
               question: "كم يستغرق الشحن؟",
-              answer:
-                "القاهرة والجيزة: التوصيل في نفس اليوم. الإسكندرية: اليوم التالي. المحافظات الأخرى: 2-3 أيام عمل.",
+              answer: `
+• القاهرة والجيزة: التوصيل خلال 24 ساعة.  
+• الإسكندرية: التوصيل خلال 48 ساعة.  
+• باقي محافظات مصر: التوصيل خلال 72 ساعة.
+`,
             },
             returns: {
               question: "هل يمكنني إرجاع المنتجات؟",
@@ -1359,7 +1365,7 @@ export const LanguageProvider = ({ children }) => {
             sensitive: {
               question: "هل منتجاتكم مناسبة للبشرة الحساسة؟",
               answer:
-                "منتجات زيت التين الشوكي لدينا لطيفة ومناسبة لجميع أنواع البشرة، بما في ذلك البشرة الحساسة. ومع ذلك، نوصي بإجراء اختبار رقعة أولاً.",
+                "منتجات زيت التين الشوكي لدينا لطيفة ومناسبة لجميع أنواع البشرة، بما في ذلك البشرة الحساسة.",
             },
           },
         },
