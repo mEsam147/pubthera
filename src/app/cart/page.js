@@ -5,6 +5,8 @@ import { useCart } from "../contexts/CartContext";
 import { useLanguage } from "../contexts/LanguageContext";
 import styles from "./cart.module.css";
 import Image from "next/image";
+import { submitOrderToGoogleSheetsForm, validateOrderData } from "../utils/googleSheets";
+import SimpleOrderConfirmation from "../components/SimpleOrderConfirmation";
 
 export default function Cart() {
   const { items, updateQuantity, removeFromCart, getCartTotal, clearCart } =
@@ -22,6 +24,11 @@ export default function Cart() {
   const [promoCode, setPromoCode] = useState("");
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [promoError, setPromoError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [showOrderConfirmation, setShowOrderConfirmation] = useState(false);
+  const [confirmedCustomerName, setConfirmedCustomerName] = useState("");
+  const [orderJustSubmitted, setOrderJustSubmitted] = useState(false);
 
   // Promo codes database
   const promoCodes = {
@@ -31,15 +38,37 @@ export default function Cart() {
     SUMMER20: { type: "percentage", value: 20, description: "20% discount" },
   };
 
-  // Delivery areas configuration
+  // Delivery areas configuration - Unified delivery fee of 65 EGP
   const deliveryAreas = {
-    cairo: { fee: 60, nameEn: "Cairo", nameAr: "القاهرة" },
-    giza: { fee: 60, nameEn: "Giza", nameAr: "الجيزة" },
-    alexandria: { fee: 70, nameEn: "Alexandria", nameAr: "الإسكندرية" },
-    waghBahry: { fee: 70, nameEn: "Wagh Bahry", nameAr: "وجه بحري" },
-    fayoum: { fee: 70, nameEn: "Fayoum", nameAr: "الفيوم" },
-    baniSuef: { fee: 70, nameEn: "Bani Suef", nameAr: "بني سويف" },
-    upperEgypt: { fee: 90, nameEn: "Upper Egypt", nameAr: "وجه قبلي" },
+    alSharqia: { fee: 65, nameEn: "Al Sharqia", nameAr: "الشرقية" },
+    alexandria: { fee: 65, nameEn: "Alexandria", nameAr: "الإسكندرية" },
+    aswan: { fee: 65, nameEn: "Aswan", nameAr: "أسوان" },
+    asyut: { fee: 65, nameEn: "Asyut", nameAr: "أسيوط" },
+    beheira: { fee: 65, nameEn: "Beheira", nameAr: "البحيرة" },
+    baniSuef: { fee: 65, nameEn: "Bani Suef", nameAr: "بني سويف" },
+    cairo: { fee: 65, nameEn: "Cairo", nameAr: "القاهرة" },
+    dakahlia: { fee: 65, nameEn: "Dakahlia", nameAr: "الدقهلية" },
+    damietta: { fee: 65, nameEn: "Damietta", nameAr: "دمياط" },
+    faiyum: { fee: 65, nameEn: "Faiyum", nameAr: "الفيوم" },
+    gharbia: { fee: 65, nameEn: "Gharbia", nameAr: "الغربية" },
+    giza: { fee: 65, nameEn: "Giza", nameAr: "الجيزة" },
+    helwan: { fee: 65, nameEn: "Helwan", nameAr: "حلوان" },
+    ismailia: { fee: 65, nameEn: "Ismailia", nameAr: "الإسماعيلية" },
+    kafrElSheikh: { fee: 65, nameEn: "Kafr el-Sheikh", nameAr: "كفر الشيخ" },
+    luxor: { fee: 65, nameEn: "Luxor", nameAr: "الأقصر" },
+    matrouh: { fee: 65, nameEn: "Matrouh", nameAr: "مطروح" },
+    minya: { fee: 65, nameEn: "Minya", nameAr: "المنيا" },
+    monufia: { fee: 65, nameEn: "Monufia", nameAr: "المنوفية" },
+    newValley: { fee: 65, nameEn: "New Valley", nameAr: "الوادي الجديد" },
+    northSinai: { fee: 65, nameEn: "North Sinai", nameAr: "شمال سيناء" },
+    portSaid: { fee: 65, nameEn: "Port Said", nameAr: "بورسعيد" },
+    qalyubia: { fee: 65, nameEn: "Qalyubia", nameAr: "القليوبية" },
+    qena: { fee: 65, nameEn: "Qena", nameAr: "قنا" },
+    redSea: { fee: 65, nameEn: "Red Sea", nameAr: "البحر الأحمر" },
+    sixthOfOctober: { fee: 65, nameEn: "6th of October", nameAr: "6 أكتوبر" },
+    sohag: { fee: 65, nameEn: "Sohag", nameAr: "سوهاج" },
+    southSinai: { fee: 65, nameEn: "South Sinai", nameAr: "جنوب سيناء" },
+    suez: { fee: 65, nameEn: "Suez", nameAr: "السويس" },
   };
 
   const handleQuantityChange = (productId, newQuantity) => {
@@ -132,56 +161,66 @@ export default function Cart() {
     setPromoError("");
   };
 
-  const handleSubmitOrder = (e) => {
+  const handleSubmitOrder = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitError("");
 
-    // Validate required fields
-    if (
-      !orderForm.name ||
-      !orderForm.phone ||
-      !orderForm.address ||
-      !orderForm.city ||
-      !orderForm.deliveryArea
-    ) {
-      alert(
+    try {
+      // Prepare order data
+      const orderData = {
+        ...orderForm,
+        items,
+        subtotal: getCartTotal(),
+        deliveryFee: getDeliveryFee(),
+        discount: getPromoDiscount(),
+        total: getFinalTotal(),
+        promoCode: appliedPromo?.code || null,
+      };
+
+      // Validate order data
+      validateOrderData(orderData);
+
+      // Submit to Google Sheets
+      await submitOrderToGoogleSheetsForm(orderData);
+
+      // Save customer name before clearing
+      const customerName = orderData.name;
+      setConfirmedCustomerName(customerName);
+      
+      // Show custom confirmation modal FIRST
+      console.log('Showing order confirmation:', { customerName });
+      setOrderJustSubmitted(true);
+      setShowOrderConfirmation(true);
+      
+      // Scroll to top to ensure modal is visible
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Clear form but keep cart until modal is closed
+      setShowCheckout(false);
+      setAppliedPromo(null);
+      setOrderForm({
+        name: "",
+        phone: "",
+        address: "",
+        city: "",
+        deliveryArea: "",
+        notes: "",
+      });
+
+    } catch (error) {
+      console.error("Error submitting order:", error);
+      setSubmitError(
         language === "ar"
-          ? "الرجاء ملء جميع الحقول المطلوبة"
-          : "Please fill all required fields"
+          ? "حدث خطأ أثناء إرسال الطلب. الرجاء المحاولة مرة أخرى."
+          : "Error submitting order. Please try again."
       );
-      return;
+    } finally {
+      setIsSubmitting(false);
     }
-
-    // Here you would typically send the order to your backend
-    const orderData = {
-      ...orderForm,
-      items,
-      subtotal: getCartTotal(),
-      deliveryFee: getDeliveryFee(),
-      discount: getPromoDiscount(),
-      total: getFinalTotal(),
-      promoCode: appliedPromo?.code || null,
-    };
-
-    console.log("Order submitted:", orderData);
-    alert(
-      language === "ar"
-        ? "تم إرسال طلبك بنجاح!"
-        : "Order submitted successfully!"
-    );
-    clearCart();
-    setShowCheckout(false);
-    setAppliedPromo(null);
-    setOrderForm({
-      name: "",
-      phone: "",
-      address: "",
-      city: "",
-      deliveryArea: "",
-      notes: "",
-    });
   };
 
-  if (items.length === 0) {
+  if (items.length === 0 && !orderJustSubmitted) {
     return (
       <div className={styles.emptyCart}>
         <div className="container">
@@ -348,34 +387,11 @@ export default function Cart() {
                       ? "اختر منطقة التوصيل"
                       : "Select delivery area"}
                   </option>
-                  <option value="cairo">
-                    {language === "ar" ? "القاهرة" : "Cairo"} - 60{" "}
-                    {language === "ar" ? "جنيه" : "EGP"}
-                  </option>
-                  <option value="giza">
-                    {language === "ar" ? "الجيزة" : "Giza"} - 60{" "}
-                    {language === "ar" ? "جنيه" : "EGP"}
-                  </option>
-                  <option value="alexandria">
-                    {language === "ar" ? "الإسكندرية" : "Alexandria"} - 70{" "}
-                    {language === "ar" ? "جنيه" : "EGP"}
-                  </option>
-                  <option value="waghBahry">
-                    {language === "ar" ? "وجه بحري" : "Wagh Bahry"} - 70{" "}
-                    {language === "ar" ? "جنيه" : "EGP"}
-                  </option>
-                  <option value="fayoum">
-                    {language === "ar" ? "الفيوم" : "Fayoum"} - 70{" "}
-                    {language === "ar" ? "جنيه" : "EGP"}
-                  </option>
-                  <option value="baniSuef">
-                    {language === "ar" ? "بني سويف" : "Bani Suef"} - 70{" "}
-                    {language === "ar" ? "جنيه" : "EGP"}
-                  </option>
-                  <option value="upperEgypt">
-                    {language === "ar" ? "وجه قبلي (صعيد مصر)" : "Upper Egypt"}{" "}
-                    - 90 {language === "ar" ? "جنيه" : "EGP"}
-                  </option>
+                  {Object.entries(deliveryAreas).map(([key, area]) => (
+                    <option key={key} value={key}>
+                      {language === "ar" ? area.nameAr : area.nameEn}
+                    </option>
+                  ))}
                 </select>
                 {orderForm.deliveryArea && (
                   <div className={styles.deliveryFeeNote}>
@@ -516,22 +532,55 @@ export default function Cart() {
                 </p>
               </div>
 
+              {/* Error Message */}
+              {submitError && (
+                <div className={styles.errorMessage}>
+                  <p style={{ color: '#E03C31', textAlign: 'center', margin: '1rem 0' }}>
+                    {submitError}
+                  </p>
+                </div>
+              )}
+
               <div className={styles.formActions}>
                 <button
                   type="button"
                   onClick={() => setShowCheckout(false)}
                   className="btn btn-secondary"
+                  disabled={isSubmitting}
                 >
                   {content[language].cart.form.cancel}
                 </button>
-                <button type="submit" className="btn btn-primary">
-                  {content[language].cart.form.submitOrder}
+                <button 
+                  type="submit" 
+                  className="btn btn-primary"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting 
+                    ? (language === "ar" ? "جاري الإرسال..." : "Submitting...")
+                    : content[language].cart.form.submitOrder
+                  }
                 </button>
               </div>
             </form>
           </div>
         )}
       </div>
+
+      {/* Order Confirmation Modal */}
+      <SimpleOrderConfirmation
+        isVisible={showOrderConfirmation}
+        onClose={() => {
+          console.log('Closing order confirmation');
+          setShowOrderConfirmation(false);
+          setOrderJustSubmitted(false);
+          // Clear cart when modal is closed with small delay
+          setTimeout(() => {
+            clearCart();
+          }, 300);
+        }}
+        language={language}
+        customerName={confirmedCustomerName}
+      />
     </div>
   );
 }

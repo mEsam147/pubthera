@@ -77,7 +77,7 @@ export const LanguageProvider = ({ children }) => {
       home: {
         hero: {
           badge: "Founded 2024 - Innovation & Science Based",
-          title: "PubThera - Leading Healthcare & Skincare Innovation",
+          title: "PubThera - Leading\nHealthcare & Skincare\nInnovation",
           subtitle:
             "Specialized in healthcare products, skincare, and nutrition. Our products are certified and registered with the Ministry of Health, combining scientific expertise with advanced technology.",
         },
@@ -361,17 +361,6 @@ export const LanguageProvider = ({ children }) => {
         benefits: {
           title: "Why Choose Prickly Pear Oil?",
         },
-      },
-      products: {
-        hero: {
-          title: "Our Premium Products",
-          subtitle:
-            "Discover our exclusive collection of luxury skincare products",
-          badge: "Premium Natural Skincare",
-        },
-        collection: {
-          title: "Our Product Collection",
-        },
         filters: {
           all: "All Products",
           healthcare: "Healthcare",
@@ -637,8 +626,8 @@ export const LanguageProvider = ({ children }) => {
             shipping: {
               question: "How long does shipping take?",
               answer: `
-• Cairo & Giza: Delivery within 24 hours.  
-• Alexandria: Delivery within 48 hours.  
+• Cairo & Giza: Delivery within 24 hours. 
+• Alexandria: Delivery within 48 hours. 
 • All other governorates in Egypt: Delivery within 72 hours.
 `,
             },
@@ -798,7 +787,7 @@ export const LanguageProvider = ({ children }) => {
       home: {
         hero: {
           badge: "تأسست 2024 - قائمة على الابتكار والعلم",
-          title: "ببثيرا - رائدة في ابتكارات الرعاية الصحية والعناية بالبشرة",
+          title: "ببثيرا - رائدة في\nالرعاية الصحية والعناية بالبشرة\nوالابتكارات",
           subtitle:
             "متخصصة في منتجات الرعاية الصحية والعناية بالبشرة والتغذية. منتجاتنا معتمدة ومسجلة بوزارة الصحة، تجمع بين الخبرة العلمية والتكنولوجيا المتقدمة.",
         },
@@ -848,6 +837,7 @@ export const LanguageProvider = ({ children }) => {
           exploreProducts: "استكشف المنتجات",
           learnMore: "تعرف أكثر",
           learnMoreAboutUs: "تعرف أكثر عنا",
+          comingSoon: "قريباً",
         },
         labels: {
           bestSeller: "الأكثر مبيعاً",
@@ -1024,19 +1014,12 @@ export const LanguageProvider = ({ children }) => {
       },
       products: {
         hero: {
-          title: "المنتجات المتميزة",
-          subtitle:
-            "اكتشف مجموعتنا الحصرية من منتجات العناية بزيت التين الشوكي",
-          badge: "🌵 أغلى زيت في العالم",
-        },
-        filters: {
-          all: "جميع المنتجات",
-          cleansers: "المنظفات",
-          serums: "السيروم",
-          moisturizers: "المرطبات",
+          title: "منتجاتنا المتميزة",
+          subtitle: "اكتشف مجموعتنا الحصرية من منتجات العناية الفاخرة بالبشرة",
+          badge: "عناية طبيعية متميزة",
         },
         collection: {
-          title: "مجموعتنا المتميزة",
+          title: "مجموعة منتجاتنا",
           orderButton: "اطلب الآن - الدفع عند الاستلام",
           cleanser: {
             badge: "الأكثر مبيعاً",
@@ -1078,22 +1061,15 @@ export const LanguageProvider = ({ children }) => {
         benefits: {
           title: "لماذا تختار زيت التين الشوكي؟",
         },
-      },
-      products: {
-        hero: {
-          title: "منتجاتنا المتميزة",
-          subtitle: "اكتشف مجموعتنا الحصرية من منتجات العناية الفاخرة بالبشرة",
-          badge: "عناية طبيعية متميزة",
-        },
-        collection: {
-          title: "مجموعة منتجاتنا",
-        },
         filters: {
           all: "جميع المنتجات",
           healthcare: "الرعاية الصحية",
           skincare: "العناية بالبشرة",
           facial: "مرطبات الوجه",
           body: "مرطبات الجسم",
+          cleansers: "المنظفات",
+          serums: "السيروم",
+          moisturizers: "المرطبات",
         },
         products: {
           cleanser: {
@@ -1350,11 +1326,11 @@ export const LanguageProvider = ({ children }) => {
                 "نعم! نقدم خدمة الدفع عند الاستلام المريحة في جميع أنحاء مصر. ادفع عندما تستلم منتجاتك المتميزة.",
             },
             shipping: {
-              question: "كم يستغرق الشحن؟",
+              question: "كم من الوقت يستغرق الشحن؟",
               answer: `
-• القاهرة والجيزة: التوصيل خلال 24 ساعة.  
-• الإسكندرية: التوصيل خلال 48 ساعة.  
-• باقي محافظات مصر: التوصيل خلال 72 ساعة.
+• القاهرة والجيزة: التوصيل خلال 24 ساعة.
+• الإسكندرية: التوصيل خلال 48 ساعة.
+• جميع المحافظات الأخرى في مصر: التوصيل خلال 72 ساعة.
 `,
             },
             returns: {
@@ -1372,7 +1348,7 @@ export const LanguageProvider = ({ children }) => {
       },
       blogs: {
         hero: {
-          title: "المقالات والمدونات",
+          title: "المدونات والمقالات",
           subtitle: "تعلم عن زيت التين الشوكي وعلوم العناية بالبشرة",
         },
         featured: {
@@ -1391,7 +1367,7 @@ export const LanguageProvider = ({ children }) => {
           categories: {
             science: "علوم العناية بالبشرة",
             tips: "نصائح الجمال",
-            research: "البحوث",
+            research: "الأبحاث",
             natural: "الجمال الطبيعي",
             guide: "دليل العناية بالبشرة",
             spotlight: "تسليط الضوء على المكونات",
@@ -1413,7 +1389,7 @@ export const LanguageProvider = ({ children }) => {
               date: "نوفمبر 2024",
             },
             extraction: {
-              title: "عملية الاستخراج النادرة: من الصبار إلى الزيت المتميز",
+              title: "عملية الاستخراج النادرة: من التين الشوكي إلى الزيت المتميز",
               excerpt:
                 "اكتشف العملية الدقيقة وراء استخراج زيت التين الشوكي ولماذا يتطلب الأمر آلاف البذور لإنتاج لتر واحد من هذا المكون الثمين.",
               readTime: "6 دقائق قراءة",

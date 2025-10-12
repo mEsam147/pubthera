@@ -1,0 +1,51 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background gradient -->
+    <radialGradient id="bgGradient" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#FF4D42;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#E03C31;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B8312A;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- Text gradient -->
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F0F0F0;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Shadow filter -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="2" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+    
+    <!-- Inner shadow for depth -->
+    <filter id="innerShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feOffset dx="0" dy="0"/>
+      <feGaussianBlur stdDeviation="1" result="offset-blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.2"/>
+      <feComposite in2="offset-blur" operator="in"/>
+    </filter>
+  </defs>
+  
+  <!-- Outer border -->
+  <circle cx="32" cy="32" r="31" fill="#000000" opacity="0.1"/>
+  
+  <!-- Main background circle -->
+  <circle cx="32" cy="32" r="30" fill="url(#bgGradient)" stroke="#000000" stroke-width="1" filter="url(#shadow)"/>
+  
+  <!-- Inner highlight circle for 3D effect -->
+  <circle cx="32" cy="28" r="20" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.3"/>
+  
+  <!-- Letter P with custom styling -->
+  <g transform="translate(32, 32)">
+    <!-- P letter path for better control -->
+    <path d="M -8 -18 L -8 18 L -4 18 L -4 2 L 4 2 C 8 2 12 -2 12 -6 L 12 -10 C 12 -14 8 -18 4 -18 Z M -4 -14 L 4 -14 C 6 -14 8 -12 8 -10 L 8 -6 C 8 -4 6 -2 4 -2 L -4 -2 Z" 
+          fill="url(#textGradient)" 
+          stroke="#000000" 
+          stroke-width="0.5" 
+          filter="url(#innerShadow)"/>
+  </g>
+  
+  <!-- Small highlight dot for premium feel -->
+  <circle cx="45" cy="19" r="2" fill="#FFFFFF" opacity="0.6"/>
+</svg>

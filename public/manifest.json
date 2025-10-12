@@ -1,0 +1,22 @@
+{
+  "name": "PubThera - Premium Skincare",
+  "short_name": "PubThera",
+  "description": "Premium natural skincare products featuring the world's most expensive prickly pear oil",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#E03C31",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

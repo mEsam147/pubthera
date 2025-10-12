@@ -6,6 +6,16 @@ import Link from "next/link";
 import styles from "./products.module.css";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useCart } from "../contexts/CartContext";
+import CartNotification from "../components/CartNotification";
+import { 
+  PageTransition, 
+  ScrollReveal, 
+  StaggerContainer, 
+  StaggerItem, 
+  AnimatedCard,
+  ContentReveal,
+  MagneticButton
+} from "../components/AnimatedComponents";
 
 export default function Products() {
   const { language, content } = useLanguage();
@@ -14,6 +24,7 @@ export default function Products() {
   const [showSubFilters, setShowSubFilters] = useState(false);
   const [quantities, setQuantities] = useState({});
   const [wishlist, setWishlist] = useState({});
+  const [notification, setNotification] = useState({ isVisible: false, product: null, quantity: 1 });
 
   // Products data array
   const products = [
@@ -36,7 +47,7 @@ export default function Products() {
       alt: "Prickly Pear Oil Anti-Aging Serum",
       oldPrice: "950.00 EGP",
       price: 599,
-      priceDisplay: "699.00 EGP",
+      priceDisplay: "599.00 EGP",
       contentKey: "serum",
     },
     {
@@ -54,8 +65,18 @@ export default function Products() {
 
   const handleAddToCart = (product, productId) => {
     const quantity = quantities[productId] || 1;
-    addToCart({ ...product, quantity });
-    alert(`تم إضافة ${product.name} إلى السلة!`);
+    const productWithContent = {
+      ...product,
+      name: content[language].products[product.contentKey]?.name || product.name,
+      nameAr: content[language].products[product.contentKey]?.name || product.name,
+      quantity
+    };
+    addToCart(productWithContent);
+    setNotification({ 
+      isVisible: true, 
+      product: productWithContent, 
+      quantity 
+    });
   };
 
   const handleQuantityChange = (productId, delta) => {
@@ -134,53 +155,74 @@ export default function Products() {
   };
 
   return (
-    <>
+    <PageTransition>
       {/* Hero Section */}
-      <section className={styles.hero}>
-        <div className="container">
-          <div className={styles.heroContent}>
-            <h1>{content[language].products.hero.title}</h1>
-            {/* <p>{content[language].products.hero.subtitle}</p> */}
-            <div className={styles.premiumBadge}>
-              <span>{content[language].products.hero.badge}</span>
+      <ScrollReveal>
+        <section className={styles.hero}>
+          <div className="container">
+            <div className={styles.heroContent}>
+              <ScrollReveal>
+                <h1>{content[language].products.hero.title}</h1>
+              </ScrollReveal>
+              {/* <p>{content[language].products.hero.subtitle}</p> */}
+              <ScrollReveal delay={0.3}>
+                <div className={styles.premiumBadge}>
+                  <span>{content[language].products.hero.badge}</span>
+                </div>
+              </ScrollReveal>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Products Grid */}
       <section className={styles.productsSection}>
         <div className="container">
           {/* <h2>{content[language].products.collection.title}</h2> */}
           {/* Product Categories Filter */}
-          <section className={styles.filters}>
-            <div className="container">
-              <div className={styles.filterTabs}>
-                <button
-                  className={`${styles.filterTab} ${
-                    activeFilter === "all" ? styles.active : ""
-                  }`}
-                  onClick={(e) => handleFilterClick("all", e)}
-                >
-                  {content[language].products.filters.all}
-                </button>
-                <button
-                  className={`${styles.filterTab} ${
-                    activeFilter === "healthcare" ? styles.active : ""
-                  }`}
-                  onClick={(e) => handleFilterClick("healthcare", e)}
-                >
-                  {content[language].products.filters.healthcare}
-                </button>
-                <button
-                  className={`${styles.filterTab} ${
-                    activeFilter === "skincare" ? styles.active : ""
-                  }`}
-                  onClick={(e) => handleFilterClick("skincare", e)}
-                >
-                  {content[language].products.filters.skincare}
-                </button>
-              </div>
+          <ScrollReveal>
+            <section className={styles.filters}>
+              <div className="container">
+                <StaggerContainer>
+                  <div className={styles.filterTabs}>
+                    <StaggerItem>
+                      <MagneticButton>
+                        <button
+                          className={`${styles.filterTab} ${
+                            activeFilter === "all" ? styles.active : ""
+                          }`}
+                          onClick={(e) => handleFilterClick("all", e)}
+                        >
+                          {content[language].products.filters.all}
+                        </button>
+                      </MagneticButton>
+                    </StaggerItem>
+                    <StaggerItem>
+                      <MagneticButton>
+                        <button
+                          className={`${styles.filterTab} ${
+                            activeFilter === "healthcare" ? styles.active : ""
+                          }`}
+                          onClick={(e) => handleFilterClick("healthcare", e)}
+                        >
+                          {content[language].products.filters.healthcare}
+                        </button>
+                      </MagneticButton>
+                    </StaggerItem>
+                    <StaggerItem>
+                      <MagneticButton>
+                        <button
+                          className={`${styles.filterTab} ${
+                            activeFilter === "skincare" ? styles.active : ""
+                          }`}
+                          onClick={(e) => handleFilterClick("skincare", e)}
+                        >
+                          {content[language].products.filters.skincare}
+                        </button>
+                      </MagneticButton>
+                    </StaggerItem>
+                  </div>
+                </StaggerContainer>
 
               {/* Sub-filters for Skincare */}
               {showSubFilters && (
@@ -221,16 +263,18 @@ export default function Products() {
               )}
             </div>
           </section>
+        </ScrollReveal>
 
-          <div className={styles.productsGrid}>
-            {products.map((product) => (
-              <div
-                key={product.id}
-                className={`${styles.productCard} ${
-                  styles[product.contentKey]
-                }`}
-                data-category={product.category}
-              >
+          <StaggerContainer>
+            <div className={styles.productsGrid}>
+              {products.map((product, index) => (
+                <StaggerItem key={product.id}>
+                  <AnimatedCard
+                    className={`${styles.productCard} ${
+                      styles[product.contentKey]
+                    }`}
+                    data-category={product.category}
+                  >
                 <div className={styles.discountBadge}>{product.discount}</div>
                 <div className={styles.productImageWrapper}>
                   <Image
@@ -320,15 +364,18 @@ export default function Products() {
                     <span className={styles.price}>{product.priceDisplay}</span>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+                  </AnimatedCard>
+                </StaggerItem>
+              ))}
+            </div>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* Healthcare Category */}
       {(activeFilter === "all" || activeFilter === "healthcare") && (
-        <section className={styles.categorySection} id="healthcare">
+        <ScrollReveal>
+          <section className={styles.categorySection} id="healthcare">
           <div className="container">
             <div className={styles.categoryHeader}>
               <div className={styles.categoryIcon}>🏥</div>
@@ -349,11 +396,13 @@ export default function Products() {
             </div>
           </div>
         </section>
+        </ScrollReveal>
       )}
 
       {/* Skincare Category */}
       {(activeFilter === "all" || activeFilter === "skincare" || activeFilter === "cleansers" || activeFilter === "moisturizers") && (
-        <section className={styles.categorySection} id="skincare">
+        <ScrollReveal>
+          <section className={styles.categorySection} id="skincare">
         <div className="container">
           <div className={styles.categoryHeader}>
             <div className={styles.categoryIcon}>🧴</div>
@@ -449,7 +498,16 @@ export default function Products() {
           </div>
         </div>
       </section>
+        </ScrollReveal>
       )}
-    </>
+      
+      {/* Cart Notification */}
+      <CartNotification
+        isVisible={notification.isVisible}
+        onClose={() => setNotification({ isVisible: false, product: null, quantity: 1 })}
+        product={notification.product}
+        quantity={notification.quantity}
+      />
+    </PageTransition>
   );
 }

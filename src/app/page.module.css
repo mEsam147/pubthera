@@ -25,7 +25,7 @@
 .promoBanner {
   background: linear-gradient(135deg, var(--primary-color) 0%, #FF6B6B 100%);
   color: var(--white);
-  /* padding: 0.75rem 0;s */
+  padding: 1rem 0;
   text-align: center;
   position: sticky;
   top: 0;
@@ -42,27 +42,32 @@
 }
 
 .promoText {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .promoLink {
-  /* background: var(--white); */
+  background: rgba(255, 255, 255, 0.2);
   color: var(--white);
-  padding: 0.5rem 1.5rem;
-  border-radius: 25px;
+  padding: 0.6rem 1.8rem;
+  border-radius: 30px;
   text-decoration: none;
   font-weight: bold;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   transition: all 0.3s ease;
-  /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); */
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
 .promoLink:hover {
-  transform: translateY(-2px);
-  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  background: #f8f8f8; */
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* Header Styles */
@@ -147,6 +152,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 0;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  flex-shrink: 0;
+  min-width: 150px;
 }
 
 .logo h1 {
@@ -156,6 +168,7 @@
   margin: 0;
   transition: all 0.3s ease;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .logo h1:hover {
@@ -174,7 +187,16 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-left: 1rem;
+  background: rgba(224, 60, 49, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  border: 1px solid rgba(224, 60, 49, 0.2);
+  transition: all 0.3s ease;
+}
+
+.languageSwitcher:hover {
+  background: rgba(224, 60, 49, 0.15);
+  border-color: rgba(224, 60, 49, 0.3);
 }
 
 .activeLanguage {
@@ -208,12 +230,19 @@
   color: var(--text-dark);
   font-weight: 500;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
   position: relative;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .cartLink:hover {
   color: var(--primary-color);
+  background: rgba(224, 60, 49, 0.1);
+  border-color: rgba(224, 60, 49, 0.2);
+  transform: translateY(-2px);
 }
 
 .cartCount {
@@ -232,6 +261,22 @@
 
 .navMenu {
   display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex: 1;
+  justify-content: center;
+}
+
+/* Header Actions (Cart + Language Switcher) */
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Mobile Actions */
+.mobileActions {
+  display: none;
   align-items: center;
   gap: 1rem;
 }
@@ -438,7 +483,9 @@
   margin-bottom: 1.5rem;
   font-weight: 700;
   animation: slideInLeft 1s ease-out;
-  line-height: 1.2;
+  line-height: 1.3;
+  white-space: pre-line;
+  display: block;
 }
 
 @keyframes slideInLeft {
@@ -1690,28 +1737,55 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .promoBanner {
-    padding: 0.6rem 0;
+    padding: 0.8rem 0;
   }
 
   .promoContent {
-    gap: 0.75rem;
+    gap: 1rem;
   }
 
   .promoText {
-    font-size: 0.6rem;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
   }
 
   .promoLink {
-    padding: 0.4rem 1rem;
-    font-size: 0.6rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.8rem;
+    border-radius: 25px;
   }
 
   .header {
     top: 2.2rem;
   }
 
+  .nav {
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+
+  .logo {
+    min-width: 120px;
+  }
+
+  .logo h1 {
+    font-size: 1.5rem;
+  }
+
+  .slogan {
+    font-size: 0.7rem;
+  }
+
   .navMenu {
     display: none;
+  }
+
+  .headerActions {
+    display: none;
+  }
+
+  .mobileActions {
+    display: flex;
   }
 
   .footerSocial {
@@ -1762,6 +1836,7 @@
 
   .heroContent h1 {
     font-size: 2.5rem;
+    white-space: pre-line;
   }
 
   /* Footer Responsive */
@@ -2056,6 +2131,7 @@
 
   .heroContent h1 {
     font-size: 2rem;
+    white-space: pre-line;
   }
 
   .heroContent p {

@@ -1,0 +1,282 @@
+/**
+ * Google Apps Script for PubThera Orders
+ * 
+ * Instructions:
+ * 1. Go to https://script.google.com/
+ * 2. Create a new project
+ * 3. Replace the default code with this code
+ * 4. Create a Google Sheet for orders
+ * 5. Update the SPREADSHEET_ID below
+ * 6. Deploy as web app with execute permissions for "Anyone"
+ * 7. Copy the web app URL to your React app
+ */
+
+// Replace with your Google Sheet ID
+// To get the ID: Open your Google Sheet, copy the ID from the URL
+// Example: https://docs.google.com/spreadsheets/d/1ABC123XYZ456/edit
+// The ID is: 1ABC123XYZ456
+const SPREADSHEET_ID = '1dLVVpqOasAoEcdIljKSWhKz393lUthvDiMjlQaLFcuM';
+const SHEET_NAME = 'Orders';
+
+/**
+ * Handle POST requests from the website
+ */
+function doPost(e) {
+  try {
+    // Enhanced logging for debugging
+    console.log('=== POST Request Received ===');
+    console.log('Full request object:', JSON.stringify(e, null, 2));
+    console.log('Post data:', e.postData);
+    console.log('Parameters:', e.parameter);
+    
+    let data;
+    
+    // Handle different content types
+    if (e.postData && e.postData.contents) {
+      console.log('Processing JSON data...');
+      try {
+        data = JSON.parse(e.postData.contents);
+        console.log('Parsed JSON data:', data);
+      } catch (jsonError) {
+        console.log('JSON parsing failed, using form data:', jsonError);
+        data = e.parameter;
+      }
+    } else {
+      console.log('Using parameter data...');
+      data = e.parameter;
+    }
+    
+    console.log('Final data to process:', data);
+    
+    // Check if SPREADSHEET_ID is set
+    if (SPREADSHEET_ID === 'YOUR_GOOGLE_SHEET_ID_HERE') {
+      throw new Error('SPREADSHEET_ID not configured. Please update the script with your Google Sheet ID.');
+    }
+    
+    // Validate required data
+    if (!data.customerName || !data.customerPhone) {
+      console.log('Missing required data:', {
+        customerName: data.customerName,
+        customerPhone: data.customerPhone
+      });
+      throw new Error('Missing required customer information');
+    }
+    
+    // Add order to spreadsheet
+    console.log('Adding order to spreadsheet...');
+    const result = addOrderToSheet(data);
+    console.log('Order added successfully:', result);
+    
+    // Send confirmation email (optional)
+    // sendConfirmationEmail(data);
+    
+    const response = {
+      success: true,
+      message: 'Order submitted successfully',
+      orderId: data.orderId,
+      timestamp: new Date().toISOString(),
+      rowAdded: result.row
+    };
+    
+    console.log('Sending response:', response);
+    
+    return ContentService
+      .createTextOutput(JSON.stringify(response))
+      .setMimeType(ContentService.MimeType.JSON);
+      
+  } catch (error) {
+    console.error('=== ERROR in doPost ===');
+    console.error('Error message:', error.message);
+    console.error('Error stack:', error.stack);
+    
+    const errorResponse = {
+      success: false,
+      error: error.toString(),
+      timestamp: new Date().toISOString(),
+      debug: {
+        spreadsheetId: SPREADSHEET_ID,
+        sheetName: SHEET_NAME
+      }
+    };
+    
+    console.log('Sending error response:', errorResponse);
+    
+    return ContentService
+      .createTextOutput(JSON.stringify(errorResponse))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+/**
+ * Handle GET requests (for testing)
+ */
+function doGet(e) {
+  return ContentService
+    .createTextOutput('PubThera Orders API is running')
+    .setMimeType(ContentService.MimeType.TEXT);
+}
+
+/**
+ * Add order data to Google Sheet
+ */
+function addOrderToSheet(data) {
+  try {
+    console.log('=== Adding Order to Sheet ===');
+    console.log('SPREADSHEET_ID:', SPREADSHEET_ID);
+    console.log('SHEET_NAME:', SHEET_NAME);
+    console.log('Data received:', data);
+    
+    const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+    console.log('Spreadsheet opened successfully');
+    
+    let sheet = spreadsheet.getSheetByName(SHEET_NAME);
+    console.log('Sheet found:', sheet ? 'Yes' : 'No');
+    
+    // Create sheet if it doesn't exist
+    if (!sheet) {
+      sheet = spreadsheet.insertSheet(SHEET_NAME);
+      
+      // Add headers
+      const headers = [
+        'Timestamp',
+        'Order ID',
+        'Customer Name',
+        'Phone',
+        'Address',
+        'City',
+        'Delivery Area',
+        'Notes',
+        'Items',
+        'Item Count',
+        'Subtotal (EGP)',
+        'Delivery Fee (EGP)',
+        'Discount (EGP)',
+        'Promo Code',
+        'Total (EGP)',
+        'Payment Method',
+        'Status'
+      ];
+      
+      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+      
+      // Format header row
+      const headerRange = sheet.getRange(1, 1, 1, headers.length);
+      headerRange.setBackground('#E03C31');
+      headerRange.setFontColor('#FFFFFF');
+      headerRange.setFontWeight('bold');
+    }
+    
+    // Prepare row data
+    const rowData = [
+      data.timestamp || new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo' }),
+      data.orderId || `PUB-${Date.now()}`,
+      data.customerName || '',
+      data.customerPhone || '',
+      data.customerAddress || '',
+      data.customerCity || '',
+      data.deliveryArea || '',
+      data.notes || '',
+      data.items || '',
+      data.itemCount || 0,
+      parseFloat(data.subtotal) || 0,
+      parseFloat(data.deliveryFee) || 0,
+      parseFloat(data.discount) || 0,
+      data.promoCode || '',
+      parseFloat(data.total) || 0,
+      data.paymentMethod || 'Cash on Delivery',
+      data.orderStatus || 'Pending'
+    ];
+    
+    // Add the new row
+    sheet.appendRow(rowData);
+    
+    // Auto-resize columns
+    sheet.autoResizeColumns(1, rowData.length);
+    
+    // Add conditional formatting for status
+    const lastRow = sheet.getLastRow();
+    const statusCell = sheet.getRange(lastRow, 17); // Status column
+    
+    if (data.orderStatus === 'Pending') {
+      statusCell.setBackground('#FFF3CD');
+    } else if (data.orderStatus === 'Completed') {
+      statusCell.setBackground('#D4EDDA');
+    }
+    
+    console.log('Order added to sheet successfully');
+    return { success: true, row: lastRow };
+    
+  } catch (error) {
+    console.error('Error adding to sheet:', error);
+    throw error;
+  }
+}
+
+/**
+ * Send confirmation email (optional feature)
+ */
+function sendConfirmationEmail(data) {
+  try {
+    const subject = `Order Confirmation - ${data.orderId}`;
+    const body = `
+Dear ${data.customerName},
+
+Thank you for your order from PubThera!
+
+Order Details:
+- Order ID: ${data.orderId}
+- Total: ${data.total} EGP
+- Payment: Cash on Delivery
+- Delivery Address: ${data.customerAddress}, ${data.customerCity}
+
+Items:
+${data.items}
+
+We will contact you soon to confirm your order.
+
+Best regards,
+PubThera Team
+    `;
+    
+    // Note: You'll need to set up email permissions
+    // MailApp.sendEmail(data.customerEmail, subject, body);
+    
+    console.log('Confirmation email prepared');
+  } catch (error) {
+    console.error('Error sending email:', error);
+  }
+}
+
+/**
+ * Test function to verify setup
+ */
+function testSetup() {
+  const testData = {
+    timestamp: new Date().toLocaleString(),
+    orderId: 'TEST-001',
+    customerName: 'Test Customer',
+    customerPhone: '01234567890',
+    customerAddress: 'Test Address',
+    customerCity: 'Cairo',
+    deliveryArea: 'cairo',
+    notes: 'Test order',
+    items: 'Test Product (x1) - 100 EGP',
+    itemCount: 1,
+    subtotal: 100,
+    deliveryFee: 65,
+    discount: 0,
+    promoCode: '',
+    total: 165,
+    paymentMethod: 'Cash on Delivery',
+    orderStatus: 'Test'
+  };
+  
+  try {
+    const result = addOrderToSheet(testData);
+    console.log('Test successful:', result);
+    return 'Test completed successfully';
+  } catch (error) {
+    console.error('Test failed:', error);
+    return 'Test failed: ' + error.toString();
+  }
+}

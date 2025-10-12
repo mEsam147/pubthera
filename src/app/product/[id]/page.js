@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "../../contexts/CartContext";
 import { useLanguage } from "../../contexts/LanguageContext";
+import CartNotification from "../../components/CartNotification";
 import styles from "./product.module.css";
 
 // Product data
@@ -14,7 +15,7 @@ const products = {
     id: "serum-1",
     name: "Prickly Pear Oil Anti-Aging Serum",
     nameAr: "سيروم زيت التين الشوكي المضاد للشيخوخة",
-    price: 699,
+    price: 599,
     oldPrice: "950.00 EGP",
     discount: "-26%",
     image: "/serum.svg",
@@ -158,6 +159,7 @@ export default function ProductDetail() {
   const [activeTab, setActiveTab] = useState("description");
   const [selectedImage, setSelectedImage] = useState(0);
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [notification, setNotification] = useState({ isVisible: false, product: null, quantity: 1 });
 
   const product = products[params.id];
 
@@ -179,7 +181,11 @@ export default function ProductDetail() {
     for (let i = 0; i < quantity; i++) {
       addToCart(product);
     }
-    alert(`تم إضافة ${quantity} من ${product.nameAr} إلى السلة!`);
+    setNotification({ 
+      isVisible: true, 
+      product: product, 
+      quantity 
+    });
   };
 
   return (
@@ -476,6 +482,14 @@ export default function ProductDetail() {
           </div>
         </div>
       </div>
+      
+      {/* Cart Notification */}
+      <CartNotification
+        isVisible={notification.isVisible}
+        onClose={() => setNotification({ isVisible: false, product: null, quantity: 1 })}
+        product={notification.product}
+        quantity={notification.quantity}
+      />
     </div>
   );
 }
