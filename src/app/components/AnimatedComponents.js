@@ -187,7 +187,7 @@ export const LoadingSpinner = () => {
   );
 };
 
-// Text reveal animation - only for strings
+// Text reveal animation - supports Arabic text
 export const TextReveal = ({ children, delay = 0 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
@@ -207,6 +207,69 @@ export const TextReveal = ({ children, delay = 0 }) => {
     );
   }
 
+  // Check if text contains Arabic characters
+  const hasArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(children);
+  
+  // For Arabic text, animate by words instead of characters
+  if (hasArabic) {
+    return (
+      <motion.span
+        ref={ref}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        variants={{
+          hidden: {},
+          visible: {
+            transition: {
+              staggerChildren: 0.1,
+              delayChildren: delay
+            }
+          }
+        }}
+        style={{ 
+          display: "block", 
+          whiteSpace: "pre-line",
+          fontFamily: "'Segoe UI', Tahoma, Arial, sans-serif",
+          textRendering: "optimizeLegibility",
+          fontFeatureSettings: '"liga", "kern", "calt"',
+          letterSpacing: "normal",
+          wordSpacing: "normal"
+        }}
+      >
+        {children.split(/(\s+|\n)/).map((segment, index) => {
+          if (segment === "\n") {
+            return <br key={index} />;
+          }
+          if (segment.trim() === "") {
+            return <span key={index}>{segment}</span>;
+          }
+          return (
+            <motion.span
+              key={index}
+              variants={{
+                hidden: {
+                  opacity: 0,
+                  y: 20
+                },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    duration: 0.4
+                  }
+                }
+              }}
+              style={{ display: "inline-block" }}
+            >
+              {segment}
+            </motion.span>
+          );
+        })}
+      </motion.span>
+    );
+  }
+
+  // For non-Arabic text, use character-by-character animation
   return (
     <motion.span
       ref={ref}

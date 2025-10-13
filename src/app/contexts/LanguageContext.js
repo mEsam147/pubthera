@@ -15,16 +15,27 @@ export const useLanguage = () => {
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState("en");
 
+  // Initialize language from localStorage on component mount
+  useEffect(() => {
+    const savedLanguage = localStorage.getItem("pubthera-language");
+    if (savedLanguage && (savedLanguage === "ar" || savedLanguage === "en")) {
+      setLanguage(savedLanguage);
+    }
+  }, []);
+
   const toggleLanguage = () => {
     const newLanguage = language === "en" ? "ar" : "en";
     setLanguage(newLanguage);
+    
+    // Save to localStorage for persistence
+    localStorage.setItem("pubthera-language", newLanguage);
 
     // Update document direction and language
     document.documentElement.lang = newLanguage;
     document.documentElement.dir = newLanguage === "ar" ? "rtl" : "ltr";
   };
 
-  // Set initial direction on component mount
+  // Set initial direction on component mount and when language changes
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";

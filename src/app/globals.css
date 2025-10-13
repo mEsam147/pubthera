@@ -35,6 +35,9 @@ body {
 /* Arabic Font Support */
 [dir="rtl"] {
   font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-feature-settings: "liga", "kern", "calt";
+  font-feature-settings: "liga", "kern", "calt";
 }
 
 [dir="rtl"] h1,
@@ -45,6 +48,14 @@ body {
 [dir="rtl"] h6 {
   font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
   font-weight: 700;
+  text-rendering: optimizeLegibility;
+  -webkit-font-feature-settings: "liga", "kern", "calt";
+  font-feature-settings: "liga", "kern", "calt";
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  white-space: normal !important;
+  font-variant-ligatures: normal;
+  -webkit-font-variant-ligatures: normal;
 }
 
 [dir="rtl"] p,
@@ -52,6 +63,11 @@ body {
 [dir="rtl"] div {
   font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
   line-height: 1.8;
+  text-rendering: optimizeLegibility;
+  -webkit-font-feature-settings: "liga", "kern", "calt";
+  font-feature-settings: "liga", "kern", "calt";
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
 }
 
 /* RTL Support */
