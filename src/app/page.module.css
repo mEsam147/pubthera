@@ -1915,10 +1915,16 @@
 
   [dir="rtl"] .nav {
     direction: rtl;
+    flex-direction: row-reverse;
   }
 
   [dir="rtl"] .mobileActions {
-    flex-direction: row-reverse;
+    flex-direction: row;
+    order: -1;
+  }
+
+  [dir="rtl"] .logo {
+    order: 1;
   }
 
   [dir="rtl"] .mobileMenu a {
@@ -2262,6 +2268,19 @@
   .mobileMenu .languageSwitcher .separator {
     font-size: 1.1rem;
     margin: 0 0.3rem;
+  }
+
+  [dir="rtl"] .nav {
+    flex-direction: row-reverse;
+  }
+
+  [dir="rtl"] .mobileActions {
+    flex-direction: row;
+    order: -1;
+  }
+
+  [dir="rtl"] .logo {
+    order: 1;
   }
 
   [dir="rtl"] .mobileMenu a {

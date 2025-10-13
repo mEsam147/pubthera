@@ -84,6 +84,21 @@ body {
   direction: rtl;
 }
 
+/* RTL Mobile Navigation */
+@media (max-width: 768px) {
+  [dir="rtl"] .nav {
+    flex-direction: row-reverse;
+  }
+  
+  [dir="rtl"] .mobileActions {
+    order: -1;
+  }
+  
+  [dir="rtl"] .logo {
+    order: 1;
+  }
+}
+
 [dir="rtl"] .navMenu {
   flex-direction: row-reverse;
   gap: 2rem;
