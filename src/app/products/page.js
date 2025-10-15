@@ -7,15 +7,6 @@ import styles from "./products.module.css";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useCart } from "../contexts/CartContext";
 import CartNotification from "../components/CartNotification";
-import { 
-  PageTransition, 
-  ScrollReveal, 
-  StaggerContainer, 
-  StaggerItem, 
-  AnimatedCard,
-  ContentReveal,
-  MagneticButton
-} from "../components/AnimatedComponents";
 
 export default function Products() {
   const { language, content } = useLanguage();
@@ -155,38 +146,36 @@ export default function Products() {
   };
 
   return (
-    <PageTransition>
+    <>
       {/* Hero Section */}
-      <ScrollReveal>
+      <section>
         <section className={styles.hero}>
           <div className="container">
             <div className={styles.heroContent}>
-              <ScrollReveal>
+              <section>
                 <h1>{content[language].products.hero.title}</h1>
-              </ScrollReveal>
+              </section>
               {/* <p>{content[language].products.hero.subtitle}</p> */}
-              <ScrollReveal delay={0.3}>
-                <div className={styles.premiumBadge}>
-                  <span>{content[language].products.hero.badge}</span>
-                </div>
-              </ScrollReveal>
+              <div className={styles.premiumBadge}>
+                <span>{content[language].products.hero.badge}</span>
+              </div>
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </section>
 
       {/* Products Grid */}
       <section className={styles.productsSection}>
         <div className="container">
           {/* <h2>{content[language].products.collection.title}</h2> */}
           {/* Product Categories Filter */}
-          <ScrollReveal>
+          <section>
             <section className={styles.filters}>
               <div className="container">
-                <StaggerContainer>
+                <div>
                   <div className={styles.filterTabs}>
-                    <StaggerItem>
-                      <MagneticButton>
+                    <div>
+                      <div>
                         <button
                           className={`${styles.filterTab} ${
                             activeFilter === "all" ? styles.active : ""
@@ -195,10 +184,10 @@ export default function Products() {
                         >
                           {content[language].products.filters.all}
                         </button>
-                      </MagneticButton>
-                    </StaggerItem>
-                    <StaggerItem>
-                      <MagneticButton>
+                      </div>
+                    </div>
+                    <div>
+                      <div>
                         <button
                           className={`${styles.filterTab} ${
                             activeFilter === "healthcare" ? styles.active : ""
@@ -207,10 +196,10 @@ export default function Products() {
                         >
                           {content[language].products.filters.healthcare}
                         </button>
-                      </MagneticButton>
-                    </StaggerItem>
-                    <StaggerItem>
-                      <MagneticButton>
+                      </div>
+                    </div>
+                    <div>
+                      <div>
                         <button
                           className={`${styles.filterTab} ${
                             activeFilter === "skincare" ? styles.active : ""
@@ -219,10 +208,10 @@ export default function Products() {
                         >
                           {content[language].products.filters.skincare}
                         </button>
-                      </MagneticButton>
-                    </StaggerItem>
+                      </div>
+                    </div>
                   </div>
-                </StaggerContainer>
+                </div>
 
               {/* Sub-filters for Skincare */}
               {showSubFilters && (
@@ -263,13 +252,13 @@ export default function Products() {
               )}
             </div>
           </section>
-        </ScrollReveal>
+        </section>
 
-          <StaggerContainer>
+          <div>
             <div className={styles.productsGrid}>
               {products.map((product, index) => (
-                <StaggerItem key={product.id}>
-                  <AnimatedCard
+                <div key={product.id}>
+                  <div
                     className={`${styles.productCard} ${
                       styles[product.contentKey]
                     }`}
@@ -364,17 +353,17 @@ export default function Products() {
                     <span className={styles.price}>{product.priceDisplay}</span>
                   </div>
                 </div>
-                  </AnimatedCard>
-                </StaggerItem>
+                  </div>
+                </div>
               ))}
             </div>
-          </StaggerContainer>
+          </div>
         </div>
       </section>
 
       {/* Healthcare Category */}
       {(activeFilter === "all" || activeFilter === "healthcare") && (
-        <ScrollReveal>
+        <section>
           <section className={styles.categorySection} id="healthcare">
           <div className="container">
             <div className={styles.categoryHeader}>
@@ -396,12 +385,12 @@ export default function Products() {
             </div>
           </div>
         </section>
-        </ScrollReveal>
+        </section>
       )}
 
       {/* Skincare Category */}
       {(activeFilter === "all" || activeFilter === "skincare" || activeFilter === "cleansers" || activeFilter === "moisturizers") && (
-        <ScrollReveal>
+        <section>
           <section className={styles.categorySection} id="skincare">
         <div className="container">
           <div className={styles.categoryHeader}>
@@ -498,7 +487,7 @@ export default function Products() {
           </div>
         </div>
       </section>
-        </ScrollReveal>
+        </section>
       )}
       
       {/* Cart Notification */}
@@ -508,6 +497,6 @@ export default function Products() {
         product={notification.product}
         quantity={notification.quantity}
       />
-    </PageTransition>
+    </>
   );
 }
