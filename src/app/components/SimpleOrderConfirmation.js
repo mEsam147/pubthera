@@ -171,7 +171,7 @@ export default function SimpleOrderConfirmation({
         {/* Actions */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
           <a
-            href="https://wa.me/201025553030"
+            href="https://wa.me/201031007445"
             target="_blank"
             rel="noopener noreferrer"
             style={{

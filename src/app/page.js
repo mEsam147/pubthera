@@ -155,7 +155,7 @@ export default function Home() {
             <div className={styles.introImage}>
               <Image
                 src="/tein.jpg"
-                alt="Prickly Pear Oil Cleanser"
+                alt="Prickly Pear - Body Lotion"
                 width={300}
                 height={350}
                 style={{ height: "auto", borderRadius: "8px" }}
@@ -191,7 +191,7 @@ export default function Home() {
             <div className={styles.introImage}>
               <Image
                 src="/moisturizer.svg"
-                alt="Prickly Pear Oil Moisturizer"
+                alt="Prickly Pear - Facial Moisturizer For Dry Skin"
                 width={300}
                 height={350}
               />

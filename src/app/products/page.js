@@ -12,30 +12,19 @@ export default function Products() {
   const { language, content } = useLanguage();
   const { addToCart } = useCart();
   const [activeFilter, setActiveFilter] = useState("all");
-  const [showSubFilters, setShowSubFilters] = useState(false);
   const [quantities, setQuantities] = useState({});
-  const [wishlist, setWishlist] = useState({});
   const [notification, setNotification] = useState({ isVisible: false, product: null, quantity: 1 });
+  const [hoveredProduct, setHoveredProduct] = useState(null);
 
   // Products data array
   const products = [
     {
-      id: "cleanser-1",
-      category: "cleansers",
-      discount: "-18%",
-      image: "/cleanser.svg",
-      alt: "Prickly Pear Oil Cleanser",
-      oldPrice: "490.00 EGP",
-      price: 399,
-      priceDisplay: "399.00 EGP",
-      contentKey: "cleanser",
-    },
-    {
       id: "serum-1",
-      category: "skincare",
+      category: "facial",
       discount: "-26%",
-      image: "/serum.svg",
-      alt: "Prickly Pear Oil Anti-Aging Serum",
+      image: "/دهنيه/DSC03982 (1).jpg",
+      hoverImage: "/دهنيه/DSC03986 (1).jpg",
+      alt: "Prickly Pear - Facial Moisturizer For Oily Skin",
       oldPrice: "950.00 EGP",
       price: 599,
       priceDisplay: "599.00 EGP",
@@ -43,14 +32,27 @@ export default function Products() {
     },
     {
       id: "moisturizer-1",
-      category: "moisturizers",
+      category: "facial",
       discount: "-32%",
-      image: "/moisturizer.svg",
-      alt: "Prickly Pear Oil Luxury Moisturizer",
+      image: "/جاف/DSC03983 (1).jpg",
+      hoverImage: "/جاف/DSC03987 (1).jpg",
+      alt: "Prickly Pear - Facial Moisturizer For Dry Skin",
       oldPrice: "590.00 EGP",
       price: 399,
       priceDisplay: "399.00 EGP",
       contentKey: "moisturizer",
+    },
+    {
+      id: "cleanser-1",
+      category: "body",
+      discount: "-18%",
+      image: "/لوشن/DSC03984 (1).jpg",
+      hoverImage: "/لوشن/DSC03985 (1).jpg",
+      alt: "Prickly Pear - Body Lotion",
+      oldPrice: "490.00 EGP",
+      price: 399,
+      priceDisplay: "399.00 EGP",
+      contentKey: "cleanser",
     },
   ];
 
@@ -78,71 +80,8 @@ export default function Products() {
     });
   };
 
-  const toggleWishlist = (productId) => {
-    setWishlist((prev) => ({ ...prev, [productId]: !prev[productId] }));
-  };
-
-  // Close sub-filters when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        !event.target.closest(`.${styles.subFilters}`) &&
-        !event.target.closest(`.${styles.filterTab}`)
-      ) {
-        setShowSubFilters(false);
-      }
-    };
-
-    if (showSubFilters) {
-      document.addEventListener("click", handleClickOutside);
-      return () => document.removeEventListener("click", handleClickOutside);
-    }
-  }, [showSubFilters]);
-
   const handleFilterClick = (category, event) => {
     setActiveFilter(category);
-
-    // Remove active class from all tabs
-    document.querySelectorAll(`.${styles.filterTab}`).forEach((tab) => {
-      tab.classList.remove(styles.active);
-    });
-
-    // Add active class to clicked tab
-    event.target.classList.add(styles.active);
-
-    // Show sub-filters for skincare
-    if (category === "skincare") {
-      setShowSubFilters(true);
-    } else {
-      setShowSubFilters(false);
-      // Show/hide products based on category
-      filterProducts(category);
-    }
-  };
-
-  const handleSubFilterClick = (subCategory) => {
-    setActiveFilter(subCategory);
-    setShowSubFilters(false);
-    filterProducts(subCategory);
-  };
-
-  const filterProducts = (category) => {
-    const products = document.querySelectorAll(`.${styles.productCard}`);
-    products.forEach((product) => {
-      if (category === "all") {
-        product.style.display = "block";
-      } else {
-        const productCategory = product.getAttribute("data-category");
-        if (
-          productCategory === category ||
-          productCategory?.includes(category)
-        ) {
-          product.style.display = "block";
-        } else {
-          product.style.display = "none";
-        }
-      }
-    });
   };
 
   return (
@@ -190,11 +129,11 @@ export default function Products() {
                       <div>
                         <button
                           className={`${styles.filterTab} ${
-                            activeFilter === "healthcare" ? styles.active : ""
+                            activeFilter === "facial" ? styles.active : ""
                           }`}
-                          onClick={(e) => handleFilterClick("healthcare", e)}
+                          onClick={(e) => handleFilterClick("facial", e)}
                         >
-                          {content[language].products.filters.healthcare}
+                          {language === "ar" ? "مرطبات الوجه" : "Facial Moisturizers"}
                         </button>
                       </div>
                     </div>
@@ -202,96 +141,49 @@ export default function Products() {
                       <div>
                         <button
                           className={`${styles.filterTab} ${
-                            activeFilter === "skincare" ? styles.active : ""
+                            activeFilter === "body" ? styles.active : ""
                           }`}
-                          onClick={(e) => handleFilterClick("skincare", e)}
+                          onClick={(e) => handleFilterClick("body", e)}
                         >
-                          {content[language].products.filters.skincare}
+                          {language === "ar" ? "مرطبات الجسم" : "Body Moisturizers"}
                         </button>
                       </div>
                     </div>
                   </div>
                 </div>
 
-              {/* Sub-filters for Skincare */}
-              {showSubFilters && (
-                <div className={styles.subFilters}>
-                  <div className={styles.subFilterTitle}>
-                    <h3>
-                      {content[language].products.filters.skincare} -{" "}
-                      {language === "ar" ? "اختر النوع" : "Choose Type"}
-                    </h3>
-                  </div>
-                  <div className={styles.subFilterTabs}>
-                    <button
-                      className={`${styles.subFilterTab} ${styles.facial}`}
-                      onClick={() => handleSubFilterClick("cleansers")}
-                    >
-                      <div className={styles.subFilterIcon}>🧴</div>
-                      <span>{content[language].products.filters.facial}</span>
-                      <p>
-                        {language === "ar"
-                          ? "للوجه والعناية اليومية"
-                          : "For face and daily care"}
-                      </p>
-                    </button>
-                    <button
-                      className={`${styles.subFilterTab} ${styles.body}`}
-                      onClick={() => handleSubFilterClick("moisturizers")}
-                    >
-                      <div className={styles.subFilterIcon}>🧴</div>
-                      <span>{content[language].products.filters.body}</span>
-                      <p>
-                        {language === "ar"
-                          ? "للجسم والترطيب الشامل"
-                          : "For body and complete hydration"}
-                      </p>
-                    </button>
-                  </div>
-                </div>
-              )}
             </div>
           </section>
         </section>
 
           <div>
             <div className={styles.productsGrid}>
-              {products.map((product, index) => (
+              {products
+                .filter((product) => 
+                  activeFilter === "all" || product.category === activeFilter
+                )
+                .map((product, index) => (
                 <div key={product.id}>
                   <div
                     className={`${styles.productCard} ${
                       styles[product.contentKey]
                     }`}
                     data-category={product.category}
+                    onMouseEnter={() => setHoveredProduct(product.id)}
+                    onMouseLeave={() => setHoveredProduct(null)}
                   >
                 <div className={styles.discountBadge}>{product.discount}</div>
                 <div className={styles.productImageWrapper}>
                   <Image
-                    src={product.image}
+                    src={hoveredProduct === product.id ? product.image : (product.hoverImage || product.image)}
                     alt={product.alt}
-                    width={250}
-                    height={300}
+                    width={350}
+                    height={400}
                     className={styles.productImage}
+                    quality={95}
+                    priority
                   />
                   <div className={styles.productActions}>
-                    <button
-                      className={`${styles.iconButton} ${
-                        wishlist[product.id] ? styles.active : ""
-                      }`}
-                      onClick={() => toggleWishlist(product.id)}
-                      aria-label="Add to wishlist"
-                    >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                      </svg>
-                    </button>
                     <Link
                       href={`/product/${product.id}`}
                       className={styles.iconButton}

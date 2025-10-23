@@ -13,141 +13,283 @@ import styles from "./product.module.css";
 const products = {
   "serum-1": {
     id: "serum-1",
-    name: "Prickly Pear Oil Anti-Aging Serum",
-    nameAr: "سيروم زيت التين الشوكي المضاد للشيخوخة",
+    name: "Prickly Pear - Facial Moisturizer For Oily Skin",
+    nameAr: "التين الشوكي - مرطب الوجه للبشرة الدهنية",
     price: 599,
     oldPrice: "950.00 EGP",
     discount: "-26%",
-    image: "/serum.svg",
-    images: ["/serum.svg", "/serum.svg", "/serum.svg", "/serum.svg"],
+    image: "/دهنيه/DSC03982 (1).jpg",
+    images: ["/دهنيه/DSC03982 (1).jpg", "/دهنيه/DSC03986 (1).jpg"],
     category: "skincare",
     subcategory: "facial",
     description:
-      "Our most concentrated formula featuring pure prickly pear oil. Each drop contains powerful compounds that regenerate skin cells and restore youthful radiance.",
+      "A lightweight cream specifically formulated for combined to oily skin. It provides effective hydration, minimizes blemishes, tightens pores and controls excess shine for a smooth and balanced complexion.",
     descriptionAr:
-      "تركيبتنا الأكثر تركيزاً التي تحتوي على زيت التين الشوكي النقي. كل قطرة تحتوي على مركبات قوية تجدد خلايا البشرة وتستعيد الإشراق الشبابي.",
+      "كريم خفيف الوزن مصمم خصيصًا للبشرة المختلطة إلى الدهنية. يوفر ترطيبًا فعالًا، ويقلل من الشوائب، ويشد المسام، ويتحكم في اللمعان الزائد، ليمنح البشرة مظهرًا ناعمًا ومتوازنًا.",
     ingredients: [
-      "زيت التين الشوكي النقي (من مليون بذرة ننتج لتر واحد فقط)",
-      "السيراميد",
-      "فيتامين E",
-      "مضادات الأكسدة الطبيعية",
+      "زيت بذور التين الشوكي (Opuntia Ficus-Indica)",
+      "نياسيناميد",
+      "حمض الهيالورونيك",
+      "مستخلص شجرة الشاي (Melaleuca Alternifolia)",
+      "جلسرين",
+      "بانثينول",
+      "حمض الماندليك",
+      "حمض الستريك",
+      "تري إيثانول أمين",
+      "دايميثيكون",
+      "نشا الذرة (Zea Mays Starch)",
+      "جليسريل ستيرات SE",
+      "حمض الستيريك",
+      "بنزوات الصوديوم",
+      "فينوكسي إيثانول",
+      "وماء نقي",
     ],
     ingredientsEn: [
-      "Pure prickly pear oil (from million seeds we produce only one liter)",
-      "Ceramides",
-      "Vitamin E",
-      "Natural antioxidants",
+      "Opuntia Ficus-Indica (Prickly Pear) Seed Oil 3%",
+      "Niacinamide 4%",
+      "Hyaluronic Acid 1%",
+      "Melaleuca Alternifolia (Tea Tree) Extract 1%",
+      "AHA 2%",
+      "Glycerin",
+      "Panthenol",
+      "Mandelic Acid",
+      "Citric Acid",
+      "Triethanolamine",
+      "Dimethicone",
+      "Zea Mays Starch (Corn Starch)",
+      "Glyceryl Stearate SE",
+      "Stearic Acid",
+      "Sodium Benzoate",
+      "Phenoxyethanol",
+      "Aqua",
     ],
     benefits: [
-      "أغلى زيت في العالم",
-      "ترطيب عميق ومكثف",
-      "تجديد خلايا البشرة",
-      "مكافحة علامات الشيخوخة",
-      "غني بالفيتامينات ومضادات الأكسدة",
+      "غير دهني – لا يترك أثرًا لزجًا",
+      "لا يسبب انسداد المسام (Non-comedogenic)",
+      "مناسب للبشرة الدهنية والمعرضة لظهور البثور",
+      "يناسب البشرة المعرضة لحب الشباب",
+      "يوفر ترطيبًا فعالًا ويقلل من الشوائب",
+      "يشد المسام ويتحكم في اللمعان الزائد",
     ],
     benefitsEn: [
-      "World's most expensive oil",
-      "Deep and intensive moisturization",
-      "Natural skin cell regeneration",
-      "Anti-aging properties",
-      "Rich in vitamins and antioxidants",
+      "Non-greasy, non-sticky texture",
+      "Non-comedogenic formula",
+      "Suitable for blemish prone and oily skin",
+      "Also suitable for acne prone skin",
+      "Provides effective hydration and minimizes blemishes",
+      "Tightens pores and controls excess shine",
     ],
     usage:
-      "Apply 2-3 drops to clean face and neck in the evening. Gently massage until absorbed. Use consistently for best results.",
+      "Massage a small amount on cleansed skin AM and PM.",
     usageAr:
-      "ضع 2-3 قطرات على الوجه والرقبة النظيفين في المساء. دلك بلطف حتى الامتصاص. استخدم بانتظام للحصول على أفضل النتائج.",
+      "يُدلّك القليل من الكريم على بشرة نظيفة صباحًا ومساءً.",
+    texture:
+      "Non-greasy, non-sticky, non-comedogenic.",
+    textureAr:
+      "غير دهني – لا يترك أثرًا لزجًا – لا يسبب انسداد المسام (Non-comedogenic).",
+    indications:
+      "Blemish prone skin and oily skin. Also suitable for acne prone skin.",
+    indicationsAr:
+      "مناسب للبشرة الدهنية والمعرضة لظهور البثور. كما يناسب البشرة المعرضة لحب الشباب.",
+    recommendations:
+      "For external use only. Keep out of reach of children. Avoid direct contact with the eyes. In case of eye contact, rinse thoroughly with water.",
+    recommendationsAr:
+      "للاستخدام الخارجي فقط. يُحفظ بعيدًا عن متناول الأطفال. تجنب ملامسة العينين مباشرة. في حال ملامسة العين، تُغسل جيدًا بالماء.",
+    storage:
+      "Keep at a temperature not exceeding 30 °C.",
+    storageAr:
+      "يُحفظ في درجة حرارة لا تتجاوز 30 درجة مئوية.",
   },
   "moisturizer-1": {
     id: "moisturizer-1",
-    name: "Prickly Pear Oil Luxury Moisturizer",
-    nameAr: "مرطب زيت التين الشوكي الفاخر",
+    name: "Prickly Pear - Facial Moisturizer For Dry Skin",
+    nameAr: "التين الشوكي - مرطب الوجه للبشرة الجافة",
     price: 399,
     oldPrice: "590.00 EGP",
     discount: "-32%",
-    image: "/moisturizer.svg",
-    images: ["/moisturizer.svg", "/moisturizer.svg", "/moisturizer.svg", "/moisturizer.svg"],
+    image: "/جاف/DSC03983 (1).jpg",
+    images: ["/جاف/DSC03983 (1).jpg", "/جاف/DSC03987 (1).jpg"],
     category: "skincare",
     subcategory: "facial",
     description:
-      "Indulge in ultimate skincare luxury. This premium moisturizer delivers deep hydration while providing powerful anti-aging benefits.",
+      "A deeply hydrating and nourishing cream specifically formulated for dry skin. It provides intense hydration, strengthens the skin barrier, soothes irritation and locks in moisture for a soft, smooth and nourished complexion.",
     descriptionAr:
-      "انغمس في رفاهية العناية بالبشرة المطلقة. هذا المرطب المتميز يوفر ترطيباً عميقاً مع فوائد قوية مضادة للشيخوخة.",
+      "كريم مرطب بعمق ومغذٍّ مصمم خصيصًا للبشرة الجافة. يمنح ترطيبًا مكثفًا وطويل الأمد، يقوي الحاجز الواقي للبشرة، يهدئ التهيُّج، و يحتفظ بالرطوبة داخل الجلد ليترك البشرة ناعمة، ملساء، ومغذية بوضوح.",
     ingredients: [
-      "زيت التين الشوكي",
-      "السيراميد",
+      "زيت بذور التين الشوكي (Opuntia Ficus-Indica)",
+      "سيراميد NP",
+      "سيراميد AP",
+      "سيراميد EOP",
       "حمض الهيالورونيك",
-      "عوامل الترطيب الطبيعية",
+      "جلسرين",
+      "بانثينول",
+      "أسيتات التوكوفيرول (فيتامين هـ)",
+      "كابريليك ترايجليسيرايد",
+      "تري إيثانول أمين",
+      "دايميثيكون",
+      "كاربومير",
+      "سيتيل ألكحول",
+      "غليسيريل ستيرات SE",
+      "سيتيرييث 20",
+      "فينوكسي ايثانول",
+      "وماء نقي",
     ],
     ingredientsEn: [
-      "Prickly pear oil",
-      "Ceramides",
-      "Hyaluronic acid",
-      "Natural moisturizing factors",
+      "OPUNTIA FICUS-INDICA (Prickly Pear) Seed Oil 3%",
+      "Ceramide NP 3%",
+      "Ceramide AP",
+      "Ceramide EOP",
+      "Hyaluronic acid 1%",
+      "Panthenol 3%",
+      "Vitamin E 0.5%",
+      "Glycerin",
+      "Tocopheryl acetate",
+      "Caprylic triglyceride",
+      "Triethanolamine",
+      "Dimethicone",
+      "Carbomer",
+      "Cetearyl Alcohol",
+      "Glyceryl Stearate SE",
+      "Ceteareth 20",
+      "Phenoxyethanol",
+      "Aqua",
     ],
     benefits: [
-      "ترطيب لمدة 24 ساعة",
-      "شد وتقوية البشرة",
-      "تجربة عناية فاخرة",
-      "مناسب لجميع أنواع البشرة",
-      "امتصاص سريع وغير دهني",
+      "كريمي – سريع الامتصاص – غير دهني",
+      "مناسب للبشرة الجافة والجافة جدًا",
+      "يمكن استخدامه للبشرة العادية",
+      "يمنح ترطيبًا مكثفًا وطويل الأمد",
+      "يقوي الحاجز الواقي للبشرة",
+      "يهدئ التهيُّج ويحتفظ بالرطوبة",
     ],
     benefitsEn: [
-      "24-hour deep hydration",
-      "Firms and tightens skin",
-      "Luxury skincare experience",
-      "Suitable for all skin types",
-      "Fast absorption, non-greasy",
+      "Creamy, fast-absorbing, non-greasy texture",
+      "Suitable for dry and very dry skin",
+      "Also suitable for normal skin type",
+      "Provides intense and long-lasting hydration",
+      "Strengthens the skin barrier",
+      "Soothes irritation and locks in moisture",
     ],
     usage:
-      "Apply morning and evening to clean face and neck. Massage gently in upward circular motions.",
+      "Massage a small amount on cleansed skin AM and PM.",
     usageAr:
-      "يُطبق صباحاً ومساءً على الوجه والرقبة النظيفين. دلك بلطف بحركات دائرية للأعلى.",
+      "يُدلّك القليل من الكريم على بشرة نظيفة صباحًا ومساءً.",
+    texture:
+      "Creamy, fast-absorbing, non-greasy.",
+    textureAr:
+      "كريمي – سريع الامتصاص – غير دهني.",
+    indications:
+      "Dry and very dry skin. Also suitable for normal skin type.",
+    indicationsAr:
+      "مناسب للبشرة الجافة والجافة جدًا. كما يمكن استخدامه للبشرة العادية.",
+    recommendations:
+      "For external use only. Keep out of reach of children. Avoid direct contact with the eyes. In case of eye contact, rinse thoroughly with water.",
+    recommendationsAr:
+      "للاستخدام الخارجي فقط. يُحفظ بعيدًا عن متناول الأطفال. يُتجنب ملامسة العينين مباشرة. في حال ملامسة العين، تُغسل جيدًا بالماء.",
+    storage:
+      "Keep at a temperature not exceeding 30 °C.",
+    storageAr:
+      "يُحفظ في درجة حرارة لا تتجاوز 30 درجة مئوية.",
   },
   "cleanser-1": {
     id: "cleanser-1",
-    name: "Prickly Pear Oil Gentle Cleanser",
-    nameAr: "منظف زيت التين الشوكي اللطيف",
+    name: "Prickly Pear - Body Lotion",
+    nameAr: "التين الشوكي - لوشن الجسم",
     price: 399,
     oldPrice: "490.00 EGP",
     discount: "-18%",
-    image: "/cleanser.svg",
-    images: ["/cleanser.svg", "/moisturizer.svg", "/cleanser.svg", "/moisturizer.svg"],
+    image: "/لوشن/DSC03984 (1).jpg",
+    images: ["/لوشن/DSC03984 (1).jpg", "/لوشن/DSC03985 (1).jpg"],
     category: "skincare",
-    subcategory: "facial",
+    subcategory: "body",
     description:
-      "A gentle yet effective cleanser that removes impurities while nourishing your skin with precious prickly pear oil.",
+      "A deeply moisturizing and nourishing body lotion suitable for all skin types. It delivers long-lasting hydration, enhances skin elasticity, strengthens the skin barrier and absorbs quickly without feeling greasy. Enriched with nourishing ingredients it leaves the skin soft, smooth and replenished throughout the day.",
     descriptionAr:
-      "منظف لطيف وفعال يزيل الشوائب بينما يغذي بشرتك بزيت التين الشوكي الثمين.",
+      "لوشن غني بالترطيب والتغذية يناسب جميع أنواع البشرة. يمنح ترطيبًا عميقًا وطويل الأمد، ويعزز مرونة البشرة، ويقوي حاجزها الواقي. يُمتص بسرعة دون أن يترك أي أثر دهني، وبفضل تركيبته الغنية بالمكونات المغذية، يترك البشرة ناعمة، ملساء، ومنتعشة طوال اليوم.",
     ingredients: [
-      "زيت التين الشوكي",
-      "منظفات لطيفة",
-      "الجليسرين",
-      "مستخلصات طبيعية",
+      "زيت بذور التين الشوكي (Opuntia Ficus-Indica)",
+      "سيراميد NP",
+      "سيراميد AP",
+      "سيراميد EOP",
+      "حمض الهيالورونيك",
+      "جلسرين",
+      "بانثينول",
+      "زيت اللوز الحلو (Prunus Amygdalus Dulcis)",
+      "كابريليك/كابريك ترايجليسيرايد",
+      "مستخلص الألوفيرا (Aloe Barbadensis)",
+      "زبدة الشيا (Butyrospermum Parkii Butter)",
+      "ألانتوين",
+      "يوريا",
+      "تري إيثانول أمين",
+      "دايميثيكون",
+      "كاربومير",
+      "سيتيل ألكحول",
+      "جليسريل ستيرات SE",
+      "سيتيرييث 20",
+      "فينوكسي إيثانول",
+      "وماء نقي",
     ],
     ingredientsEn: [
-      "Prickly pear oil",
-      "Gentle surfactants",
+      "OPUNTIA FICUS-INDICA (prickly pear) Seed Oil 2%",
+      "Ceramide NP 1.5%",
+      "Ceramide AP",
+      "Ceramide EOP",
+      "Hyaluronic acid 0.5%",
+      "Sweet Almond Oil 3%",
+      "Shea Butter 2%",
+      "Urea 5%",
       "Glycerin",
-      "Natural extracts",
+      "Panthenol",
+      "PRUNUS AMYGDALUS DULCIS (Sweet Almond) Oil",
+      "Caprylic/Capric Triglyceride",
+      "Aloe Barbadensis (aloe vera) Extract",
+      "Butyrospermum Parkii Butter",
+      "Allantoin",
+      "Triethanolamine",
+      "Dimethicone",
+      "Carbomer",
+      "Cetearyl Alcohol",
+      "Glyceryl Stearate SE",
+      "Ceteareth 20",
+      "Phenoxyethanol",
+      "Aqua",
     ],
     benefits: [
-      "تنظيف عميق ولطيف",
-      "يحافظ على رطوبة البشرة",
-      "مناسب للبشرة الحساسة",
-      "لا يسبب جفاف البشرة",
-      "رائحة طبيعية منعشة",
+      "ملمس ناعم وسريع الامتصاص",
+      "لمسة خفيفة وغير دهنية",
+      "مناسب لجميع أنواع البشرة",
+      "يمنح ترطيبًا طويل الأمد",
+      "يعزز مرونة البشرة ويقوي حاجزها",
+      "يمتص بسرعة دون أثر دهني",
     ],
     benefitsEn: [
-      "Deep yet gentle cleansing",
-      "Maintains skin moisture",
-      "Suitable for sensitive skin",
-      "Does not cause skin dryness",
-      "Natural refreshing fragrance",
+      "Luxuriously smooth and fast-absorbing texture",
+      "Lightweight, non-greasy feel",
+      "Suitable for all skin types",
+      "Provides long-lasting hydration",
+      "Enhances skin elasticity and strengthens barrier",
+      "Absorbs quickly without feeling greasy",
     ],
     usage:
-      "Apply to damp skin, massage gently, then rinse with warm water. Use morning and evening.",
+      "Gently massage a generous amount onto your body after a shower or whenever your skin needs deep hydration and nourishment. For best results, use daily.",
     usageAr:
-      "يُطبق على البشرة الرطبة، يُدلك بلطف، ثم يُشطف بالماء الدافئ. يُستخدم صباحاً ومساءً.",
+      "يُدلّك كمية مناسبة من اللوشن برفق على الجسم بعد الاستحمام، أو في أي وقت تحتاج فيه البشرة إلى ترطيب وتغذية عميقة. لأفضل النتائج، يُستخدم يوميًا.",
+    texture:
+      "Luxuriously smooth and fast-absorbing with a lightweight, non-greasy feel, leaving your skin soft, supple and refreshed.",
+    textureAr:
+      "ملمس ناعم وسريع الامتصاص، لمسة خفيفة وغير دهنية تمنح البشرة إحساسًا بالنعومة والانتعاش الفوري.",
+    indications:
+      "Suitable for all skin types, providing long-lasting hydration and care for healthy and radiant skin.",
+    indicationsAr:
+      "مناسب لجميع أنواع البشرة، يمنح ترطيبًا طويل الأمد وعناية متكاملة لبشرة صحية ومشرقة.",
+    recommendations:
+      "For external use only. Keep out of reach of children. Avoid direct contact with the eyes. In case of eye contact, rinse thoroughly with water.",
+    recommendationsAr:
+      "للاستخدام الخارجي فقط. يُحفظ بعيدًا عن متناول الأطفال. يُتجنب ملامسة العينين مباشرة. في حال ملامسة العين، تُغسل جيدًا بالماء.",
+    storage:
+      "Keep at a temperature not exceeding 30 °C.",
+    storageAr:
+      "يُحفظ في درجة حرارة لا تتجاوز 30 درجة مئوية.",
   },
 };
 
@@ -158,7 +300,6 @@ export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
   const [selectedImage, setSelectedImage] = useState(0);
-  const [isWishlisted, setIsWishlisted] = useState(false);
   const [notification, setNotification] = useState({ isVisible: false, product: null, quantity: 1 });
 
   const product = products[params.id];
@@ -219,8 +360,9 @@ export default function ProductDetail() {
                   <Image
                     src={img}
                     alt={`${product.name} ${index + 1}`}
-                    width={80}
-                    height={80}
+                    width={90}
+                    height={90}
+                    quality={95}
                   />
                 </div>
               ))}
@@ -253,9 +395,12 @@ export default function ProductDetail() {
                 <Image
                   src={product.images[selectedImage]}
                   alt={product.name}
-                  width={400}
-                  height={500}
+                  width={600}
+                  height={600}
                   className={styles.productImg}
+                  quality={95}
+                  priority
+                  style={{ objectFit: 'contain' }}
                 />
 
                 {/* Next Arrow */}
@@ -345,13 +490,6 @@ export default function ProductDetail() {
               <button onClick={handleAddToCart} className={styles.addToCartBtn}>
                 🛒 ADD TO CART
               </button>
-              <div className={styles.orDivider}>OR</div>
-              <button
-                className={styles.wishlistBtn}
-                onClick={() => setIsWishlisted(!isWishlisted)}
-              >
-                {isWishlisted ? "❤️" : "🤍"} ADD TO WISHLIST
-              </button>
             </div>
 
             {/* <button className={styles.buyNowBtn}>
@@ -409,6 +547,38 @@ export default function ProductDetail() {
             >
               {content[language].productDetail.tabs.usage}
             </button>
+            <button
+              className={`${styles.tabHeader} ${
+                activeTab === "texture" ? styles.active : ""
+              }`}
+              onClick={() => setActiveTab("texture")}
+            >
+              {language === "ar" ? "الملمس" : "Texture"}
+            </button>
+            <button
+              className={`${styles.tabHeader} ${
+                activeTab === "indications" ? styles.active : ""
+              }`}
+              onClick={() => setActiveTab("indications")}
+            >
+              {language === "ar" ? "دواعي الاستخدام" : "Indications"}
+            </button>
+            <button
+              className={`${styles.tabHeader} ${
+                activeTab === "recommendations" ? styles.active : ""
+              }`}
+              onClick={() => setActiveTab("recommendations")}
+            >
+              {language === "ar" ? "الاحتياطات" : "Recommendations"}
+            </button>
+            <button
+              className={`${styles.tabHeader} ${
+                activeTab === "storage" ? styles.active : ""
+              }`}
+              onClick={() => setActiveTab("storage")}
+            >
+              {language === "ar" ? "التخزين" : "Storage"}
+            </button>
           </div>
 
           <div className={styles.tabContent}>
@@ -441,6 +611,34 @@ export default function ProductDetail() {
               <div className={styles.tabPane}>
                 <h3>{content[language].productDetail.tabs.usage}</h3>
                 <p>{language === "ar" ? product.usageAr : product.usage}</p>
+              </div>
+            )}
+
+            {activeTab === "texture" && (
+              <div className={styles.tabPane}>
+                <h3>{language === "ar" ? "الملمس" : "Texture"}</h3>
+                <p>{language === "ar" ? product.textureAr : product.texture}</p>
+              </div>
+            )}
+
+            {activeTab === "indications" && (
+              <div className={styles.tabPane}>
+                <h3>{language === "ar" ? "دواعي الاستخدام" : "Indications"}</h3>
+                <p>{language === "ar" ? product.indicationsAr : product.indications}</p>
+              </div>
+            )}
+
+            {activeTab === "recommendations" && (
+              <div className={styles.tabPane}>
+                <h3>{language === "ar" ? "الاحتياطات" : "Recommendations"}</h3>
+                <p>{language === "ar" ? product.recommendationsAr : product.recommendations}</p>
+              </div>
+            )}
+
+            {activeTab === "storage" && (
+              <div className={styles.tabPane}>
+                <h3>{language === "ar" ? "التخزين" : "Storage"}</h3>
+                <p>{language === "ar" ? product.storageAr : product.storage}</p>
               </div>
             )}
           </div>

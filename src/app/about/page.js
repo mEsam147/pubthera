@@ -160,7 +160,7 @@ export default function About() {
             <div className={styles.productCard}>
               <Image
                 src="/cleanser.svg"
-                alt="Prickly Pear Cleanser"
+                alt="Prickly Pear - Body Lotion"
                 width={200}
                 height={250}
               />
@@ -170,7 +170,7 @@ export default function About() {
             <div className={styles.productCard}>
               <Image
                 src="/serum.svg"
-                alt="Anti-Aging Serum"
+                alt="Prickly Pear - Facial Moisturizer For Oily Skin"
                 width={200}
                 height={250}
               />
@@ -180,7 +180,7 @@ export default function About() {
             <div className={styles.productCard}>
               <Image
                 src="/moisturizer.svg"
-                alt="Luxury Moisturizer"
+                alt="Prickly Pear - Facial Moisturizer For Dry Skin"
                 width={200}
                 height={250}
               />

@@ -277,19 +277,19 @@ export const LanguageProvider = ({ children }) => {
         products: {
           title: "Our Premium Collection",
           cleanser: {
-            title: "Prickly Pear Oil Gentle Cleanser",
+            title: "Prickly Pear - Body Lotion",
             description:
-              "Luxurious cleansing with the power of rare prickly pear oil",
+              "Nourishing body lotion with the power of rare prickly pear oil",
           },
           serum: {
-            title: "Anti-Aging Serum",
+            title: "Facial Moisturizer For Oily Skin",
             description:
-              "Concentrated prickly pear oil for maximum anti-aging benefits",
+              "Lightweight moisturizer that balances oil production",
           },
           moisturizer: {
-            title: "Luxury Moisturizer",
+            title: "Facial Moisturizer For Dry Skin",
             description:
-              "Ultimate hydration with premium prickly pear oil infusion",
+              "Rich hydration for dry skin with prickly pear oil",
           },
         },
         values: {
@@ -334,9 +334,9 @@ export const LanguageProvider = ({ children }) => {
           orderButton: "Order Now - Cash on Delivery",
           cleanser: {
             badge: "Best Seller",
-            title: "Prickly Pear Oil Gentle Cleanser",
+            title: "Prickly Pear - Body Lotion",
             description:
-              "Luxurious cleansing with the power of rare prickly pear oil. Gently removes impurities ",
+              "Nourishing body lotion with rare prickly pear oil. Deeply moisturizes and softens skin",
             price: "Premium Formula",
             features: {
               oil: "World's most expensive prickly pear oil",
@@ -346,9 +346,9 @@ export const LanguageProvider = ({ children }) => {
           },
           serum: {
             badge: "Premium",
-            title: "Anti-Aging Serum",
+            title: "Facial Moisturizer For Oily Skin",
             description:
-              "Concentrated prickly pear oil serum for maximum anti-aging benefits. Reduces fine lines and promotes skin regeneration.",
+              "Lightweight moisturizer specially formulated for oily skin. Balances oil production without clogging pores.",
             price: "Luxury Treatment",
             features: {
               concentration: "High concentration formula",
@@ -358,9 +358,9 @@ export const LanguageProvider = ({ children }) => {
           },
           moisturizer: {
             badge: "Luxury",
-            title: "Luxury Moisturizer",
+            title: "Facial Moisturizer For Dry Skin",
             description:
-              "Ultimate hydration with premium prickly pear oil infusion. Locks in moisture for 24-hour skin protection.",
+              "Rich intensive moisturizer for dry skin. Provides deep nourishment and long-lasting hydration.",
             price: "Ultimate Care",
             features: {
               hydration: "24-hour hydration",
@@ -381,7 +381,7 @@ export const LanguageProvider = ({ children }) => {
         },
         products: {
           cleanser: {
-            name: "Prickly Pear Oil Gentle Cleanser",
+            name: "Prickly Pear - Body Lotion",
             description:
               "A gentle yet effective cleanser that removes impurities while nourishing your skin with precious prickly pear oil.",
             benefits: [
@@ -395,7 +395,7 @@ export const LanguageProvider = ({ children }) => {
             moreDetails: "More Details",
           },
           serum: {
-            name: "Prickly Pear Oil Anti-Aging Serum",
+            name: "Prickly Pear - Facial Moisturizer For Oily Skin",
             description:
               "This world's most expensive oil serum delivers deep moisturization, promotes skin regeneration, and provides rich vitamins for youthful skin.",
             benefits: [
@@ -409,7 +409,7 @@ export const LanguageProvider = ({ children }) => {
             moreDetails: "More Details",
           },
           moisturizer: {
-            name: "Prickly Pear Oil Luxury Moisturizer",
+            name: "Prickly Pear - Facial Moisturizer For Dry Skin",
             description:
               "Indulge in ultimate skincare luxury. This premium moisturizer delivers deep hydration while providing powerful anti-aging benefits.",
             benefits: [
@@ -987,16 +987,16 @@ export const LanguageProvider = ({ children }) => {
         products: {
           title: "مجموعتنا المتميزة",
           cleanser: {
-            title: "منظف زيت التين الشوكي اللطيف",
-            description: "تنظيف فاخر بقوة زيت التين الشوكي النادر",
+            title: "التين الشوكي - لوشن الجسم",
+            description: "لوشن مغذي للجسم بقوة زيت التين الشوكي النادر",
           },
           serum: {
-            title: "سيروم مكافحة الشيخوخة",
-            description: "زيت التين الشوكي المركز لأقصى فوائد مكافحة الشيخوخة",
+            title: "مرطب الوجه للبشرة الدهنية",
+            description: "مرطب خفيف يوازن إنتاج الزيوت",
           },
           moisturizer: {
-            title: "مرطب فاخر",
-            description: "ترطيب مثالي مع تركيبة زيت التين الشوكي المتميزة",
+            title: "مرطب الوجه للبشرة الجافة",
+            description: "ترطيب غني للبشرة الجافة بزيت التين الشوكي",
           },
         },
         values: {
@@ -1034,9 +1034,9 @@ export const LanguageProvider = ({ children }) => {
           orderButton: "اطلب الآن - الدفع عند الاستلام",
           cleanser: {
             badge: "الأكثر مبيعاً",
-            title: "منظف زيت التين الشوكي اللطيف",
+            title: "التين الشوكي - لوشن الجسم",
             description:
-              "تنظيف فاخر بقوة زيت التين الشوكي النادر. ينظف الشوائب بلطف مع تغذية البشرة.",
+              "لوشن مغذي للجسم بزيت التين الشوكي النادر. يرطب بعمق وينعم البشرة",
             price: "تركيبة متميزة",
             features: {
               oil: "أغلى زيت تين شوكي في العالم",
@@ -1046,9 +1046,9 @@ export const LanguageProvider = ({ children }) => {
           },
           serum: {
             badge: "متميز",
-            title: "سيروم مكافحة الشيخوخة",
+            title: "مرطب الوجه للبشرة الدهنية",
             description:
-              "سيروم زيت التين الشوكي المركز لأقصى فوائد مكافحة الشيخوخة. يقلل الخطوط الدقيقة ويعزز تجديد البشرة.",
+              "مرطب خفيف مصمم خصيصاً للبشرة الدهنية. يوازن إنتاج الزيوت دون انسداد المسام.",
             price: "علاج فاخر",
             features: {
               concentration: "تركيبة عالية التركيز",
@@ -1058,9 +1058,9 @@ export const LanguageProvider = ({ children }) => {
           },
           moisturizer: {
             badge: "فاخر",
-            title: "مرطب فاخر",
+            title: "مرطب الوجه للبشرة الجافة",
             description:
-              "ترطيب مثالي مع تركيبة زيت التين الشوكي المتميزة. يحبس الرطوبة لحماية البشرة لمدة 24 ساعة.",
+              "مرطب غني ومكثف للبشرة الجافة. يوفر تغذية عميقة وترطيب طويل الأمد.",
             price: "عناية مثالية",
             features: {
               hydration: "ترطيب لمدة 24 ساعة",
@@ -1084,7 +1084,7 @@ export const LanguageProvider = ({ children }) => {
         },
         products: {
           cleanser: {
-            name: "منظف زيت التين الشوكي اللطيف",
+            name: "التين الشوكي - لوشن الجسم",
             description:
               "منظف لطيف وفعال يزيل الشوائب مع تغذية بشرتك بزيت التين الشوكي الثمين.",
             benefits: [
@@ -1098,7 +1098,7 @@ export const LanguageProvider = ({ children }) => {
             moreDetails: "تفاصيل أكثر",
           },
           serum: {
-            name: "سيروم زيت التين الشوكي المضاد للشيخوخة",
+            name: "التين الشوكي - مرطب الوجه للبشرة الدهنية",
             description:
               "سيروم أغلى زيت في العالم يوفر ترطيباً عميقاً ويعزز تجديد البشرة ويقدم فيتامينات غنية للبشرة الشابة.",
             benefits: [
@@ -1112,7 +1112,7 @@ export const LanguageProvider = ({ children }) => {
             moreDetails: "تفاصيل أكثر",
           },
           moisturizer: {
-            name: "مرطب زيت التين الشوكي الفاخر",
+            name: "التين الشوكي - مرطب الوجه للبشرة الجافة",
             description:
               "انغمس في الرفاهية المطلقة للعناية بالبشرة. هذا المرطب المتميز يوفر ترطيباً عميقاً مع فوائد قوية مضادة للشيخوخة.",
             benefits: [
