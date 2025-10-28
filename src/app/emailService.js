@@ -633,7 +633,6 @@ ${order.shippingAddress.city}, ${order.shippingAddress.country}
               <div style="font-size: 40px; margin-left: 15px;">✓</div>
               <div>
                 <h2 style="margin: 0; color: #0369a1; font-size: 20px;">تم استلام طلبك بنجاح!</h2>
-                <p style="margin: 5px 0 0 0; color: #0369a1; font-size: 14px;">سنتواصل معك قريباً لتأكيد الطلب وترتيب التوصيل</p>
               </div>
             </div>
           </div>

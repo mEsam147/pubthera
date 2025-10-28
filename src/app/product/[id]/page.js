@@ -18,8 +18,8 @@ const products = {
     price: 599,
     oldPrice: "950.00 EGP",
     discount: "-26%",
-    image: "/دهنيه/SHA01391.jpg",
-    images: ["/دهنيه/SHA01391.jpg", "/دهنيه/SHA01387.jpg", "/دهنيه/SHA01389.jpg", "/دهنيه/SHA01390.jpg"],
+    image: "/دهنيه/Oily 5.jpg",
+    images: ["/دهنيه/Oily 5.jpg", "/دهنيه/Oily 2.jpg", "/دهنيه/Oily 3.jpg", "/دهنيه/Oily 4.jpg", "/دهنيه/Oily 1.jpg"],
     category: "skincare",
     subcategory: "facial",
     description:
@@ -107,8 +107,8 @@ const products = {
     price: 399,
     oldPrice: "590.00 EGP",
     discount: "-32%",
-    image: "/جاف/SHA01379.jpg",
-    images: ["/جاف/SHA01379.jpg", "/جاف/DSC03987 (1).jpg", "/جاف/SHA01376.jpg", "/جاف/SHA01382.jpg", "/جاف/SHA01384.jpg", "/جاف/SHA01385.jpg"],
+    image: "/جاف/Dry 3.jpg",
+    images: ["/جاف/Dry 3.jpg", "/جاف/Dry 2.jpg", "/جاف/Dry 1.jpg", "/جاف/Dry 4.jpg", "/جاف/Dry 5.jpg"],
     category: "skincare",
     subcategory: "facial",
     description:
