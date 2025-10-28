@@ -403,7 +403,6 @@
 }
 
 .buyNowBtn {
-  /* width: 100%; */
   background: white;
   color: #000;
   border: 2px solid #000;
@@ -670,11 +669,16 @@
 
   .productImageSection {
     flex-direction: column;
+    gap: 1rem;
   }
 
   .thumbnailImages {
     flex-direction: row;
     order: 2;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0 1rem;
   }
 
   .mainImageWrapper {
@@ -683,8 +687,19 @@
   }
 
   .mainImage {
-    min-height: 400px;
-    padding: 2rem;
+    min-height: 350px;
+    padding: 1rem;
+    border-radius: 15px;
+  }
+
+  .productImg {
+    max-height: 400px;
+  }
+
+  .thumbnail {
+    width: 75px;
+    height: 75px;
+    border-radius: 8px;
   }
 
   .ingredientsIcons {
@@ -702,9 +717,10 @@
   }
 
   .sliderArrow {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     font-size: 2rem;
+    background: rgba(0, 0, 0, 0.6);
   }
 
   .sliderArrowLeft {
@@ -741,6 +757,23 @@
     width: 100%;
   }
 
+  .buyNowBtn,
+  .wishlistBtn {
+    width: 100%;
+  }
+
+  .shortDescription p {
+    font-size: 1rem;
+  }
+
+  .tabPane p {
+    font-size: 1rem;
+  }
+
+  .ingredientsList li {
+    font-size: 0.95rem;
+  }
+
   .tabHeaders {
     overflow-x: auto;
     flex-wrap: nowrap;
@@ -772,23 +805,175 @@
 
 @media (max-width: 480px) {
   .productDetail {
-    padding: 1rem 0;
+    padding: 0.5rem 0;
+  }
+
+  .breadcrumb {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    padding: 0 1rem;
   }
 
   .mainImage {
-    padding: 2rem;
+    padding: 0.8rem;
+    min-height: 280px;
+    border-radius: 12px;
   }
 
-  .productInfo h1 {
+  .productImg {
+    max-height: 320px;
+  }
+
+  .thumbnail {
+    width: 65px;
+    height: 65px;
+    border-radius: 6px;
+  }
+
+  .thumbnailImages {
+    gap: 0.4rem;
+    padding: 0 0.5rem;
+  }
+
+  .sliderArrow {
+    width: 40px;
+    height: 40px;
     font-size: 1.8rem;
   }
 
+  .sliderArrowLeft {
+    left: 0.3rem;
+  }
+
+  .sliderArrowRight {
+    right: 0.3rem;
+  }
+
+  .productInfo h1 {
+    font-size: 1.3rem;
+  }
+
+  .currentPrice {
+    font-size: 1.3rem;
+  }
+
+  .shortDescription p {
+    font-size: 0.95rem;
+  }
+
   .tabContent {
-    padding: 1.5rem;
+    padding: 1rem;
+  }
+
+  .tabPane h3 {
+    font-size: 1.2rem;
+  }
+
+  .tabPane p {
+    font-size: 0.95rem;
   }
 
   .keyFeatures {
+    padding: 1rem;
+  }
+
+  .keyFeatures h3 {
+    font-size: 1.1rem;
+  }
+
+  .keyFeatures li {
+    font-size: 0.9rem;
+  }
+
+  .ingredientsList li {
+    font-size: 0.9rem;
+    padding: 0.8rem;
+  }
+
+  .buyNowBtn,
+  .wishlistBtn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .relatedProducts h2 {
+    font-size: 1.5rem;
+  }
+
+  .relatedCard {
     padding: 1.5rem;
+  }
+
+  .relatedCard h4 {
+    font-size: 1rem;
+  }
+
+  .relatedCard p {
+    font-size: 0.95rem;
+  }
+
+  .shareSection {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-top: 1rem;
+  }
+
+  .shareSection span {
+    font-size: 0.9rem;
+  }
+
+  .socialIcons button {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+
+  .stockStatus {
+    margin-bottom: 1rem;
+  }
+
+  .inStock {
+    font-size: 0.85rem;
+  }
+}
+
+/* Extra Small Screens */
+@media (max-width: 360px) {
+  .mainImage {
+    padding: 0.5rem;
+    min-height: 250px;
+  }
+
+  .productImg {
+    max-height: 280px;
+  }
+
+  .thumbnail {
+    width: 55px;
+    height: 55px;
+  }
+
+  .thumbnailImages {
+    gap: 0.3rem;
+  }
+
+  .sliderArrow {
+    width: 35px;
+    height: 35px;
+    font-size: 1.5rem;
+  }
+
+  .productInfo h1 {
+    font-size: 1.1rem;
+  }
+
+  .currentPrice {
+    font-size: 1.2rem;
+  }
+
+  .tabHeader {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
   }
 }
 

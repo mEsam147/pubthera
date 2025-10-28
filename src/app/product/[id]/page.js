@@ -370,12 +370,7 @@ export default function ProductDetail() {
 
             {/* Main Product Image */}
             <div className={styles.mainImageWrapper}>
-              <div className={styles.saleBadge}>SALE {product.discount}</div>
-              <div className={styles.brandBadge}>
-                PubThera
-                <br />
-                <span>COSMETICS</span>
-              </div>
+              {product.discount && <div className={styles.saleBadge}>SALE {product.discount}</div>}
 
               <div className={styles.mainImage}>
                 {/* Previous Arrow */}

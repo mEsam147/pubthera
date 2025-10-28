@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function SimpleOrderConfirmation({ 
   isVisible, 
@@ -9,6 +10,7 @@ export default function SimpleOrderConfirmation({
   customerName = "",
   orderData = null
 }) {
+  const router = useRouter();
   console.log('SimpleOrderConfirmation:', { isVisible, customerName, orderData });
 
   useEffect(() => {
@@ -16,13 +18,7 @@ export default function SimpleOrderConfirmation({
       // Prevent body scroll when modal is open
       document.body.style.overflow = 'hidden';
       
-      // Auto close after 8 seconds
-      const timer = setTimeout(() => {
-        onClose();
-      }, 8000);
-      
       return () => {
-        clearTimeout(timer);
         // Restore body scroll when modal is closed
         document.body.style.overflow = 'unset';
       };
@@ -30,7 +26,7 @@ export default function SimpleOrderConfirmation({
       // Restore body scroll when modal is not visible
       document.body.style.overflow = 'unset';
     }
-  }, [isVisible, onClose]);
+  }, [isVisible]);
 
   if (!isVisible) return null;
 
@@ -38,22 +34,22 @@ export default function SimpleOrderConfirmation({
     ar: {
       title: "تم إرسال طلبك بنجاح! 🎉",
       subtitle: "شكراً لك على ثقتك في بابثيرا",
-      message: "سنتواصل معك قريباً لتأكيد طلبك وترتيب التوصيل",
       thankYou: `شكراً لك ${customerName || "عزيزي العميل"}`,
-      closeButton: "إغلاق",
-      whatsappMessage: "تواصل معنا عبر واتساب"
+      closeButton: "إغلاق"
     },
     en: {
       title: "Order Submitted Successfully! 🎉",
       subtitle: "Thank you for trusting PubThera",
-      message: "We will contact you soon to confirm your order and arrange delivery",
       thankYou: `Thank you ${customerName || "dear customer"}`,
-      closeButton: "Close",
-      whatsappMessage: "Contact us via WhatsApp"
+      closeButton: "Close"
     }
   };
 
   const currentContent = content[language] || content.en;
+
+  const handleClose = () => {
+    onClose();
+  };
 
   return (
     <div 
@@ -63,62 +59,82 @@ export default function SimpleOrderConfirmation({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
         zIndex: 999999,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '20px'
+        padding: '15px',
+        overflowY: 'auto'
       }}
       onClick={(e) => {
         // Close modal when clicking on backdrop
         if (e.target === e.currentTarget) {
-          onClose();
+          handleClose();
         }
       }}
     >
       <div style={{
         backgroundColor: 'white',
         borderRadius: '20px',
-        padding: '30px',
-        maxWidth: '500px',
+        padding: window.innerWidth <= 480 ? '25px 15px 20px' : '35px 30px 30px',
+        maxWidth: '550px',
         width: '100%',
+        maxHeight: '95vh',
+        overflowY: 'auto',
         textAlign: 'center',
-        boxShadow: '0 25px 50px rgba(0, 0, 0, 0.3)',
-        position: 'relative'
+        boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
+        position: 'relative',
+        margin: 'auto'
       }}>
         {/* Close button */}
         <button
-          onClick={onClose}
+          onClick={handleClose}
           style={{
             position: 'absolute',
             top: '15px',
-            right: '15px',
-            background: '#f3f4f6',
+            right: language === 'ar' ? 'auto' : '15px',
+            left: language === 'ar' ? '15px' : 'auto',
+            background: '#ef4444',
             border: 'none',
-            width: '35px',
-            height: '35px',
+            width: '40px',
+            height: '40px',
             borderRadius: '50%',
-            fontSize: '20px',
+            fontSize: '24px',
             cursor: 'pointer',
-            color: '#6b7280'
+            color: 'white',
+            fontWeight: 'bold',
+            transition: 'all 0.3s ease',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 2px 8px rgba(239, 68, 68, 0.3)'
+          }}
+          onMouseEnter={(e) => {
+            e.target.style.background = '#dc2626';
+            e.target.style.transform = 'scale(1.1)';
+          }}
+          onMouseLeave={(e) => {
+            e.target.style.background = '#ef4444';
+            e.target.style.transform = 'scale(1)';
           }}
         >
           ×
         </button>
 
         {/* Success Icon */}
-        <div style={{ marginBottom: '20px' }}>
+        <div style={{ marginBottom: window.innerWidth <= 480 ? '15px' : '20px' }}>
           <div style={{
-            width: '80px',
-            height: '80px',
+            width: window.innerWidth <= 480 ? '70px' : '90px',
+            height: window.innerWidth <= 480 ? '70px' : '90px',
             backgroundColor: '#22c55e',
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            margin: '0 auto 20px',
-            fontSize: '40px'
+            margin: '0 auto 15px',
+            fontSize: window.innerWidth <= 480 ? '35px' : '45px',
+            boxShadow: '0 4px 15px rgba(34, 197, 94, 0.3)'
           }}>
             ✓
           </div>
@@ -126,54 +142,37 @@ export default function SimpleOrderConfirmation({
 
         {/* Content */}
         <h2 style={{
-          fontSize: '24px',
+          fontSize: window.innerWidth <= 480 ? '20px' : '26px',
           fontWeight: 'bold',
           color: '#1f2937',
-          marginBottom: '10px'
+          marginBottom: '10px',
+          lineHeight: '1.3'
         }}>
           {currentContent.title}
         </h2>
         
         <p style={{
-          fontSize: '16px',
+          fontSize: window.innerWidth <= 480 ? '14px' : '16px',
           color: '#6b7280',
-          marginBottom: '25px'
+          marginBottom: window.innerWidth <= 480 ? '20px' : '25px'
         }}>
           {currentContent.subtitle}
         </p>
-
-        <div style={{
-          backgroundColor: '#f0f9ff',
-          borderRadius: '12px',
-          padding: '20px',
-          marginBottom: '20px',
-          border: '1px solid #e0f2fe'
-        }}>
-          <p style={{
-            fontSize: '14px',
-            color: '#0369a1',
-            lineHeight: '1.6',
-            margin: '0',
-            textAlign: 'center'
-          }}>
-            {currentContent.message}
-          </p>
-        </div>
 
         {/* Order Details */}
         {orderData && (
           <div style={{
             backgroundColor: '#f9fafb',
             borderRadius: '12px',
-            padding: '20px',
-            marginBottom: '20px',
+            padding: window.innerWidth <= 480 ? '15px' : '20px',
+            marginBottom: window.innerWidth <= 480 ? '15px' : '20px',
             textAlign: language === 'ar' ? 'right' : 'left'
           }}>
             <h3 style={{
-              fontSize: '16px',
+              fontSize: window.innerWidth <= 480 ? '14px' : '16px',
               fontWeight: 'bold',
               color: '#1f2937',
-              marginBottom: '15px',
+              marginBottom: '12px',
               borderBottom: '2px solid #E03C31',
               paddingBottom: '8px'
             }}>
@@ -182,10 +181,10 @@ export default function SimpleOrderConfirmation({
             
             {/* Customer Info */}
             <div style={{ marginBottom: '15px' }}>
-              <p style={{ fontSize: '14px', fontWeight: 'bold', color: '#374151', marginBottom: '8px' }}>
+              <p style={{ fontSize: window.innerWidth <= 480 ? '13px' : '14px', fontWeight: 'bold', color: '#374151', marginBottom: '8px' }}>
                 {language === 'ar' ? '👤 معلومات العميل:' : '👤 Customer Information:'}
               </p>
-              <div style={{ fontSize: '13px', color: '#6b7280', lineHeight: '1.8', paddingLeft: language === 'ar' ? '0' : '15px', paddingRight: language === 'ar' ? '15px' : '0' }}>
+              <div style={{ fontSize: window.innerWidth <= 480 ? '12px' : '13px', color: '#6b7280', lineHeight: '1.8', paddingLeft: language === 'ar' ? '0' : (window.innerWidth <= 480 ? '10px' : '15px'), paddingRight: language === 'ar' ? (window.innerWidth <= 480 ? '10px' : '15px') : '0' }}>
                 <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'الاسم:' : 'Name:'}</strong> {orderData.name}</p>
                 {orderData.email && <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'البريد:' : 'Email:'}</strong> {orderData.email}</p>}
                 <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'الهاتف:' : 'Phone:'}</strong> {orderData.phone}</p>
@@ -197,10 +196,10 @@ export default function SimpleOrderConfirmation({
 
             {/* Order Items */}
             <div style={{ marginBottom: '15px' }}>
-              <p style={{ fontSize: '14px', fontWeight: 'bold', color: '#374151', marginBottom: '8px' }}>
+              <p style={{ fontSize: window.innerWidth <= 480 ? '13px' : '14px', fontWeight: 'bold', color: '#374151', marginBottom: '8px' }}>
                 {language === 'ar' ? '🛍️ المنتجات:' : '🛍️ Products:'}
               </p>
-              <div style={{ fontSize: '13px', color: '#6b7280', lineHeight: '1.8', paddingLeft: language === 'ar' ? '0' : '15px', paddingRight: language === 'ar' ? '15px' : '0' }}>
+              <div style={{ fontSize: window.innerWidth <= 480 ? '12px' : '13px', color: '#6b7280', lineHeight: '1.8', paddingLeft: language === 'ar' ? '0' : (window.innerWidth <= 480 ? '10px' : '15px'), paddingRight: language === 'ar' ? (window.innerWidth <= 480 ? '10px' : '15px') : '0' }}>
                 {orderData.items && orderData.items.map((item, index) => (
                   <p key={index} style={{ margin: '4px 0' }}>
                     • {item.name} (x{item.quantity}) - {item.price * item.quantity} {language === 'ar' ? 'جنيه' : 'EGP'}
@@ -248,48 +247,38 @@ export default function SimpleOrderConfirmation({
         )}
 
         <p style={{
-          fontSize: '18px',
+          fontSize: window.innerWidth <= 480 ? '16px' : '18px',
           fontWeight: '600',
           color: '#E03C31',
-          marginBottom: '25px'
+          marginBottom: window.innerWidth <= 480 ? '20px' : '25px'
         }}>
           {currentContent.thankYou}
         </p>
 
         {/* Actions */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-          <a
-            href="https://wa.me/201031007445"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '10px',
-              backgroundColor: '#25d366',
-              color: 'white',
-              padding: '12px 24px',
-              borderRadius: '12px',
-              textDecoration: 'none',
-              fontWeight: '600',
-              fontSize: '14px'
-            }}
-          >
-            📱 {currentContent.whatsappMessage}
-          </a>
-          
+        <div style={{ display: 'flex', flexDirection: 'column', gap: window.innerWidth <= 480 ? '12px' : '15px' }}>
           <button
-            onClick={onClose}
+            onClick={handleClose}
             style={{
-              backgroundColor: '#f3f4f6',
-              color: '#6b7280',
-              border: '1px solid #e5e7eb',
-              padding: '12px 24px',
+              backgroundColor: '#E03C31',
+              color: 'white',
+              border: 'none',
+              padding: window.innerWidth <= 480 ? '12px 24px' : '16px 32px',
               borderRadius: '12px',
               fontWeight: '600',
-              fontSize: '14px',
-              cursor: 'pointer'
+              fontSize: window.innerWidth <= 480 ? '14px' : '16px',
+              cursor: 'pointer',
+              transition: 'all 0.3s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.backgroundColor = '#c72d24';
+              e.target.style.transform = 'translateY(-2px)';
+              e.target.style.boxShadow = '0 4px 12px rgba(224, 60, 49, 0.3)';
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.backgroundColor = '#E03C31';
+              e.target.style.transform = 'translateY(0)';
+              e.target.style.boxShadow = 'none';
             }}
           >
             {currentContent.closeButton}

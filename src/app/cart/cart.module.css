@@ -404,6 +404,29 @@
   border: 1px solid rgba(224, 60, 49, 0.2);
 }
 
+.freeDeliveryHint {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.05) 100%);
+  border-radius: 6px;
+  color: #16a34a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Promo Code Section */
 .promoCodeSection {
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);

@@ -209,18 +209,18 @@ export default function Cart() {
 
       // Save customer name and order data before clearing
       const customerName = orderData.name;
-      setConfirmedCustomerName(customerName);
-      setConfirmedOrderData(orderData);
       
-      // Show custom confirmation modal FIRST
-      console.log('Showing order confirmation:', { customerName, orderData });
-      setOrderJustSubmitted(true);
-      setShowOrderConfirmation(true);
+      // Store order data in sessionStorage to show in Thank You page
+      sessionStorage.setItem('orderConfirmation', JSON.stringify({
+        customerName,
+        orderData,
+        language
+      }));
       
-      // Scroll to top to ensure modal is visible
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      // Clear form but keep cart until modal is closed
+      // Clear cart
+      clearCart();
+      
+      // Clear form
       setShowCheckout(false);
       setAppliedPromo(null);
       setOrderForm({
@@ -232,6 +232,9 @@ export default function Cart() {
         deliveryArea: "",
         notes: "",
       });
+      
+      // Redirect to Thank You page
+      window.location.href = '/thank-you';
 
     } catch (error) {
       console.error("Error submitting order:", error);
@@ -434,6 +437,13 @@ export default function Cart() {
                   <div className={styles.deliveryFeeNote}>
                     {language === "ar" ? "رسوم التوصيل:" : "Delivery fee:"}{" "}
                     {getDeliveryFee()} {language === "ar" ? "جنيه" : "EGP"}
+                    {getDeliveryFee() === 0 && getCartTotal() > 800 && (
+                      <div className={styles.freeDeliveryHint}>
+                        {language === "ar" 
+                          ? "🎉 توصيل مجاني! طلبك تعدى 800 جنيه" 
+                          : "🎉 Free delivery! Your order exceeds 800 EGP"}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
