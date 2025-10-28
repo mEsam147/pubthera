@@ -1,0 +1,22 @@
+# SMTP Configuration for Email Service
+# استخدم Gmail أو أي SMTP service آخر
+
+# Gmail SMTP Settings
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+SMTP_FROM=PubThera <your-email@gmail.com>
+
+# Company Email (for receiving order notifications)
+COMPANY_EMAIL=company@pubthera.com
+
+# ===================================
+# خطوات إعداد Gmail SMTP:
+# ===================================
+# 1. اذهب إلى Google Account Settings
+# 2. فعّل 2-Step Verification
+# 3. اذهب إلى App Passwords
+# 4. أنشئ App Password جديد
+# 5. استخدم الـ password في SMTP_PASS
+# 6. انسخ هذا الملف إلى .env.local

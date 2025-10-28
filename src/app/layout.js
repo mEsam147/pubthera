@@ -465,8 +465,8 @@ function LayoutWrapper({ children }) {
           property="og:title"
           content={
             language === "ar"
-              ? "بب ثيرا - العناية الفاخرة بالبشرة"
-              : "PubThera - Premium Skincare"
+              ? "بب ثيرا - العناية المبتكرة"
+              : "PubThera - Innovative Care"
           }
         />
         <meta
@@ -563,8 +563,8 @@ function LayoutWrapper({ children }) {
         
         <title>
           {language === "ar"
-            ? "بب ثيرا - العناية الفاخرة بالبشرة"
-            : "PubThera - Premium Skincare"}
+            ? "بب ثيرا - العناية المبتكرة"
+            : "PubThera - Innovative Care"}
         </title>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>

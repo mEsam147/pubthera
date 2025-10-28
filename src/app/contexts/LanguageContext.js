@@ -318,10 +318,10 @@ export const LanguageProvider = ({ children }) => {
       },
       products: {
         hero: {
-          title: "Premium Products",
+          title: "Innovative Care",
           subtitle:
             "Discover our exclusive collection of prickly pear oil skincare",
-          badge: "🌵 World's Most Expensive Oil",
+          badge: "🌵 Innovative Skincare Solutions",
         },
         filters: {
           all: "All Products",
@@ -405,7 +405,7 @@ export const LanguageProvider = ({ children }) => {
               "Clinically proven anti-aging results",
             ],
             price: "Ultra-Premium",
-            addToCart: "Add to Cart - 599 EGP",
+            addToCart: "Add to Cart - 479 EGP",
             moreDetails: "More Details",
           },
           moisturizer: {
@@ -419,7 +419,7 @@ export const LanguageProvider = ({ children }) => {
               "Luxury skincare experience",
             ],
             price: "Luxury Collection",
-            addToCart: "Add to Cart - 399 EGP",
+            addToCart: "Add to Cart - 479 EGP",
             moreDetails: "More Details",
           },
         },
@@ -1025,9 +1025,9 @@ export const LanguageProvider = ({ children }) => {
       },
       products: {
         hero: {
-          title: "منتجاتنا المتميزة",
+          title: "العناية المبتكرة",
           subtitle: "اكتشف مجموعتنا الحصرية من منتجات العناية الفاخرة بالبشرة",
-          badge: "عناية طبيعية متميزة",
+          badge: "🌵 حلول مبتكرة للعناية بالبشرة",
         },
         collection: {
           title: "مجموعة منتجاتنا",
@@ -1108,7 +1108,7 @@ export const LanguageProvider = ({ children }) => {
               "نتائج مضادة للشيخوخة مثبتة سريرياً",
             ],
             price: "فائق التميز",
-            addToCart: "إضافة للسلة - 599 ج",
+            addToCart: "إضافة للسلة - 479 ج",
             moreDetails: "تفاصيل أكثر",
           },
           moisturizer: {
@@ -1122,7 +1122,7 @@ export const LanguageProvider = ({ children }) => {
               "تجربة عناية فاخرة بالبشرة",
             ],
             price: "مجموعة فاخرة",
-            addToCart: "إضافة للسلة - 399 ج",
+            addToCart: "إضافة للسلة - 479 ج",
             moreDetails: "تفاصيل أكثر",
           },
         },

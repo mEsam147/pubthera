@@ -11,15 +11,15 @@ import styles from "./product.module.css";
 
 // Product data
 const products = {
-  "serum-1": {
-    id: "serum-1",
+  "prickly-pear-facial-moisturizer-oily-skin": {
+    id: "prickly-pear-facial-moisturizer-oily-skin",
     name: "Prickly Pear - Facial Moisturizer For Oily Skin",
     nameAr: "التين الشوكي - مرطب الوجه للبشرة الدهنية",
     price: 599,
     oldPrice: "950.00 EGP",
     discount: "-26%",
-    image: "/دهنيه/DSC03982 (1).jpg",
-    images: ["/دهنيه/DSC03982 (1).jpg", "/دهنيه/DSC03986 (1).jpg"],
+    image: "/دهنيه/SHA01391.jpg",
+    images: ["/دهنيه/SHA01391.jpg", "/دهنيه/SHA01387.jpg", "/دهنيه/SHA01389.jpg", "/دهنيه/SHA01390.jpg"],
     category: "skincare",
     subcategory: "facial",
     description:
@@ -100,15 +100,15 @@ const products = {
     storageAr:
       "يُحفظ في درجة حرارة لا تتجاوز 30 درجة مئوية.",
   },
-  "moisturizer-1": {
-    id: "moisturizer-1",
+  "prickly-pear-facial-moisturizer-dry-skin": {
+    id: "prickly-pear-facial-moisturizer-dry-skin",
     name: "Prickly Pear - Facial Moisturizer For Dry Skin",
     nameAr: "التين الشوكي - مرطب الوجه للبشرة الجافة",
     price: 399,
     oldPrice: "590.00 EGP",
     discount: "-32%",
-    image: "/جاف/DSC03983 (1).jpg",
-    images: ["/جاف/DSC03983 (1).jpg", "/جاف/DSC03987 (1).jpg"],
+    image: "/جاف/SHA01379.jpg",
+    images: ["/جاف/SHA01379.jpg", "/جاف/DSC03987 (1).jpg", "/جاف/SHA01376.jpg", "/جاف/SHA01382.jpg", "/جاف/SHA01384.jpg", "/جاف/SHA01385.jpg"],
     category: "skincare",
     subcategory: "facial",
     description:
@@ -191,15 +191,15 @@ const products = {
     storageAr:
       "يُحفظ في درجة حرارة لا تتجاوز 30 درجة مئوية.",
   },
-  "cleanser-1": {
-    id: "cleanser-1",
+  "prickly-pear-body-lotion": {
+    id: "prickly-pear-body-lotion",
     name: "Prickly Pear - Body Lotion",
     nameAr: "التين الشوكي - لوشن الجسم",
     price: 399,
     oldPrice: "490.00 EGP",
     discount: "-18%",
-    image: "/لوشن/DSC03984 (1).jpg",
-    images: ["/لوشن/DSC03984 (1).jpg", "/لوشن/DSC03985 (1).jpg"],
+    image: "/لوشن/SHA01366.jpg",
+    images: ["/لوشن/SHA01366.jpg", "/لوشن/SHA01367.jpg", "/لوشن/SHA01368.jpg", "/لوشن/SHA01370.jpg", "/لوشن/SHA01372.jpg"],
     category: "skincare",
     subcategory: "body",
     description:

@@ -6,9 +6,10 @@ export default function SimpleOrderConfirmation({
   isVisible, 
   onClose, 
   language = "en",
-  customerName = ""
+  customerName = "",
+  orderData = null
 }) {
-  console.log('SimpleOrderConfirmation:', { isVisible, customerName });
+  console.log('SimpleOrderConfirmation:', { isVisible, customerName, orderData });
 
   useEffect(() => {
     if (isVisible) {
@@ -158,6 +159,93 @@ export default function SimpleOrderConfirmation({
             {currentContent.message}
           </p>
         </div>
+
+        {/* Order Details */}
+        {orderData && (
+          <div style={{
+            backgroundColor: '#f9fafb',
+            borderRadius: '12px',
+            padding: '20px',
+            marginBottom: '20px',
+            textAlign: language === 'ar' ? 'right' : 'left'
+          }}>
+            <h3 style={{
+              fontSize: '16px',
+              fontWeight: 'bold',
+              color: '#1f2937',
+              marginBottom: '15px',
+              borderBottom: '2px solid #E03C31',
+              paddingBottom: '8px'
+            }}>
+              {language === 'ar' ? '📋 تفاصيل الطلب' : '📋 Order Details'}
+            </h3>
+            
+            {/* Customer Info */}
+            <div style={{ marginBottom: '15px' }}>
+              <p style={{ fontSize: '14px', fontWeight: 'bold', color: '#374151', marginBottom: '8px' }}>
+                {language === 'ar' ? '👤 معلومات العميل:' : '👤 Customer Information:'}
+              </p>
+              <div style={{ fontSize: '13px', color: '#6b7280', lineHeight: '1.8', paddingLeft: language === 'ar' ? '0' : '15px', paddingRight: language === 'ar' ? '15px' : '0' }}>
+                <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'الاسم:' : 'Name:'}</strong> {orderData.name}</p>
+                {orderData.email && <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'البريد:' : 'Email:'}</strong> {orderData.email}</p>}
+                <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'الهاتف:' : 'Phone:'}</strong> {orderData.phone}</p>
+                <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'العنوان:' : 'Address:'}</strong> {orderData.address}</p>
+                <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'المدينة:' : 'City:'}</strong> {orderData.city}</p>
+                <p style={{ margin: '4px 0' }}><strong>{language === 'ar' ? 'منطقة التوصيل:' : 'Delivery Area:'}</strong> {orderData.deliveryArea}</p>
+              </div>
+            </div>
+
+            {/* Order Items */}
+            <div style={{ marginBottom: '15px' }}>
+              <p style={{ fontSize: '14px', fontWeight: 'bold', color: '#374151', marginBottom: '8px' }}>
+                {language === 'ar' ? '🛍️ المنتجات:' : '🛍️ Products:'}
+              </p>
+              <div style={{ fontSize: '13px', color: '#6b7280', lineHeight: '1.8', paddingLeft: language === 'ar' ? '0' : '15px', paddingRight: language === 'ar' ? '15px' : '0' }}>
+                {orderData.items && orderData.items.map((item, index) => (
+                  <p key={index} style={{ margin: '4px 0' }}>
+                    • {item.name} (x{item.quantity}) - {item.price * item.quantity} {language === 'ar' ? 'جنيه' : 'EGP'}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            {/* Order Summary */}
+            <div style={{ 
+              borderTop: '1px solid #e5e7eb', 
+              paddingTop: '12px',
+              fontSize: '13px',
+              color: '#374151'
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', margin: '6px 0' }}>
+                <span>{language === 'ar' ? 'المجموع الفرعي:' : 'Subtotal:'}</span>
+                <span>{orderData.subtotal} {language === 'ar' ? 'جنيه' : 'EGP'}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', margin: '6px 0' }}>
+                <span>{language === 'ar' ? 'رسوم التوصيل:' : 'Delivery Fee:'}</span>
+                <span>{orderData.deliveryFee} {language === 'ar' ? 'جنيه' : 'EGP'}</span>
+              </div>
+              {orderData.discount > 0 && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', margin: '6px 0', color: '#22c55e' }}>
+                  <span>{language === 'ar' ? 'الخصم:' : 'Discount:'}</span>
+                  <span>-{orderData.discount} {language === 'ar' ? 'جنيه' : 'EGP'}</span>
+                </div>
+              )}
+              <div style={{ 
+                display: 'flex', 
+                justifyContent: 'space-between', 
+                margin: '10px 0 0 0',
+                paddingTop: '10px',
+                borderTop: '2px solid #E03C31',
+                fontSize: '16px',
+                fontWeight: 'bold',
+                color: '#E03C31'
+              }}>
+                <span>{language === 'ar' ? 'الإجمالي:' : 'Total:'}</span>
+                <span>{orderData.total} {language === 'ar' ? 'جنيه' : 'EGP'}</span>
+              </div>
+            </div>
+          </div>
+        )}
 
         <p style={{
           fontSize: '18px',

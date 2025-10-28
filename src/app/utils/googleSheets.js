@@ -2,7 +2,7 @@
 
 // Google Apps Script Web App URL - Replace with your actual URL after deployment
 // Example: 'https://script.google.com/macros/s/AKfycbx...../exec'
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxbTJ-kHJETSKDoTYhO-8LTgBYx6KU0UPGZXzsZ9imZMuUoaqPMqYv2AvEtiHU_AAMd/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby00YEZwcfDq-WdB8ECYdrByYuyMzY_lGRisXgZ1kyyip0n7m5ATgrzFBSClElLG40v/exec';
 
 /**
  * Submit order data to Google Sheets
@@ -27,6 +27,7 @@ export const submitOrderToGoogleSheets = async (orderData) => {
       
       // Customer Information
       customerName: orderData.name,
+      customerEmail: orderData.email,
       customerPhone: orderData.phone,
       customerAddress: orderData.address,
       customerCity: orderData.city,
@@ -92,6 +93,7 @@ export const submitOrderToGoogleSheetsForm = async (orderData) => {
     }));
     formData.append('orderId', `PUB-${Date.now()}`);
     formData.append('customerName', orderData.name);
+    formData.append('customerEmail', orderData.email);
     formData.append('customerPhone', orderData.phone);
     formData.append('customerAddress', orderData.address);
     formData.append('customerCity', orderData.city);
@@ -126,7 +128,7 @@ export const submitOrderToGoogleSheetsForm = async (orderData) => {
  * Validate order data before submission
  */
 export const validateOrderData = (orderData) => {
-  const required = ['name', 'phone', 'address', 'city', 'deliveryArea'];
+  const required = ['name', 'email', 'phone', 'address', 'city', 'deliveryArea'];
   const missing = required.filter(field => !orderData[field]);
   
   if (missing.length > 0) {

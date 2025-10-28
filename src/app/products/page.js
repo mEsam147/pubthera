@@ -12,6 +12,7 @@ export default function Products() {
   const { language, content } = useLanguage();
   const { addToCart } = useCart();
   const [activeFilter, setActiveFilter] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("skincare");
   const [quantities, setQuantities] = useState({});
   const [notification, setNotification] = useState({ isVisible: false, product: null, quantity: 1 });
   const [hoveredProduct, setHoveredProduct] = useState(null);
@@ -19,39 +20,39 @@ export default function Products() {
   // Products data array
   const products = [
     {
-      id: "serum-1",
+      id: "prickly-pear-facial-moisturizer-oily-skin",
       category: "facial",
-      discount: "-26%",
-      image: "/دهنيه/DSC03982 (1).jpg",
-      hoverImage: "/دهنيه/DSC03986 (1).jpg",
+      discount: "",
+      image: "/دهنيه/SHA01391.jpg",
+      hoverImage: "/دهنيه/SHA01387.jpg",
       alt: "Prickly Pear - Facial Moisturizer For Oily Skin",
-      oldPrice: "950.00 EGP",
-      price: 599,
-      priceDisplay: "599.00 EGP",
+      oldPrice: "",
+      price: 479,
+      priceDisplay: "479.00 EGP",
       contentKey: "serum",
     },
     {
-      id: "moisturizer-1",
+      id: "prickly-pear-facial-moisturizer-dry-skin",
       category: "facial",
-      discount: "-32%",
-      image: "/جاف/DSC03983 (1).jpg",
+      discount: "",
+      image: "/جاف/SHA01379.jpg",
       hoverImage: "/جاف/DSC03987 (1).jpg",
       alt: "Prickly Pear - Facial Moisturizer For Dry Skin",
-      oldPrice: "590.00 EGP",
-      price: 399,
-      priceDisplay: "399.00 EGP",
+      oldPrice: "",
+      price: 479,
+      priceDisplay: "479.00 EGP",
       contentKey: "moisturizer",
     },
     {
-      id: "cleanser-1",
+      id: "prickly-pear-body-lotion",
       category: "body",
-      discount: "-18%",
-      image: "/لوشن/DSC03984 (1).jpg",
-      hoverImage: "/لوشن/DSC03985 (1).jpg",
+      discount: "",
+      image: "/لوشن/SHA01366.jpg",
+      hoverImage: "/لوشن/SHA01372.jpg",
       alt: "Prickly Pear - Body Lotion",
-      oldPrice: "490.00 EGP",
-      price: 399,
-      priceDisplay: "399.00 EGP",
+      oldPrice: "",
+      price: 389,
+      priceDisplay: "389.00 EGP",
       contentKey: "cleanser",
     },
   ];
@@ -84,6 +85,11 @@ export default function Products() {
     setActiveFilter(category);
   };
 
+  const handleCategoryClick = (category) => {
+    setActiveCategory(category);
+    setActiveFilter("all");
+  };
+
   return (
     <>
       {/* Hero Section */}
@@ -107,8 +113,30 @@ export default function Products() {
       <section className={styles.productsSection}>
         <div className="container">
           {/* <h2>{content[language].products.collection.title}</h2> */}
-          {/* Product Categories Filter */}
-          <section>
+          {/* Main Category Selection */}
+          <div className={styles.mainCategories}>
+            <button
+              className={`${styles.mainCategoryBtn} ${
+                activeCategory === "skincare" ? styles.activeMainCategory : ""
+              }`}
+              onClick={() => handleCategoryClick("skincare")}
+            >
+              <span className={styles.categoryEmoji}>🧴</span>
+              <span>{language === "ar" ? "العناية بالبشرة" : "Skincare"}</span>
+            </button>
+            <button
+              className={`${styles.mainCategoryBtn} ${
+                activeCategory === "healthcare" ? styles.activeMainCategory : ""
+              }`}
+              onClick={() => handleCategoryClick("healthcare")}
+            >
+              <span className={styles.categoryEmoji}>🏥</span>
+              <span>{language === "ar" ? "الرعاية الصحية" : "Healthcare"}</span>
+            </button>
+          </div>
+
+          {/* Product Sub-Filters (Only for Skincare) */}
+          {activeCategory === "skincare" && (
             <section className={styles.filters}>
               <div className="container">
                 <div>
@@ -154,11 +182,22 @@ export default function Products() {
 
             </div>
           </section>
-        </section>
+          )}
+
+          {/* Healthcare Coming Soon */}
+          {activeCategory === "healthcare" && (
+            <div className={styles.healthcareComingSoon}>
+              <div className={styles.comingSoonBox}>
+                <div className={styles.comingSoonIcon}>🏥</div>
+                <h3>{language === "ar" ? "قريباً" : "Coming Soon"}</h3>
+                <p>{language === "ar" ? "منتجات الرعاية الصحية ستكون متاحة قريباً" : "Healthcare products coming soon"}</p>
+              </div>
+            </div>
+          )}
 
           <div>
             <div className={styles.productsGrid}>
-              {products
+              {activeCategory === "skincare" && products
                 .filter((product) => 
                   activeFilter === "all" || product.category === activeFilter
                 )
@@ -172,7 +211,7 @@ export default function Products() {
                     onMouseEnter={() => setHoveredProduct(product.id)}
                     onMouseLeave={() => setHoveredProduct(null)}
                   >
-                <div className={styles.discountBadge}>{product.discount}</div>
+                {product.discount && <div className={styles.discountBadge}>{product.discount}</div>}
                 <div className={styles.productImageWrapper}>
                   <Image
                     src={hoveredProduct === product.id ? product.image : (product.hoverImage || product.image)}
@@ -241,7 +280,7 @@ export default function Products() {
                     }
                   </h3>
                   <div className={styles.priceInfo}>
-                    <span className={styles.oldPrice}>{product.oldPrice}</span>
+                    {product.oldPrice && <span className={styles.oldPrice}>{product.oldPrice}</span>}
                     <span className={styles.price}>{product.priceDisplay}</span>
                   </div>
                 </div>

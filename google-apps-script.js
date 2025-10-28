@@ -141,6 +141,7 @@ function addOrderToSheet(data) {
         'Timestamp',
         'Order ID',
         'Customer Name',
+        'Email',
         'Phone',
         'Address',
         'City',
@@ -171,6 +172,7 @@ function addOrderToSheet(data) {
       data.timestamp || new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo' }),
       data.orderId || `PUB-${Date.now()}`,
       data.customerName || '',
+      data.customerEmail || '',
       data.customerPhone || '',
       data.customerAddress || '',
       data.customerCity || '',
@@ -195,7 +197,7 @@ function addOrderToSheet(data) {
     
     // Add conditional formatting for status
     const lastRow = sheet.getLastRow();
-    const statusCell = sheet.getRange(lastRow, 17); // Status column
+    const statusCell = sheet.getRange(lastRow, 18); // Status column (updated position)
     
     if (data.orderStatus === 'Pending') {
       statusCell.setBackground('#FFF3CD');
@@ -255,6 +257,7 @@ function testSetup() {
     timestamp: new Date().toLocaleString(),
     orderId: 'TEST-001',
     customerName: 'Test Customer',
+    customerEmail: 'test@example.com',
     customerPhone: '01234567890',
     customerAddress: 'Test Address',
     customerCity: 'Cairo',

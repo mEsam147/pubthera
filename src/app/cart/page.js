@@ -15,6 +15,7 @@ export default function Cart() {
   const [showCheckout, setShowCheckout] = useState(false);
   const [orderForm, setOrderForm] = useState({
     name: "",
+    email: "",
     phone: "",
     address: "",
     city: "",
@@ -28,6 +29,7 @@ export default function Cart() {
   const [submitError, setSubmitError] = useState("");
   const [showOrderConfirmation, setShowOrderConfirmation] = useState(false);
   const [confirmedCustomerName, setConfirmedCustomerName] = useState("");
+  const [confirmedOrderData, setConfirmedOrderData] = useState(null);
   const [orderJustSubmitted, setOrderJustSubmitted] = useState(false);
 
   // Promo codes database
@@ -184,12 +186,34 @@ export default function Cart() {
       // Submit to Google Sheets
       await submitOrderToGoogleSheetsForm(orderData);
 
-      // Save customer name before clearing
+      // Send confirmation email to customer
+      try {
+        const emailResponse = await fetch('/api/send-order-email', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(orderData)
+        });
+        
+        const emailResult = await emailResponse.json();
+        if (emailResult.success) {
+          console.log('Email sent successfully:', emailResult);
+        } else {
+          console.error('Email sending failed:', emailResult.error);
+        }
+      } catch (emailError) {
+        console.error('Error sending email:', emailError);
+        // Don't fail the order if email fails
+      }
+
+      // Save customer name and order data before clearing
       const customerName = orderData.name;
       setConfirmedCustomerName(customerName);
+      setConfirmedOrderData(orderData);
       
       // Show custom confirmation modal FIRST
-      console.log('Showing order confirmation:', { customerName });
+      console.log('Showing order confirmation:', { customerName, orderData });
       setOrderJustSubmitted(true);
       setShowOrderConfirmation(true);
       
@@ -201,6 +225,7 @@ export default function Cart() {
       setAppliedPromo(null);
       setOrderForm({
         name: "",
+        email: "",
         phone: "",
         address: "",
         city: "",
@@ -329,6 +354,18 @@ export default function Cart() {
                   value={orderForm.name}
                   onChange={handleInputChange}
                   placeholder={content[language].cart.form.namePlaceholder}
+                  required
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>{language === "ar" ? "البريد الإلكتروني" : "Email"} *</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={orderForm.email}
+                  onChange={handleInputChange}
+                  placeholder={language === "ar" ? "أدخل بريدك الإلكتروني" : "Enter your email"}
                   required
                 />
               </div>
@@ -573,6 +610,7 @@ export default function Cart() {
           console.log('Closing order confirmation');
           setShowOrderConfirmation(false);
           setOrderJustSubmitted(false);
+          setConfirmedOrderData(null);
           // Clear cart when modal is closed with small delay
           setTimeout(() => {
             clearCart();
@@ -580,6 +618,7 @@ export default function Cart() {
         }}
         language={language}
         customerName={confirmedCustomerName}
+        orderData={confirmedOrderData}
       />
     </div>
   );
