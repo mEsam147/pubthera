@@ -1167,7 +1167,8 @@
   line-height: 1.6;
   margin-bottom: 2rem;
   text-align: left;
-  direction: rtl;
+  direction: ltr;
+  white-space: pre-line;
 }
 
 .categoryItem {

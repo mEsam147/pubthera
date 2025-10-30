@@ -293,12 +293,12 @@ export default function Products() {
       </section>
 
       {/* Healthcare Category */}
-      {(activeFilter === "all" || activeFilter === "healthcare") && (
+      {activeCategory === "healthcare" && (
         <section>
           <section className={styles.categorySection} id="healthcare">
           <div className="container">
             <div className={styles.categoryHeader}>
-              <div className={styles.categoryIcon}>🏥</div>
+              <div className={styles.categoryIcon}>💊</div>
               <h2>{content[language].products.categories.healthcare.title}</h2>
             </div>
             <div className={styles.categoryDescription}>
@@ -320,7 +320,7 @@ export default function Products() {
       )}
 
       {/* Skincare Category */}
-      {(activeFilter === "all" || activeFilter === "skincare" || activeFilter === "cleansers" || activeFilter === "moisturizers") && (
+      {activeCategory === "skincare" && (
         <section>
           <section className={styles.categorySection} id="skincare">
         <div className="container">

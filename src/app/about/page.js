@@ -159,30 +159,33 @@ export default function About() {
           <div className={styles.productsGrid}>
             <div className={styles.productCard}>
               <Image
-                src="/cleanser.svg"
+                src="/لوشن/SHA01366.jpg"
                 alt="Prickly Pear - Body Lotion"
-                width={200}
-                height={250}
+                width={250}
+                height={300}
+                style={{ borderRadius: "8px", objectFit: "cover" }}
               />
               <h3>{content[language].about.products.cleanser.title}</h3>
               <p>{content[language].about.products.cleanser.description}</p>
             </div>
             <div className={styles.productCard}>
               <Image
-                src="/serum.svg"
+                src="/دهنيه/Oily 5.jpg"
                 alt="Prickly Pear - Facial Moisturizer For Oily Skin"
-                width={200}
-                height={250}
+                width={250}
+                height={300}
+                style={{ borderRadius: "8px", objectFit: "cover" }}
               />
               <h3>{content[language].about.products.serum.title}</h3>
               <p>{content[language].about.products.serum.description}</p>
             </div>
             <div className={styles.productCard}>
               <Image
-                src="/moisturizer.svg"
+                src="/جاف/Dry 5.jpg"
                 alt="Prickly Pear - Facial Moisturizer For Dry Skin"
-                width={200}
-                height={250}
+                width={250}
+                height={300}
+                style={{ borderRadius: "8px", objectFit: "cover" }}
               />
               <h3>{content[language].about.products.moisturizer.title}</h3>
               <p>{content[language].about.products.moisturizer.description}</p>

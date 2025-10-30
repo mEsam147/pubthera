@@ -282,12 +282,12 @@ export const LanguageProvider = ({ children }) => {
               "Nourishing body lotion with the power of rare prickly pear oil",
           },
           serum: {
-            title: "Facial Moisturizer For Oily Skin",
+            title: "Prickly Pear - Facial Moisturizer For Oily Skin",
             description:
               "Lightweight moisturizer that balances oil production",
           },
           moisturizer: {
-            title: "Facial Moisturizer For Dry Skin",
+            title: "Prickly Pear - Facial Moisturizer For Dry Skin",
             description:
               "Rich hydration for dry skin with prickly pear oil",
           },
@@ -473,7 +473,7 @@ export const LanguageProvider = ({ children }) => {
             title: "🌵 Prickly Pear Oil",
             badge: "World's Most Expensive Oil",
             description:
-              "From one million seeds we produce only one liter of this precious golden oil. It is considered one of the rarest and most valuable natural oils in the world.",
+              "From one million seeds we produce only one liter of this precious golden oil.\nIt is considered one of the rarest and most valuable natural oils in the world.",
             benefits: [
               "Deep and intensive skin moisturization",
               "Nourishes skin with essential vitamins",
@@ -991,11 +991,11 @@ export const LanguageProvider = ({ children }) => {
             description: "لوشن مغذي للجسم بقوة زيت التين الشوكي النادر",
           },
           serum: {
-            title: "مرطب الوجه للبشرة الدهنية",
+            title: "التين الشوكي - مرطب الوجه للبشرة الدهنية",
             description: "مرطب خفيف يوازن إنتاج الزيوت",
           },
           moisturizer: {
-            title: "مرطب الوجه للبشرة الجافة",
+            title: "التين الشوكي - مرطب الوجه للبشرة الجافة",
             description: "ترطيب غني للبشرة الجافة بزيت التين الشوكي",
           },
         },

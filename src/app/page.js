@@ -19,10 +19,10 @@ export default function Home() {
               </h1>
               <p>{content[language].home.hero.subtitle}</p>
               <div className={styles.heroButtons}>
-                <a href="#products" className="btn btn-primary">
+                <a href="/products" className="btn btn-primary">
                   {content[language].home.buttons.exploreProducts}
                 </a>
-                <a href="#about" className="btn btn-secondary">
+                <a href="/about" className="btn btn-secondary">
                   {content[language].home.buttons.learnMore}
                 </a>
               </div>
@@ -30,10 +30,10 @@ export default function Home() {
             <div className={styles.heroProduct}>
               <div className={styles.productShowcase}>
                 <Image
-                  src="/moisturizer.svg"
+                  src="/جاف/Dry 5.jpg"
                   alt="Featured Product"
-                  width={200}
-                  height={250}
+                  width={300}
+                  height={375}
                 />
                 <div className={styles.productBadge}>
                   <span>{content[language].home.labels.bestSeller}</span>
@@ -120,7 +120,7 @@ export default function Home() {
           <div className={styles.categoryGrid}>
             <div className={styles.categoryItem}>
               <div className={styles.categoryImage}>
-                <div className={styles.productPlaceholder}></div>
+                <div className={styles.categoryIcon}>💊</div>
               </div>
               <h3>{content[language].home.sections.healthcare.title}</h3>
               <ul className={styles.categoryList}>
@@ -133,7 +133,7 @@ export default function Home() {
             </div>
             <div className={styles.categoryItem}>
               <div className={styles.categoryImage}>
-                <div className={styles.productPlaceholder}></div>
+                <div className={styles.categoryIcon}>🧴</div>
               </div>
               <h3>{content[language].home.sections.skincare.title}</h3>
               <ul className={styles.categoryList}>
@@ -176,8 +176,8 @@ export default function Home() {
                   {content[language].home.products.cleanser.priceHighlight}
                 </span>
               </div>
-              <a href="#" className="btn btn-primary">
-                {content[language].home.buttons.comingSoon}
+              <a href="/products" className="btn btn-primary">
+                {content[language].home.buttons.learnMore}
               </a>
             </div>
           </div>
@@ -190,10 +190,11 @@ export default function Home() {
           <div className={styles.introGrid}>
             <div className={styles.introImage}>
               <Image
-                src="/moisturizer.svg"
-                alt="Prickly Pear - Facial Moisturizer For Dry Skin"
+                src="/دهنيه/Oily 5.jpg"
+                alt="Prickly Pear - Facial Moisturizer For Oily Skin"
                 width={300}
                 height={350}
+                style={{ height: "auto", borderRadius: "8px" }}
               />
             </div>
             <div className={styles.introContent}>
@@ -211,7 +212,7 @@ export default function Home() {
                   {content[language].home.products.moisturizer.priceHighlight}
                 </span>
               </div>
-              <a href="#moisturizers" className="btn btn-primary">
+              <a href="/products" className="btn btn-primary">
                 {content[language].home.buttons.learnMore}
               </a>
             </div>

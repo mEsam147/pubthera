@@ -551,32 +551,32 @@ ${order.shippingAddress.city}, ${order.shippingAddress.country}
    */
   async sendPubTheraOrderConfirmation(orderData) {
     if (!orderData || !orderData.email) {
-      throw new Error("بيانات الطلب أو البريد الإلكتروني غير صحيحة");
+      throw new Error("Invalid order data or email");
     }
 
-    const subject = `تأكيد طلبك من PubThera 🎉`;
+    const subject = `Your PubThera Order Confirmation 🎉`;
     
     // إنشاء جدول المنتجات
     const itemsHtml = orderData.items.map(item => `
       <tr>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left;">
           ${item.name || item.nameAr}
         </td>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">
           ${item.quantity}
         </td>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">
-          ${item.price} جنيه
+          ${item.price} EGP
         </td>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right; font-weight: bold;">
-          ${item.price * item.quantity} جنيه
+          ${item.price * item.quantity} EGP
         </td>
       </tr>
     `).join('');
 
     const html = `
       <!DOCTYPE html>
-      <html dir="rtl" lang="ar">
+      <html dir="ltr" lang="en">
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -624,15 +624,15 @@ ${order.shippingAddress.city}, ${order.shippingAddress.country}
           <!-- Header -->
           <div class="mobile-padding" style="background: linear-gradient(135deg, #E03C31 0%, #c73529 100%); color: white; padding: 30px 20px; text-align: center;">
             <h1 class="mobile-font-large" style="margin: 0; font-size: 28px; font-weight: bold;">PubThera</h1>
-            <p class="mobile-font-small" style="margin: 10px 0 0 0; font-size: 16px; opacity: 0.95;">شكراً لثقتك بنا! 🎉</p>
+            <p class="mobile-font-small" style="margin: 10px 0 0 0; font-size: 16px; opacity: 0.95;">Thank you for your trust! 🎉</p>
           </div>
 
           <!-- Success Message -->
-          <div class="mobile-padding" style="background-color: #f0f9ff; border-right: 4px solid #0369a1; padding: 20px; margin: 20px;">
+          <div class="mobile-padding" style="background-color: #f0f9ff; border-left: 4px solid #0369a1; padding: 20px; margin: 20px;">
             <div style="display: flex; align-items: center;">
-              <div style="font-size: 40px; margin-left: 15px;">✓</div>
+              <div style="font-size: 40px; margin-right: 15px;">✓</div>
               <div>
-                <h2 style="margin: 0; color: #0369a1; font-size: 20px;">تم استلام طلبك بنجاح!</h2>
+                <h2 style="margin: 0; color: #0369a1; font-size: 20px;">Your order has been received successfully!</h2>
               </div>
             </div>
           </div>
@@ -641,36 +641,36 @@ ${order.shippingAddress.city}, ${order.shippingAddress.country}
           <div class="mobile-padding" style="padding: 0 20px;">
             <div class="mobile-padding" style="background-color: #f9fafb; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
               <h3 class="mobile-font-medium" style="margin: 0 0 15px 0; color: #1f2937; font-size: 18px; border-bottom: 2px solid #E03C31; padding-bottom: 8px;">
-                👤 معلومات العميل
+                👤 Customer Information
               </h3>
               <table class="info-table" style="width: 100%; font-size: 14px; color: #4b5563;">
                 <tr>
-                  <td style="padding: 8px 0; font-weight: bold; width: 120px;">الاسم:</td>
+                  <td style="padding: 8px 0; font-weight: bold; width: 120px;">Name:</td>
                   <td style="padding: 8px 0;">${orderData.name}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 8px 0; font-weight: bold;">البريد الإلكتروني:</td>
+                  <td style="padding: 8px 0; font-weight: bold;">Email:</td>
                   <td style="padding: 8px 0;">${orderData.email}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 8px 0; font-weight: bold;">الهاتف:</td>
+                  <td style="padding: 8px 0; font-weight: bold;">Phone:</td>
                   <td style="padding: 8px 0;">${orderData.phone}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 8px 0; font-weight: bold;">العنوان:</td>
+                  <td style="padding: 8px 0; font-weight: bold;">Address:</td>
                   <td style="padding: 8px 0;">${orderData.address}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 8px 0; font-weight: bold;">المدينة:</td>
+                  <td style="padding: 8px 0; font-weight: bold;">City:</td>
                   <td style="padding: 8px 0;">${orderData.city}</td>
                 </tr>
                 <tr>
-                  <td style="padding: 8px 0; font-weight: bold;">منطقة التوصيل:</td>
+                  <td style="padding: 8px 0; font-weight: bold;">Delivery Area:</td>
                   <td style="padding: 8px 0;">${orderData.deliveryArea}</td>
                 </tr>
                 ${orderData.notes ? `
                 <tr>
-                  <td style="padding: 8px 0; font-weight: bold;">ملاحظات:</td>
+                  <td style="padding: 8px 0; font-weight: bold;">Notes:</td>
                   <td style="padding: 8px 0;">${orderData.notes}</td>
                 </tr>
                 ` : ''}
@@ -680,15 +680,15 @@ ${order.shippingAddress.city}, ${order.shippingAddress.country}
             <!-- Products -->
             <div class="mobile-padding" style="background-color: #f9fafb; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
               <h3 class="mobile-font-medium" style="margin: 0 0 15px 0; color: #1f2937; font-size: 18px; border-bottom: 2px solid #E03C31; padding-bottom: 8px;">
-                🛍️ المنتجات المطلوبة
+                🛍️ Ordered Products
               </h3>
               <table class="responsive-table" style="width: 100%; border-collapse: collapse; font-size: 14px;">
                 <thead>
                   <tr style="background-color: #f3f4f6;">
-                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #d1d5db;">المنتج</th>
-                    <th style="padding: 12px; text-align: center; border-bottom: 2px solid #d1d5db;">الكمية</th>
-                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #d1d5db;">السعر</th>
-                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #d1d5db;">الإجمالي</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #d1d5db;">Product</th>
+                    <th style="padding: 12px; text-align: center; border-bottom: 2px solid #d1d5db;">Quantity</th>
+                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #d1d5db;">Price</th>
+                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #d1d5db;">Total</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -700,68 +700,68 @@ ${order.shippingAddress.city}, ${order.shippingAddress.country}
             <!-- Order Summary -->
             <div class="mobile-padding" style="background-color: #f9fafb; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
               <h3 class="mobile-font-medium" style="margin: 0 0 15px 0; color: #1f2937; font-size: 18px; border-bottom: 2px solid #E03C31; padding-bottom: 8px;">
-                💰 ملخص الطلب
+                💰 Order Summary
               </h3>
               <table class="info-table" style="width: 100%; font-size: 14px; color: #4b5563;">
                 <tr>
-                  <td style="padding: 8px 0;">المجموع الفرعي:</td>
-                  <td style="padding: 8px 0; text-align: left; font-weight: bold;">${orderData.subtotal} جنيه</td>
+                  <td style="padding: 8px 0;">Subtotal:</td>
+                  <td style="padding: 8px 0; text-align: right; font-weight: bold;">${orderData.subtotal} EGP</td>
                 </tr>
                 <tr>
-                  <td style="padding: 8px 0;">رسوم التوصيل:</td>
-                  <td style="padding: 8px 0; text-align: left; font-weight: bold;">${orderData.deliveryFee} جنيه</td>
+                  <td style="padding: 8px 0;">Delivery Fee:</td>
+                  <td style="padding: 8px 0; text-align: right; font-weight: bold;">${orderData.deliveryFee} EGP</td>
                 </tr>
                 ${orderData.discount > 0 ? `
                 <tr style="color: #22c55e;">
-                  <td style="padding: 8px 0;">الخصم:</td>
-                  <td style="padding: 8px 0; text-align: left; font-weight: bold;">-${orderData.discount} جنيه</td>
+                  <td style="padding: 8px 0;">Discount:</td>
+                  <td style="padding: 8px 0; text-align: right; font-weight: bold;">-${orderData.discount} EGP</td>
                 </tr>
                 ` : ''}
                 ${orderData.promoCode ? `
                 <tr>
-                  <td style="padding: 8px 0;">كود الخصم:</td>
-                  <td style="padding: 8px 0; text-align: left; font-weight: bold;">${orderData.promoCode}</td>
+                  <td style="padding: 8px 0;">Promo Code:</td>
+                  <td style="padding: 8px 0; text-align: right; font-weight: bold;">${orderData.promoCode}</td>
                 </tr>
                 ` : ''}
                 <tr style="border-top: 2px solid #E03C31;">
-                  <td style="padding: 12px 0; font-size: 18px; font-weight: bold; color: #E03C31;">الإجمالي:</td>
-                  <td style="padding: 12px 0; text-align: left; font-size: 20px; font-weight: bold; color: #E03C31;">${orderData.total} جنيه</td>
+                  <td style="padding: 12px 0; font-size: 18px; font-weight: bold; color: #E03C31;">Total:</td>
+                  <td style="padding: 12px 0; text-align: right; font-size: 20px; font-weight: bold; color: #E03C31;">${orderData.total} EGP</td>
                 </tr>
               </table>
             </div>
 
             <!-- Payment Method -->
-            <div class="mobile-padding" style="background-color: #fff3cd; border-radius: 8px; padding: 15px; margin-bottom: 20px; border-right: 4px solid #ffc107;">
+            <div class="mobile-padding" style="background-color: #fff3cd; border-radius: 8px; padding: 15px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
               <p class="mobile-font-small" style="margin: 0; font-size: 14px; color: #856404;">
-                <strong>💳 طريقة الدفع:</strong> الدفع عند الاستلام (Cash on Delivery)
+                <strong>💳 Payment Method:</strong> Cash on Delivery
               </p>
             </div>
 
             <!-- Contact Info -->
             <div class="mobile-padding" style="background-color: #f0f9ff; border-radius: 8px; padding: 20px; margin-bottom: 20px; text-align: center;">
-              <h3 class="mobile-font-medium" style="margin: 0 0 10px 0; color: #0369a1; font-size: 16px;">تواصل معنا</h3>
+              <h3 class="mobile-font-medium" style="margin: 0 0 10px 0; color: #0369a1; font-size: 16px;">Contact Us</h3>
               <p class="mobile-font-small" style="margin: 5px 0; font-size: 14px; color: #0369a1;">
-                📱 واتساب: <a href="https://wa.me/201031007445" style="color: #0369a1; text-decoration: none; font-weight: bold;">01031007445</a>
+                📱 WhatsApp: <a href="https://wa.me/201031007445" style="color: #0369a1; text-decoration: none; font-weight: bold;">01031007445</a>
               </p>
               <p class="mobile-font-small" style="margin: 5px 0; font-size: 14px; color: #0369a1;">
-                إذا كان لديك أي استفسارات، لا تتردد في التواصل معنا
+                If you have any questions, feel free to contact us
               </p>
             </div>
 
             <!-- Thank You Message -->
             <div class="mobile-padding" style="text-align: center; padding: 20px 0;">
-              <h2 class="mobile-font-large" style="color: #E03C31; font-size: 24px; margin: 0 0 10px 0;">شكراً لاختيارك PubThera! 🌟</h2>
-              <p class="mobile-font-small" style="color: #6b7280; font-size: 14px; margin: 0;">نتطلع لخدمتك دائماً</p>
+              <h2 class="mobile-font-large" style="color: #E03C31; font-size: 24px; margin: 0 0 10px 0;">Thank you for choosing PubThera! 🌟</h2>
+              <p class="mobile-font-small" style="color: #6b7280; font-size: 14px; margin: 0;">We look forward to serving you always</p>
             </div>
           </div>
 
           <!-- Footer -->
           <div style="background-color: #f3f4f6; padding: 20px; text-align: center; border-top: 1px solid #e5e7eb;">
             <p style="margin: 0; font-size: 12px; color: #6b7280;">
-              هذا الإيميل تم إرساله تلقائياً من نظام PubThera
+              This email was sent automatically from PubThera system
             </p>
             <p style="margin: 5px 0 0 0; font-size: 12px; color: #6b7280;">
-              © 2025 PubThera - جميع الحقوق محفوظة
+              © 2025 PubThera - All Rights Reserved
             </p>
           </div>
 
@@ -772,37 +772,37 @@ ${order.shippingAddress.city}, ${order.shippingAddress.country}
 
     // Plain text version
     const text = `
-تأكيد طلبك من PubThera
+Your PubThera Order Confirmation
 
-مرحباً ${orderData.name},
+Hello ${orderData.name},
 
-تم استلام طلبك بنجاح! شكراً لثقتك بنا.
+Your order has been received successfully! Thank you for your trust.
 
-معلومات العميل:
-- الاسم: ${orderData.name}
-- البريد الإلكتروني: ${orderData.email}
-- الهاتف: ${orderData.phone}
-- العنوان: ${orderData.address}
-- المدينة: ${orderData.city}
-- منطقة التوصيل: ${orderData.deliveryArea}
+Customer Information:
+- Name: ${orderData.name}
+- Email: ${orderData.email}
+- Phone: ${orderData.phone}
+- Address: ${orderData.address}
+- City: ${orderData.city}
+- Delivery Area: ${orderData.deliveryArea}
 
-المنتجات:
-${orderData.items.map(item => `- ${item.name} (x${item.quantity}) - ${item.price * item.quantity} جنيه`).join('\n')}
+Products:
+${orderData.items.map(item => `- ${item.name} (x${item.quantity}) - ${item.price * item.quantity} EGP`).join('\n')}
 
-ملخص الطلب:
-- المجموع الفرعي: ${orderData.subtotal} جنيه
-- رسوم التوصيل: ${orderData.deliveryFee} جنيه
-${orderData.discount > 0 ? `- الخصم: -${orderData.discount} جنيه\n` : ''}
-- الإجمالي: ${orderData.total} جنيه
+Order Summary:
+- Subtotal: ${orderData.subtotal} EGP
+- Delivery Fee: ${orderData.deliveryFee} EGP
+${orderData.discount > 0 ? `- Discount: -${orderData.discount} EGP\n` : ''}
+- Total: ${orderData.total} EGP
 
-طريقة الدفع: الدفع عند الاستلام
+Payment Method: Cash on Delivery
 
-سنتواصل معك قريباً لتأكيد الطلب وترتيب التوصيل.
+We will contact you soon to confirm the order and arrange delivery.
 
-للتواصل معنا:
-واتساب: 01031007445
+Contact Us:
+WhatsApp: 01031007445
 
-شكراً لاختيارك PubThera!
+Thank you for choosing PubThera!
     `;
 
     return this.sendEmail(orderData.email, subject, html, text);
