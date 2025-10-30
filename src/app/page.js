@@ -30,10 +30,10 @@ export default function Home() {
             <div className={styles.heroProduct}>
               <div className={styles.productShowcase}>
                 <Image
-                  src="/جاف/Dry 5.jpg"
+                  src="/جاف/Dry 1.jpg"
                   alt="Featured Product"
-                  width={300}
-                  height={375}
+                  width={350}
+                  height={320}
                 />
                 <div className={styles.productBadge}>
                   <span>{content[language].home.labels.bestSeller}</span>
@@ -190,7 +190,7 @@ export default function Home() {
           <div className={styles.introGrid}>
             <div className={styles.introImage}>
               <Image
-                src="/دهنيه/Oily 5.jpg"
+                src="/دهنيه/Oily 2.jpg"
                 alt="Prickly Pear - Facial Moisturizer For Oily Skin"
                 width={300}
                 height={350}

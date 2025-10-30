@@ -1166,9 +1166,17 @@
   font-size: 1.1rem;
   line-height: 1.6;
   margin-bottom: 2rem;
+  white-space: pre-line;
+}
+
+[dir="rtl"] .ingredientDescription {
+  text-align: right;
+  direction: rtl;
+}
+
+[dir="ltr"] .ingredientDescription {
   text-align: left;
   direction: ltr;
-  white-space: pre-line;
 }
 
 .categoryItem {
