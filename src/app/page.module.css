@@ -3,6 +3,7 @@
   font-family: var(--font-geist-sans);
   margin: 0;
   padding: 0;
+  padding-top: 10rem;
   width: 100%;
   /* CSS Variables */
   --primary-color: #E03C31;
@@ -27,8 +28,11 @@
   color: var(--white);
   padding: 1rem 0;
   text-align: center;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 101;
   box-shadow: 0 2px 8px rgba(224, 60, 49, 0.3);
 }
@@ -74,8 +78,10 @@
 .header {
   background: var(--white);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  position: sticky;
-  top: 2.5rem;
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  right: 0;
   z-index: 100;
   width: 100%;
   margin: 0;
@@ -1859,8 +1865,16 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .page {
+    padding-top: 8rem;
+  }
+
   .promoBanner {
     padding: 0.4rem 0;
+  }
+
+  .header {
+    top: 3rem;
   }
 
   .promoContent {
@@ -1883,10 +1897,6 @@
     font-size: 0.75rem;
     border-radius: 20px;
     white-space: nowrap;
-  }
-
-  .header {
-    top: 1.8rem;
   }
 
   .nav {
