@@ -26,7 +26,7 @@ export default function Contact() {
             <div className={styles.method}>
               <div className={styles.methodIcon}>📱</div>
               <h3>{content[language].contact.methods.whatsapp}</h3>
-              <p>+20 103 100 7445</p>
+              <p><span dir="ltr">+20 103 100 7445</span></p>
               <a href="https://wa.me/201031007445" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 {content[language].contact.methods.chatNow}
               </a>
@@ -34,7 +34,7 @@ export default function Contact() {
             <div className={styles.method}>
               <div className={styles.methodIcon}>📞</div>
               <h3>{content[language].contact.methods.phone}</h3>
-              <p>+20 103 100 7445</p>
+              <p><span dir="ltr">+20 103 100 7445</span></p>
               <a href="tel:+201031007445" className="btn btn-secondary">{content[language].contact.methods.callNow}</a>
             </div>
             <div className={styles.method}>
