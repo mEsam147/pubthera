@@ -203,88 +203,93 @@ export default function Products() {
                 )
                 .map((product, index) => (
                 <div key={product.id}>
-                  <div
-                    className={`${styles.productCard} ${
-                      styles[product.contentKey]
-                    }`}
-                    data-category={product.category}
-                    onMouseEnter={() => setHoveredProduct(product.id)}
-                    onMouseLeave={() => setHoveredProduct(null)}
-                  >
-                {product.discount && <div className={styles.discountBadge}>{product.discount}</div>}
-                <div className={styles.productImageWrapper}>
-                  <Image
-                    src={hoveredProduct === product.id ? product.image : (product.hoverImage || product.image)}
-                    alt={product.alt}
-                    width={350}
-                    height={400}
-                    className={styles.productImage}
-                    quality={95}
-                    priority
-                  />
-                  <div className={styles.productActions}>
-                    <Link
-                      href={`/product/${product.id}`}
-                      className={styles.iconButton}
-                      aria-label="Quick view"
+                  <Link href={`/product/${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <div
+                      className={`${styles.productCard} ${
+                        styles[product.contentKey]
+                      }`}
+                      data-category={product.category}
+                      onMouseEnter={() => setHoveredProduct(product.id)}
+                      onMouseLeave={() => setHoveredProduct(null)}
                     >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                      </svg>
-                    </Link>
-                    <button
-                      onClick={() =>
-                        handleAddToCart(
+                      {product.discount && <div className={styles.discountBadge}>{product.discount}</div>}
+                      <div className={styles.productImageWrapper}>
+                        <Image
+                          src={hoveredProduct === product.id ? product.image : (product.hoverImage || product.image)}
+                          alt={product.alt}
+                          width={350}
+                          height={400}
+                          className={styles.productImage}
+                          quality={95}
+                          priority
+                        />
+                        <div className={styles.productActions}>
+                          <Link
+                            href={`/product/${product.id}`}
+                            className={styles.iconButton}
+                            aria-label="Quick view"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                            >
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                              <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                          </Link>
+                          <button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleAddToCart(
+                                {
+                                  id: product.id,
+                                  name: content[language].products.products[
+                                    product.contentKey
+                                  ].name,
+                                  price: product.price,
+                                  image: product.image,
+                                },
+                                product.id
+                              );
+                            }}
+                            className={styles.iconButton}
+                            aria-label="Add to cart"
+                          >
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                            >
+                              <circle cx="9" cy="21" r="1"></circle>
+                              <circle cx="20" cy="21" r="1"></circle>
+                              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div className={styles.productInfo}>
+                        <h3 className={styles.productName}>
                           {
-                            id: product.id,
-                            name: content[language].products.products[
-                              product.contentKey
-                            ].name,
-                            price: product.price,
-                            image: product.image,
-                          },
-                          product.id
-                        )
-                      }
-                      className={styles.iconButton}
-                      aria-label="Add to cart"
-                    >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <circle cx="9" cy="21" r="1"></circle>
-                        <circle cx="20" cy="21" r="1"></circle>
-                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-                <div className={styles.productInfo}>
-                  <h3 className={styles.productName}>
-                    {
-                      content[language].products.products[product.contentKey]
-                        .name
-                    }
-                  </h3>
-                  <div className={styles.priceInfo}>
-                    {product.oldPrice && <span className={styles.oldPrice}>{product.oldPrice}</span>}
-                    <span className={styles.price}>{product.priceDisplay}</span>
-                  </div>
-                </div>
-                  </div>
+                            content[language].products.products[product.contentKey]
+                              .name
+                          }
+                        </h3>
+                        <div className={styles.priceInfo}>
+                          {product.oldPrice && <span className={styles.oldPrice}>{product.oldPrice}</span>}
+                          <span className={styles.price}>{product.priceDisplay}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
                 </div>
               ))}
             </div>

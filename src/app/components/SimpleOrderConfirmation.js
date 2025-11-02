@@ -33,7 +33,7 @@ export default function SimpleOrderConfirmation({
   const content = {
     ar: {
       title: "تم إرسال طلبك بنجاح! 🎉",
-      subtitle: "شكراً لك على ثقتك في بابثيرا",
+      subtitle: "شكراً لك على ثقتك في ببثيرا",
       thankYou: `شكراً لك ${customerName || "عزيزي العميل"}`,
       closeButton: "إغلاق"
     },
