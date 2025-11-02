@@ -57,9 +57,9 @@ export default function CartNotification({
                     ? product?.nameAr || product?.name 
                     : product?.name}
                 </h3>
-                <p>
+                {/* <p>
                   {language === "ar" ? "اللون:" : "Color:"} {product?.color || "olive green"}
-                </p>
+                </p> */}
               </div>
             </div>
 
