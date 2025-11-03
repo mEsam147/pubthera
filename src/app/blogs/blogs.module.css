@@ -440,8 +440,12 @@
     display: none;
   }
 
+  .hero {
+    padding-top: 4rem !important;
+  }
+
   .heroContent h1 {
-    font-size: 2.5rem;
+    font-size: 3rem;
   }
 
   .featuredArticle {

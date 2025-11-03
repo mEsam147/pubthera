@@ -30,7 +30,7 @@ export default function SimpleOrderConfirmation({
 
   if (!isVisible) return null;
 
-  const content = {
+  const content = { 
     ar: {
       title: "تم إرسال طلبك بنجاح! 🎉",
       subtitle: "شكراً لك على ثقتك في ببثيرا",

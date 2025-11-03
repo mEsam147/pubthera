@@ -1538,6 +1538,11 @@
 
   .heroContent h1 {
     font-size: 2.5rem;
+    padding-top: 2rem !important;
+  }
+  .heroContent section {
+    /* padding-top: 2rem !important; */
+    padding: 0 !important;
   }
 
   .heroContent p {
@@ -1654,7 +1659,7 @@
 
 @media (max-width: 480px) {
   .logo h1 {
-    font-size: 1.5rem;
+    font-size: 2rem;
   }
 
   .heroContent h1 {
