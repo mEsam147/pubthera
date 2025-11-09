@@ -1,0 +1,7 @@
+Contact: mailto:info@pubthera.com
+Contact: https://wa.me/201031007445
+Expires: 2026-12-31T23:59:59.000Z
+Preferred-Languages: ar, en
+Canonical: https://www.pubthera.com/.well-known/security.txt
+Policy: https://www.pubthera.com/security-policy
+Acknowledgments: https://www.pubthera.com/security-acknowledgments

@@ -1,0 +1,39 @@
+/* TEAM */
+Website: PubThera
+Location: Cairo, Egypt
+Contact: info@pubthera.com
+WhatsApp: +201031007445
+
+/* THANKS */
+To all our customers who trust our natural skincare products
+
+/* SITE */
+Last update: 2024/11/09
+Language: Arabic / English
+Doctype: HTML5
+IDE: Visual Studio Code
+Standards: HTML5, CSS3, JavaScript ES6+
+Components: Next.js 15, React 19
+Software: Next.js, React, Node.js
+
+/* PRODUCTS */
+Prickly Pear Facial Moisturizer For Oily Skin
+Prickly Pear Facial Moisturizer For Dry Skin
+Prickly Pear Body Lotion
+
+/* FEATURES */
+- Premium Natural Skincare
+- World's Most Expensive Prickly Pear Oil
+- Ministry Certified Products
+- Free Delivery Over 800 EGP
+- Cash On Delivery Available
+- Multi-language Support (AR/EN)
+- Mobile-First Design
+- SEO Optimized
+- Fast Loading
+- Secure Shopping
+
+/* SOCIAL */
+Facebook: https://www.facebook.com/pubthera
+Instagram: https://www.instagram.com/pubthera
+TikTok: https://www.tiktok.com/@pubthera

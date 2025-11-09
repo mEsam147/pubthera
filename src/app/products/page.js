@@ -3,10 +3,12 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Head from "next/head";
 import styles from "./products.module.css";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useCart } from "../contexts/CartContext";
 import CartNotification from "../components/CartNotification";
+import { generateOfferCatalogSchema, siteMetadata } from "../lib/metadata";
 
 export default function Products() {
   const { language, content } = useLanguage();
@@ -89,6 +91,23 @@ export default function Products() {
     setActiveCategory(category);
     setActiveFilter("all");
   };
+
+  // Add OfferCatalog Schema
+  useEffect(() => {
+    let offerSchema = document.getElementById('offer-catalog-schema');
+    if (!offerSchema) {
+      offerSchema = document.createElement('script');
+      offerSchema.id = 'offer-catalog-schema';
+      offerSchema.type = 'application/ld+json';
+      document.head.appendChild(offerSchema);
+    }
+    offerSchema.textContent = JSON.stringify(generateOfferCatalogSchema(language));
+    
+    return () => {
+      const schema = document.getElementById('offer-catalog-schema');
+      if (schema) schema.remove();
+    };
+  }, [language]);
 
   return (
     <>
@@ -216,12 +235,14 @@ export default function Products() {
                       <div className={styles.productImageWrapper}>
                         <Image
                           src={hoveredProduct === product.id ? product.image : (product.hoverImage || product.image)}
-                          alt={product.alt}
+                          alt={`${content[language].products.products[product.contentKey].name} - ${language === "ar" ? "منتج طبيعي للعناية بالبشرة من ببثيرا" : "Natural skincare product from PubThera"}`}
                           width={350}
                           height={400}
                           className={styles.productImage}
                           quality={95}
                           priority
+                          loading="eager"
+                          title={content[language].products.products[product.contentKey].name}
                         />
                         <div className={styles.productActions}>
                           <Link

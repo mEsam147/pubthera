@@ -11,6 +11,7 @@ import { CartProvider } from "./contexts/CartContext";
 import { useState, useEffect } from "react";
 import { useCart } from "./contexts/CartContext";
 import { Facebook, Instagram } from "lucide-react";
+import { siteMetadata, generateOrganizationSchema, generateWebsiteSchema, generateLocalBusinessSchema } from "./lib/metadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -444,128 +445,101 @@ function LayoutWrapper({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        
+        {/* Preconnect to external domains */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        
+        {/* Primary Meta Tags */}
         <meta
           name="description"
-          content={
-            language === "ar"
-              ? "بب ثيرا - منتجات العناية الطبيعية بالبشرة بزيت التين الشوكي الأغلى في العالم. منتجات فاخرة معتمدة من وزارة الصحة."
-              : "PubThera - Premium natural skincare products featuring the world's most expensive prickly pear oil. Luxury certified products for exceptional skin care."
-          }
+          content={siteMetadata.description[language]}
         />
         <meta
           name="keywords"
-          content={
-            language === "ar"
-              ? "زيت التين الشوكي, العناية بالبشرة, منتجات طبيعية, بب ثيرا, مستحضرات تجميل, العناية الفاخرة"
-              : "prickly pear oil, skincare, natural products, PubThera, cosmetics, luxury skincare, anti-aging"
-          }
+          content={siteMetadata.keywords[language]}
         />
-        <meta name="author" content="PubThera" />
+        <meta name="author" content={siteMetadata.author} />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="googlebot" content="index, follow" />
+        <link rel="canonical" href={siteMetadata.siteUrl} />
+        
+        {/* Hreflang Tags for Multi-language */}
+        <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl} />
+        <link rel="alternate" hrefLang="ar" href={siteMetadata.siteUrl} />
+        <link rel="alternate" hrefLang="x-default" href={siteMetadata.siteUrl} />
+        
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={siteMetadata.siteUrl} />
         <meta
           property="og:title"
-          content={
-            language === "ar"
-              ? "بب ثيرا - العناية المبتكرة"
-              : "PubThera - Innovative Care"
-          }
+          content={siteMetadata.title[language]}
         />
         <meta
           property="og:description"
-          content={
-            language === "ar"
-              ? "اكتشف منتجات العناية الطبيعية بالبشرة بزيت التين الشوكي الأغلى في العالم"
-              : "Discover premium natural skincare products featuring the world's most expensive prickly pear oil"
-          }
+          content={siteMetadata.description[language]}
         />
-        <meta property="og:type" content="website" />
+        <meta property="og:image" content={`${siteMetadata.siteUrl}/og-image.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content={siteMetadata.siteName} />
+        <meta property="og:locale" content={siteMetadata.locale[language]} />
+        
+        {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={siteMetadata.siteUrl} />
+        <meta
+          name="twitter:title"
+          content={siteMetadata.title[language]}
+        />
+        <meta
+          name="twitter:description"
+          content={siteMetadata.description[language]}
+        />
+        <meta name="twitter:image" content={`${siteMetadata.siteUrl}/og-image.jpg`} />
+        <meta name="twitter:creator" content={siteMetadata.twitterHandle} />
+        
+        {/* Additional Meta Tags */}
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="PubThera" />
+        
+        {/* Icons & Manifest */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="alternate icon" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/icon.svg" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#E03C31" />
         
-        {/* Schema Markup */}
+        {/* Schema Markup - Organization */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "PubThera",
-              "description": language === "ar" 
-                ? "منتجات العناية الطبيعية بالبشرة بزيت التين الشوكي الأغلى في العالم"
-                : "Premium natural skincare products featuring the world's most expensive prickly pear oil",
-              "url": "https://pubthera.com",
-              "logo": "https://pubthera.com/icon.svg",
-              "image": "https://pubthera.com/icon.svg",
-              "sameAs": [
-                "https://www.facebook.com/pubthera",
-                "https://www.instagram.com/pubthera",
-                "https://www.tiktok.com/@pubthera"
-              ],
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "telephone": "+20-102-555-3030",
-                "contactType": "customer service",
-                "availableLanguage": ["Arabic", "English"]
-              },
-              "address": {
-                "@type": "PostalAddress",
-                "addressCountry": "EG",
-                "addressLocality": "Cairo"
-              },
-              "hasOfferCatalog": {
-                "@type": "OfferCatalog",
-                "name": "PubThera Skincare Products",
-                "itemListElement": [
-                  {
-                    "@type": "Product",
-                    "name": "Prickly Pear - Facial Moisturizer For Oily Skin",
-                    "description": "Lightweight moisturizer specially formulated for oily skin",
-                    "image": "https://pubthera.com/serum.svg",
-                    "offers": {
-                      "@type": "Offer",
-                      "price": "599",
-                      "priceCurrency": "EGP",
-                      "availability": "https://schema.org/InStock"
-                    }
-                  },
-                  {
-                    "@type": "Product", 
-                    "name": "Prickly Pear - Body Lotion",
-                    "description": "Nourishing body lotion with rare prickly pear oil",
-                    "image": "https://pubthera.com/cleanser.svg",
-                    "offers": {
-                      "@type": "Offer",
-                      "price": "399",
-                      "priceCurrency": "EGP", 
-                      "availability": "https://schema.org/InStock"
-                    }
-                  },
-                  {
-                    "@type": "Product",
-                    "name": "Prickly Pear - Facial Moisturizer For Dry Skin", 
-                    "description": "Rich intensive moisturizer for dry skin",
-                    "image": "https://pubthera.com/moisturizer.svg",
-                    "offers": {
-                      "@type": "Offer",
-                      "price": "399",
-                      "priceCurrency": "EGP",
-                      "availability": "https://schema.org/InStock"
-                    }
-                  }
-                ]
-              }
-            })
+            __html: JSON.stringify(generateOrganizationSchema(language))
           }}
         />
         
-        <title>
-          {language === "ar"
-            ? "بب ثيرا - العناية المبتكرة"
-            : "PubThera - Innovative Care"}
-        </title>
+        {/* Schema Markup - Website */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(generateWebsiteSchema(language))
+          }}
+        />
+        
+        {/* Schema Markup - Local Business */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(generateLocalBusinessSchema(language))
+          }}
+        />
+        
+        <title>{siteMetadata.title[language]}</title>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <LayoutContent>{children}</LayoutContent>

@@ -1,13 +1,15 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Head from "next/head";
 import { useCart } from "../../contexts/CartContext";
 import { useLanguage } from "../../contexts/LanguageContext";
 import CartNotification from "../../components/CartNotification";
 import styles from "./product.module.css";
+import { productMetadata, generateProductSchema, generateBreadcrumbSchema, siteMetadata } from "../../lib/metadata";
 
 // Product data
 const products = {
@@ -329,19 +331,116 @@ export default function ProductDetail() {
     });
   };
 
+  // Get product metadata
+  const metadata = productMetadata[id];
+  const productUrl = `${siteMetadata.siteUrl}/product/${id}`;
+  const productImageUrl = `${siteMetadata.siteUrl}${product.image}`;
+
+  // Generate breadcrumb schema
+  const breadcrumbItems = [
+    { name: content[language].productDetail.breadcrumb.home, url: siteMetadata.siteUrl },
+    { name: content[language].productDetail.breadcrumb.products, url: `${siteMetadata.siteUrl}/products` },
+    { name: language === "ar" ? product.nameAr : product.name, url: productUrl }
+  ];
+
+  // Update document metadata dynamically
+  useEffect(() => {
+    if (metadata) {
+      document.title = metadata.title[language];
+      
+      // Update meta description
+      let metaDesc = document.querySelector('meta[name="description"]');
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.name = 'description';
+        document.head.appendChild(metaDesc);
+      }
+      metaDesc.content = metadata.description[language];
+      
+      // Update meta keywords
+      let metaKeywords = document.querySelector('meta[name="keywords"]');
+      if (!metaKeywords) {
+        metaKeywords = document.createElement('meta');
+        metaKeywords.name = 'keywords';
+        document.head.appendChild(metaKeywords);
+      }
+      metaKeywords.content = metadata.keywords[language];
+      
+      // Update canonical
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      canonical.href = productUrl;
+      
+      // Update OG tags
+      const ogTags = [
+        { property: 'og:title', content: metadata.title[language] },
+        { property: 'og:description', content: metadata.description[language] },
+        { property: 'og:url', content: productUrl },
+        { property: 'og:image', content: productImageUrl },
+        { property: 'og:type', content: 'product' },
+        { property: 'product:price:amount', content: product.price.toString() },
+        { property: 'product:price:currency', content: 'EGP' },
+      ];
+      
+      ogTags.forEach(({ property, content }) => {
+        let tag = document.querySelector(`meta[property="${property}"]`);
+        if (!tag) {
+          tag = document.createElement('meta');
+          tag.setAttribute('property', property);
+          document.head.appendChild(tag);
+        }
+        tag.content = content;
+      });
+      
+      // Add Product Schema
+      let productSchema = document.getElementById('product-schema');
+      if (!productSchema) {
+        productSchema = document.createElement('script');
+        productSchema.id = 'product-schema';
+        productSchema.type = 'application/ld+json';
+        document.head.appendChild(productSchema);
+      }
+      productSchema.textContent = JSON.stringify(generateProductSchema(id, language));
+      
+      // Add Breadcrumb Schema
+      let breadcrumbSchema = document.getElementById('breadcrumb-schema');
+      if (!breadcrumbSchema) {
+        breadcrumbSchema = document.createElement('script');
+        breadcrumbSchema.id = 'breadcrumb-schema';
+        breadcrumbSchema.type = 'application/ld+json';
+        document.head.appendChild(breadcrumbSchema);
+      }
+      breadcrumbSchema.textContent = JSON.stringify(generateBreadcrumbSchema(breadcrumbItems));
+    }
+  }, [id, language, metadata, product, productUrl, productImageUrl, content]);
+
   return (
     <div className={styles.productDetail}>
       <div className="container">
         {/* Breadcrumb */}
-        <nav className={styles.breadcrumb}>
-          <Link href="/">
-            {content[language].productDetail.breadcrumb.home}
-          </Link>{" "}
+        <nav className={styles.breadcrumb} itemScope itemType="https://schema.org/BreadcrumbList">
+          <span itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+            <Link href="/" itemProp="item">
+              <span itemProp="name">{content[language].productDetail.breadcrumb.home}</span>
+            </Link>
+            <meta itemProp="position" content="1" />
+          </span>{" "}
           /
-          <Link href="/products">
-            {content[language].productDetail.breadcrumb.products}
-          </Link>{" "}
-          /<span>{language === "ar" ? product.nameAr : product.name}</span>
+          <span itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+            <Link href="/products" itemProp="item">
+              <span itemProp="name">{content[language].productDetail.breadcrumb.products}</span>
+            </Link>
+            <meta itemProp="position" content="2" />
+          </span>{" "}
+          /
+          <span itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+            <span itemProp="name">{language === "ar" ? product.nameAr : product.name}</span>
+            <meta itemProp="position" content="3" />
+          </span>
         </nav>
 
         <div className={styles.productLayout}>
