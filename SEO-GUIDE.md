@@ -238,6 +238,7 @@ https://www.bing.com/webmasters/submiturl
 - Facebook Business Page
 - Instagram Business Account
 - TikTok Business Account
+- Threads Account
 
 ### 4. **مراقبة الأداء**
 - Google Analytics
@@ -298,9 +299,10 @@ https://www.bing.com/webmasters/submiturl
 - **الهاتف**: +201031007445
 - **البريد**: info@pubthera.com
 - **الموقع**: القاهرة، مصر
-- **Facebook**: https://www.facebook.com/pubthera
-- **Instagram**: https://www.instagram.com/pubthera
+- **Facebook**: https://www.facebook.com/profile.php?id=61582317240917
+- **Instagram**: https://www.instagram.com/pubthera/
 - **TikTok**: https://www.tiktok.com/@pubthera
+- **Threads**: https://www.threads.com/@pubthera
 - **WhatsApp**: https://wa.me/201031007445
 
 ---

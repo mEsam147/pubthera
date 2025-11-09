@@ -28,9 +28,10 @@ export const siteMetadata = {
     city: 'Cairo',
   },
   social: {
-    facebook: 'https://www.facebook.com/pubthera',
-    instagram: 'https://www.instagram.com/pubthera',
+    facebook: 'https://www.facebook.com/profile.php?id=61582317240917',
+    instagram: 'https://www.instagram.com/pubthera/',
     tiktok: 'https://www.tiktok.com/@pubthera',
+    threads: 'https://www.threads.com/@pubthera',
     whatsapp: 'https://wa.me/201031007445',
   },
 };
@@ -145,6 +146,7 @@ export function generateOrganizationSchema(language = 'en') {
       siteMetadata.social.facebook,
       siteMetadata.social.instagram,
       siteMetadata.social.tiktok,
+      siteMetadata.social.threads,
     ],
     contactPoint: {
       '@type': 'ContactPoint',
@@ -241,6 +243,7 @@ export function generateLocalBusinessSchema(language = 'en') {
       siteMetadata.social.facebook,
       siteMetadata.social.instagram,
       siteMetadata.social.tiktok,
+      siteMetadata.social.threads,
     ],
   };
 }
