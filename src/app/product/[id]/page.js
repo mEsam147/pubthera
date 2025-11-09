@@ -304,47 +304,24 @@ export default function ProductDetail() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [notification, setNotification] = useState({ isVisible: false, product: null, quantity: 1 });
 
-  const product = products[params.id];
-
-  if (!product) {
-    return (
-      <div className={styles.notFound}>
-        <div className="container">
-          <h1>{content[language].productDetail.notFound}</h1>
-          <p>{content[language].productDetail.notFoundMessage}</p>
-          <a href="/products" className="btn btn-primary">
-            {content[language].productDetail.backToProducts}
-          </a>
-        </div>
-      </div>
-    );
-  }
-
-  const handleAddToCart = () => {
-    for (let i = 0; i < quantity; i++) {
-      addToCart(product);
-    }
-    setNotification({ 
-      isVisible: true, 
-      product: product, 
-      quantity 
-    });
-  };
-
+  const id = params.id;
+  const product = products[id];
+  
   // Get product metadata
-  const metadata = productMetadata[id];
-  const productUrl = `${siteMetadata.siteUrl}/product/${id}`;
-  const productImageUrl = `${siteMetadata.siteUrl}${product.image}`;
+  const metadata = product ? productMetadata[id] : null;
+  const productUrl = product ? `${siteMetadata.siteUrl}/product/${id}` : '';
+  const productImageUrl = product ? `${siteMetadata.siteUrl}${product.image}` : '';
 
   // Generate breadcrumb schema
-  const breadcrumbItems = [
+  const breadcrumbItems = product ? [
     { name: content[language].productDetail.breadcrumb.home, url: siteMetadata.siteUrl },
     { name: content[language].productDetail.breadcrumb.products, url: `${siteMetadata.siteUrl}/products` },
     { name: language === "ar" ? product.nameAr : product.name, url: productUrl }
-  ];
+  ] : [];
 
   // Update document metadata dynamically
   useEffect(() => {
+    if (!product) return;
     if (metadata) {
       document.title = metadata.title[language];
       
@@ -416,7 +393,33 @@ export default function ProductDetail() {
       }
       breadcrumbSchema.textContent = JSON.stringify(generateBreadcrumbSchema(breadcrumbItems));
     }
-  }, [id, language, metadata, product, productUrl, productImageUrl, content]);
+  }, [id, language, metadata, product, productUrl, productImageUrl, content, breadcrumbItems]);
+
+  const handleAddToCart = () => {
+    if (!product) return;
+    for (let i = 0; i < quantity; i++) {
+      addToCart(product);
+    }
+    setNotification({ 
+      isVisible: true, 
+      product: product, 
+      quantity 
+    });
+  };
+
+  if (!product) {
+    return (
+      <div className={styles.notFound}>
+        <div className="container">
+          <h1>{content[language].productDetail.notFound}</h1>
+          <p>{content[language].productDetail.notFoundMessage}</p>
+          <a href="/products" className="btn btn-primary">
+            {content[language].productDetail.backToProducts}
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.productDetail}>
