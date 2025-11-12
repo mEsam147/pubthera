@@ -433,6 +433,7 @@ function LayoutWrapper({ children }) {
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow" />
         <link rel="canonical" href={siteMetadata.siteUrl} />
+        <meta name="google-site-verification" content="jsmfTTeJag4waLc0Onw7i65td3BT_QQoZJ85K3dAVrQ" />
         
         {/* Hreflang Tags for Multi-language */}
         <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl} />
