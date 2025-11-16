@@ -564,6 +564,7 @@ export const LanguageProvider = ({ children }) => {
         quantity: "Quantity",
         addToCart: "Add to Cart",
         keyFeatures: "Key Features",
+        edaNotification: "EDA Notification No",
         tabs: {
           description: "Detailed Description",
           ingredients: "Ingredients",
@@ -1267,6 +1268,7 @@ export const LanguageProvider = ({ children }) => {
         quantity: "الكمية",
         addToCart: "إضافة للسلة",
         keyFeatures: "المميزات الرئيسية",
+        edaNotification: "رقم التسجيل بهيئة الدواء المصرية",
         tabs: {
           description: "الوصف التفصيلي",
           ingredients: "المكونات",

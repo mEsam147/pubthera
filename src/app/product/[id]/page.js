@@ -17,6 +17,7 @@ const products = {
     id: "prickly-pear-facial-moisturizer-oily-skin",
     name: "Prickly Pear - Facial Moisturizer For Oily Skin",
     nameAr: "التين الشوكي - مرطب الوجه للبشرة الدهنية",
+    edaNotification: "COSMTOL25116086",
     price: 479,
     oldPrice: "",
     discount: "",
@@ -106,6 +107,7 @@ const products = {
     id: "prickly-pear-facial-moisturizer-dry-skin",
     name: "Prickly Pear - Facial Moisturizer For Dry Skin",
     nameAr: "التين الشوكي - مرطب الوجه للبشرة الجافة",
+    edaNotification: "COSMTOL25116839",
     price: 479,
     oldPrice: "",
     discount: "",
@@ -197,6 +199,7 @@ const products = {
     id: "prickly-pear-body-lotion",
     name: "Prickly Pear - Body Lotion",
     nameAr: "التين الشوكي - لوشن الجسم",
+    edaNotification: "COSMTOL25117039",
     price: 389,
     oldPrice: "",
     discount: "",
@@ -544,6 +547,15 @@ export default function ProductDetail() {
           {/* Product Info */}
           <div className={styles.productInfo}>
             <h1>{language === "ar" ? product.nameAr : product.name}</h1>
+
+            {product.edaNotification && (
+              <div className={styles.edaNotification}>
+                <span className={styles.edaLabel}>
+                  {content[language].productDetail.edaNotification}:
+                </span>
+                <span className={styles.edaValue}>{product.edaNotification}</span>
+              </div>
+            )}
 
             <div className={styles.priceSection}>
               <div className={styles.prices}>

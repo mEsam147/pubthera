@@ -239,18 +239,39 @@
 .sliderArrowLeft {
   left: 1rem;
 }
-
 .sliderArrowRight {
   right: 1rem;
 }
 
-/* Product Info */
 .productInfo h1 {
   color: var(--accent-color);
   font-size: 1.8rem;
   margin-bottom: 1.5rem;
   line-height: 1.3;
   font-weight: 600;
+}
+
+.edaNotification {
+  margin-top: -0.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.edaLabel {
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.edaValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  background: var(--light-gray);
+  border: 1px solid #e7e7e7;
+  border-radius: 6px;
+  padding: 0.1rem 0.5rem;
 }
 
 .priceSection {
