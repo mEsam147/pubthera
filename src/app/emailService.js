@@ -40,8 +40,10 @@ export const emailService = {
     }
 
     try {
+      const rawFrom = process.env.SMTP_FROM || process.env.SMTP_USER;
+      const fixedFrom = typeof rawFrom === 'string' ? rawFrom.replace(/بابثيرا/g, 'باب ثيرا') : rawFrom;
       const mailOptions = {
-        from: process.env.SMTP_FROM || process.env.SMTP_USER,
+        from: fixedFrom,
         to,
         subject,
         html,
