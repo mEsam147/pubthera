@@ -2,7 +2,7 @@
 
 // Google Apps Script Web App URL - Replace with your actual URL after deployment
 // Example: 'https://script.google.com/macros/s/AKfycbx...../exec'
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby00YEZwcfDq-WdB8ECYdrByYuyMzY_lGRisXgZ1kyyip0n7m5ATgrzFBSClElLG40v/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVIv5jjVJMF9UENXswzjNA0vbS0fxNT-DUdou6jVR43bPMFdNKUyg8-xwXLA3UNnxZ/exec';
 
 /**
  * Submit order data to Google Sheets

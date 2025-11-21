@@ -117,6 +117,41 @@ function doGet(e) {
 }
 
 /**
+ * Count how many times FIRST100 was used with a real discount
+ */
+function countFirst100Uses_(sheet) {
+  try {
+    var lastRow = sheet.getLastRow();
+    if (lastRow < 2) {
+      return 0;
+    }
+
+    var dataRange = sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn());
+    var values = dataRange.getValues();
+
+    // Based on current headers: Discount (EGP) = column 14, Promo Code = column 15
+    var DISCOUNT_COL_INDEX = 14 - 1;
+    var PROMO_CODE_COL_INDEX = 15 - 1;
+    var count = 0;
+
+    for (var i = 0; i < values.length; i++) {
+      var row = values[i];
+      var promo = String(row[PROMO_CODE_COL_INDEX] || '').toUpperCase().trim();
+      var discount = Number(row[DISCOUNT_COL_INDEX] || 0);
+
+      if (promo === 'FIRST100' && discount > 0) {
+        count++;
+      }
+    }
+
+    return count;
+  } catch (error) {
+    console.error('Error counting FIRST100 uses:', error);
+    return 0;
+  }
+}
+
+/**
  * Add order data to Google Sheet
  */
 function addOrderToSheet(data) {
@@ -167,10 +202,31 @@ function addOrderToSheet(data) {
       headerRange.setFontWeight('bold');
     }
     
+    // Calculate financial fields and apply FIRST100 limit (max 100 uses)
+    var timestamp = data.timestamp || new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo' });
+    var orderId = data.orderId || `PUB-${Date.now()}`;
+    var subtotal = parseFloat(data.subtotal) || 0;
+    var deliveryFee = parseFloat(data.deliveryFee) || 0;
+    var discount = parseFloat(data.discount) || 0;
+    var promoCode = (data.promoCode || '').toString().toUpperCase().trim();
+
+    if (promoCode === 'FIRST100') {
+      var usedCount = countFirst100Uses_(sheet);
+      console.log('FIRST100 current uses:', usedCount);
+      if (usedCount >= 100) {
+        console.log('FIRST100 limit reached, removing discount for this order');
+        discount = 0;
+        // If you prefer to clear the promo code after limit is reached:
+        // promoCode = '';
+      }
+    }
+
+    var total = subtotal + deliveryFee - discount;
+
     // Prepare row data
     const rowData = [
-      data.timestamp || new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo' }),
-      data.orderId || `PUB-${Date.now()}`,
+      timestamp,
+      orderId,
       data.customerName || '',
       data.customerEmail || '',
       data.customerPhone || '',
@@ -180,11 +236,11 @@ function addOrderToSheet(data) {
       data.notes || '',
       data.items || '',
       data.itemCount || 0,
-      parseFloat(data.subtotal) || 0,
-      parseFloat(data.deliveryFee) || 0,
-      parseFloat(data.discount) || 0,
-      data.promoCode || '',
-      parseFloat(data.total) || 0,
+      subtotal,
+      deliveryFee,
+      discount,
+      promoCode,
+      total,
       data.paymentMethod || 'Cash on Delivery',
       data.orderStatus || 'Pending'
     ];

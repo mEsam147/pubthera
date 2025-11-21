@@ -38,6 +38,7 @@ export default function Cart() {
     FREEDEL: { type: "freeDelivery", value: 0, description: "Free delivery" },
     SAVE50: { type: "fixed", value: 50, description: "50 EGP off" },
     SUMMER20: { type: "percentage", value: 20, description: "20% discount" },
+    FIRST100: { type: "fixed", value: 100, description: "100 EGP off (FIRST100)" },
   };
 
   // Delivery areas configuration - Unified delivery fee of 65 EGP
