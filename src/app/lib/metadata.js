@@ -19,7 +19,7 @@ export const siteMetadata = {
     ar: 'ar_EG',
   },
   type: 'website',
-  image: '/og-image.jpg',
+  image: '/serp.png',
   twitterHandle: '@pubthera',
   phone: '+201031007445',
   email: 'info@pubthera.com',
@@ -141,7 +141,7 @@ export function generateOrganizationSchema(language = 'en') {
     description: siteMetadata.description[language],
     url: siteMetadata.siteUrl,
     logo: `${siteMetadata.siteUrl}/icon.svg`,
-    image: `${siteMetadata.siteUrl}/icon.svg`,
+    image: `${siteMetadata.siteUrl}${siteMetadata.image}`,
     sameAs: [
       siteMetadata.social.facebook,
       siteMetadata.social.instagram,
@@ -170,6 +170,7 @@ export function generateWebsiteSchema(language = 'en') {
     name: siteMetadata.siteName,
     description: siteMetadata.description[language],
     url: siteMetadata.siteUrl,
+    image: `${siteMetadata.siteUrl}${siteMetadata.image}`,
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -238,7 +239,7 @@ export function generateLocalBusinessSchema(language = 'en') {
       },
     ],
     priceRange: '389 EGP - 479 EGP',
-    image: `${siteMetadata.siteUrl}/og-image.jpg`,
+    image: `${siteMetadata.siteUrl}${siteMetadata.image}`,
     sameAs: [
       siteMetadata.social.facebook,
       siteMetadata.social.instagram,

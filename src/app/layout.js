@@ -3,16 +3,18 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./components/animations.css";
+import Script from "next/script";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./page.module.css";
 import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
 import { CartProvider } from "./contexts/CartContext";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useCart } from "./contexts/CartContext";
 import { Facebook, Instagram, MessageCircle } from "lucide-react";
 import { FaTiktok, FaThreads, FaWhatsapp } from "react-icons/fa6";
 import { siteMetadata, generateOrganizationSchema, generateWebsiteSchema, generateLocalBusinessSchema } from "./lib/metadata";
+import { usePathname } from "next/navigation";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -404,6 +406,18 @@ export default function RootLayout({ children }) {
 
 function LayoutWrapper({ children }) {
   const { language } = useLanguage();
+  const pathname = usePathname();
+  const hasTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (hasTrackedRef.current) {
+      if (typeof window !== "undefined" && window.fbq) {
+        window.fbq("track", "PageView");
+      }
+    } else {
+      hasTrackedRef.current = true;
+    }
+  }, [pathname]);
 
   return (
     <html
@@ -451,7 +465,10 @@ function LayoutWrapper({ children }) {
           property="og:description"
           content={siteMetadata.description[language]}
         />
-        <meta property="og:image" content={`${siteMetadata.siteUrl}/og-image.jpg`} />
+        <meta property="og:image" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
+        <meta property="og:image:secure_url" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:alt" content={siteMetadata.title[language]} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content={siteMetadata.siteName} />
@@ -474,7 +491,8 @@ function LayoutWrapper({ children }) {
           name="twitter:description"
           content={siteMetadata.description[language]}
         />
-        <meta name="twitter:image" content={`${siteMetadata.siteUrl}/og-image.jpg`} />
+        <meta name="twitter:image" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
+        <meta name="twitter:image:alt" content={siteMetadata.title[language]} />
         <meta name="twitter:creator" content={siteMetadata.twitterHandle} />
         <meta name="twitter:site" content={siteMetadata.twitterHandle} />
         
@@ -515,9 +533,27 @@ function LayoutWrapper({ children }) {
           }}
         />
         
+        <Script id="fb-pixel" strategy="afterInteractive">
+          {`!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4174574846146317');
+fbq('track', 'PageView');`}
+        </Script>
+
         <title>{siteMetadata.title[language]}</title>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4174574846146317&ev=PageView&noscript=1" />`,
+          }}
+        />
         <LayoutContent>{children}</LayoutContent>
       </body>
     </html>
