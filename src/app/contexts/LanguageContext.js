@@ -68,7 +68,7 @@ export const LanguageProvider = ({ children }) => {
         beautyTips: "Beauty Tips",
         companyInfo: {
           tagline: {
-            part1: "innovative ",
+            part1: "Innovative ",
             part2: "care",
           },
           description:
