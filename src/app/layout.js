@@ -15,6 +15,7 @@ import { Facebook, Instagram, MessageCircle } from "lucide-react";
 import { FaTiktok, FaThreads, FaWhatsapp } from "react-icons/fa6";
 import { siteMetadata, generateOrganizationSchema, generateWebsiteSchema, generateLocalBusinessSchema } from "./lib/metadata";
 import { usePathname } from "next/navigation";
+import { posts } from "./blogs/postsData";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -78,14 +79,14 @@ function LayoutContent({ children }) {
         <div className="container">
           <nav className={styles.nav}>
             <div className={styles.logo}>
-              <h1>
+              <div className={styles.brandName}>
                 <span style={{ color: "#000000" }}>
                   Pub
                 </span>
                 <span style={{ color: "#E03C31" }}>
                   Thera
                 </span>
-              </h1>
+              </div>
               <div className={styles.slogan}>
                 <span style={{ color: "#E03C31" }}>
                   {content[language].footer.companyInfo.tagline.part1}{" "}
@@ -424,6 +425,20 @@ function LayoutWrapper({ children }) {
     }
   }, [pathname]);
 
+  // Dynamic metadata based on current route
+  const isBlogPost = pathname && pathname.startsWith("/blogs/") && pathname.split("/").length === 3;
+  const slug = isBlogPost ? pathname.split("/")[2] : null;
+  const post = slug ? posts.find((p) => p.slug === slug) : null;
+
+  const metaTitle = post
+    ? `${post.title[language]} | PubThera`
+    : siteMetadata.title[language];
+  const metaDescription = post
+    ? (post.metaDescription?.[language] || post.excerpt?.[language] || siteMetadata.description[language])
+    : siteMetadata.description[language];
+  const canonicalUrl = `${siteMetadata.siteUrl}${pathname || ""}`;
+  const ogType = post ? "article" : "website";
+
   return (
     <html
       lang={language === "ar" ? "ar" : "en"}
@@ -442,7 +457,7 @@ function LayoutWrapper({ children }) {
         {/* Primary Meta Tags */}
         <meta
           name="description"
-          content={siteMetadata.description[language]}
+          content={metaDescription}
         />
         <meta
           name="keywords"
@@ -451,7 +466,7 @@ function LayoutWrapper({ children }) {
         <meta name="author" content={siteMetadata.author} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow" />
-        <link rel="canonical" href={siteMetadata.siteUrl} />
+        <link rel="canonical" href={canonicalUrl} />
         <meta name="google-site-verification" content="jsmfTTeJag4waLc0Onw7i65td3BT_QQoZJ85K3dAVrQ" />
         
         {/* Hreflang Tags for Multi-language */}
@@ -460,20 +475,20 @@ function LayoutWrapper({ children }) {
         <link rel="alternate" hrefLang="x-default" href={siteMetadata.siteUrl} />
         
         {/* Open Graph / Facebook */}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={siteMetadata.siteUrl} />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:url" content={canonicalUrl} />
         <meta
           property="og:title"
-          content={siteMetadata.title[language]}
+          content={metaTitle}
         />
         <meta
           property="og:description"
-          content={siteMetadata.description[language]}
+          content={metaDescription}
         />
         <meta property="og:image" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
         <meta property="og:image:secure_url" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
         <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:alt" content={siteMetadata.title[language]} />
+        <meta property="og:image:alt" content={metaTitle} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content={siteMetadata.siteName} />
@@ -487,17 +502,17 @@ function LayoutWrapper({ children }) {
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content={siteMetadata.siteUrl} />
+        <meta name="twitter:url" content={canonicalUrl} />
         <meta
           name="twitter:title"
-          content={siteMetadata.title[language]}
+          content={metaTitle}
         />
         <meta
           name="twitter:description"
-          content={siteMetadata.description[language]}
+          content={metaDescription}
         />
         <meta name="twitter:image" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
-        <meta name="twitter:image:alt" content={siteMetadata.title[language]} />
+        <meta name="twitter:image:alt" content={metaTitle} />
         <meta name="twitter:creator" content={siteMetadata.twitterHandle} />
         <meta name="twitter:site" content={siteMetadata.twitterHandle} />
         
@@ -554,14 +569,14 @@ fbq('track', 'PageView');`}
         <Script id="tiktok-pixel" strategy="afterInteractive">
           {`!function (w, d, t) {
   w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
-var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
 ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
 
 ttq.load('D4IPCMBC77U1VUV8OGG0');
 ttq.page();}(window, document, 'ttq');`}
         </Script>
 
-        <title>{siteMetadata.title[language]}</title>
+        <title>{metaTitle}</title>
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <noscript

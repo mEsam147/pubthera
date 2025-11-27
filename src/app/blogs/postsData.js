@@ -3,7 +3,7 @@ export const posts = [
     slug: "opuntia-prickly-pear-from-nature-to-bottle",
     image: "/cleanser.svg",
     categoryKey: "spotlight",
-    date: { en: "December 2024", ar: "ديسمبر 2024" },
+    date: { en: "November 2025", ar: "نوفمبر 2025" },
     readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
     title: {
       en: "Opuntia Prickly Pear Oil | From Nature to the Bottle",
@@ -12,6 +12,10 @@ export const posts = [
     excerpt: {
       en: "A journey of opuntia prickly pear oil from nature to the bottle — exploring its Mediterranean heritage, rare extraction, and PubThera’s Meraki philosophy blending nature and science.",
       ar: "رحلة زيت التين الشوكي من الطبيعة إلى الزجاجة — استكشاف جذوره المتوسطية وندرته في الاستخلاص وكيف تجسد PubThera فلسفة Meraki بدمج روح الطبيعة مع العلم.",
+    },
+    metaDescription: {
+      en: "Explore opuntia prickly pear oil—from Mediterranean roots to modern skincare. Learn its rare cold-pressing, antioxidant benefits, and PubThera’s Meraki blend of nature and science.",
+      ar: "اكتشف زيت التين الشوكي من جذوره المتوسطية إلى العناية الحديثة بالبشرة. تعرّف على استخلاصه النادر على البارد وفوائده المضادة للأكسدة وفلسفة PubThera Meraki التي تمزج الطبيعة بالعلم.",
     },
     contentHtml: {
       ar: `

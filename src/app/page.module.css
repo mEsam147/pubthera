@@ -167,7 +167,8 @@
   min-width: 150px;
 }
 
-.logo h1 {
+.logo h1,
+.brandName {
   color: var(--primary-color);
   font-size: 2rem;
   font-weight: bold;
@@ -177,7 +178,8 @@
   white-space: nowrap;
 }
 
-.logo h1:hover {
+.logo h1:hover,
+.brandName:hover {
   transform: scale(1.05);
   text-shadow: 0 2px 8px rgba(224, 60, 49, 0.3);
 }
