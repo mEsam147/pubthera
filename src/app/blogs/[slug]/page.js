@@ -2,12 +2,14 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import styles from '../blogs.module.css';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { getPostBySlug } from '../postsData';
 
-export default function BlogPost({ params }) {
-  const { slug } = params;
+export default function BlogPost() {
+  const params = useParams();
+  const slug = Array.isArray(params?.slug) ? params.slug[0] : params?.slug;
   const { language, content } = useLanguage();
   const post = getPostBySlug(slug);
 
