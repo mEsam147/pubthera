@@ -665,11 +665,11 @@ export const LanguageProvider = ({ children }) => {
           title: "Featured Article",
           readMore: "Read More",
           articleTitle:
-            "The Science Behind Prickly Pear Oil: World's Most Expensive Skincare Ingredient",
+            "Opuntia Prickly Pear Oil | From Nature to the Bottle",
           articleExcerpt:
-            "Discover why prickly pear oil is considered one of the world's most precious skincare ingredients. From its rare extraction process to its incredible anti-aging properties, learn what makes this oil so valuable.",
+            "A journey of opuntia prickly pear oil from nature to the bottle — exploring its Mediterranean heritage, rare extraction, and PubThera’s Meraki philosophy blending nature and science.",
           author: "By PubThera Team",
-          readTime: "5 min read",
+          readTime: "7 min read",
           date: "December 2024",
         },
         articles: {
@@ -997,7 +997,7 @@ export const LanguageProvider = ({ children }) => {
           },
           moisturizer: {
             title: "التين الشوكي - مرطب الوجه للبشرة الجافة",
-            description: "ترطيب غني للبشرة الجافة بزيت التين الشوكي",
+            description: "مرطب غني للبشرة الجافة بزيت التين الشوكي",
           },
         },
         values: {
@@ -1194,7 +1194,7 @@ export const LanguageProvider = ({ children }) => {
             benefits: [
               "تقوية الحاجز الطبيعي للبشرة",
               "منع فقدان الترطيب الطبيعي",
-              "تحسين نعومة ومرونة البشرة",
+              "تحسين المظهر والنعومة",
               "حماية من العوامل الخارجية",
               "تهدئة البشرة الحساسة",
             ],
@@ -1368,11 +1368,11 @@ export const LanguageProvider = ({ children }) => {
           title: "المقال المميز",
           readMore: "اقرأ المزيد",
           articleTitle:
-            "العلم وراء زيت التين الشوكي: أغلى مكون للعناية بالبشرة في العالم",
+            "رحلة زيت التين الشوكي | من الطبيعة إلى الزجاجة",
           articleExcerpt:
-            "اكتشف لماذا يعتبر زيت التين الشوكي أحد أثمن مكونات العناية بالبشرة في العالم. من عملية الاستخراج النادرة إلى خصائصه المذهلة المضادة للشيخوخة، تعلم ما يجعل هذا الزيت قيماً جداً.",
+            "رحلة زيت التين الشوكي من الطبيعة إلى الزجاجة — استكشاف جذوره المتوسطية، وندرته في الاستخلاص، وكيف تجسد PubThera فلسفة Meraki بدمج روح الطبيعة مع العلم.",
           author: "بواسطة فريق ببثيرا",
-          readTime: "5 دقائق قراءة",
+          readTime: "7 دقائق قراءة",
           date: "ديسمبر 2024",
         },
         articles: {

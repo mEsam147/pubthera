@@ -3,9 +3,13 @@
 import Image from "next/image";
 import styles from "./blogs.module.css";
 import { useLanguage } from '../contexts/LanguageContext';
+import Link from "next/link";
+import { posts } from "./postsData";
 
 export default function Blogs() {
   const { language, content } = useLanguage();
+  const MAIN_POST_SLUG = "opuntia-prickly-pear-from-nature-to-bottle";
+  const visiblePosts = posts;
 
   return (
     <>
@@ -39,126 +43,44 @@ export default function Blogs() {
                 <span>•</span>
                 <span>{content[language].blogs.featured.date}</span>
               </div>
-              <a href="#featured-article" className="btn btn-primary">{content[language].blogs.featured.readMore}</a>
+              <Link href={`/blogs/${MAIN_POST_SLUG}`} className="btn btn-primary">{content[language].blogs.featured.readMore}</Link>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Anchors to keep footer links working */}
+      <div id="benefits" />
+      <div id="tips" />
+      <div id="skincare" />
 
       {/* Articles Grid */}
       <section className={styles.articles}>
         <div className="container">
           <h2>{content[language].blogs.articles.title}</h2>
           <div className={styles.articlesGrid}>
-            
-            {/* Article 1 */}
-            <article className={styles.articleCard}>
-              <div className={styles.cardImage}>
-                <Image src="/serum.svg" alt="Anti-Aging Benefits" width={300} height={200} />
-              </div>
-              <div className={styles.cardContent}>
-                <span className={styles.category}>{content[language].blogs.articles.categories.science}</span>
-                <h3>{content[language].blogs.articles.posts.antiAging.title}</h3>
-                <p>{content[language].blogs.articles.posts.antiAging.excerpt}</p>
-                <div className={styles.cardMeta}>
-                  <span>{content[language].blogs.articles.posts.antiAging.readTime}</span>
-                  <span>•</span>
-                  <span>{content[language].blogs.articles.posts.antiAging.date}</span>
+            {visiblePosts.map((post) => (
+              <article key={post.slug} className={styles.articleCard}>
+                <div className={styles.cardImage}>
+                  <Image src={post.image} alt={post.title[language]} width={300} height={200} />
                 </div>
-                <a href="#article-1" className="btn btn-secondary">{content[language].blogs.articles.readMore}</a>
-              </div>
-            </article>
-
-            {/* Article 2 */}
-            <article className={styles.articleCard}>
-              <div className={styles.cardImage}>
-                <Image src="/moisturizer.svg" alt="Skincare Routine" width={300} height={200} />
-              </div>
-              <div className={styles.cardContent}>
-                <span className={styles.category}>{content[language].blogs.articles.categories.tips}</span>
-                <h3>{content[language].blogs.articles.posts.routine.title}</h3>
-                <p>{content[language].blogs.articles.posts.routine.excerpt}</p>
-                <div className={styles.cardMeta}>
-                  <span>{content[language].blogs.articles.posts.routine.readTime}</span>
-                  <span>•</span>
-                  <span>{content[language].blogs.articles.posts.routine.date}</span>
+                <div className={styles.cardContent}>
+                  <span className={styles.category}>
+                    {content[language].blogs.articles.categories[post.categoryKey]}
+                  </span>
+                  <h3>{post.title[language]}</h3>
+                  <p>{post.excerpt[language]}</p>
+                  <div className={styles.cardMeta}>
+                    <span>{post.readTime[language]}</span>
+                    <span>•</span>
+                    <span>{post.date[language]}</span>
+                  </div>
+                  <Link href={`/blogs/${post.slug}`} className="btn btn-secondary">
+                    {content[language].blogs.articles.readMore}
+                  </Link>
                 </div>
-                <a href="#article-2" className="btn btn-secondary">{content[language].blogs.articles.readMore}</a>
-              </div>
-            </article>
-
-            {/* Article 3 */}
-            <article className={styles.articleCard}>
-              <div className={styles.cardImage}>
-                <Image src="/sunscreen.svg" alt="Natural Ingredients" width={300} height={200} />
-              </div>
-              <div className={styles.cardContent}>
-                <span className={styles.category}>{content[language].blogs.articles.categories.natural}</span>
-                <h3>{content[language].blogs.articles.posts.natural.title}</h3>
-                <p>{content[language].blogs.articles.posts.natural.excerpt}</p>
-                <div className={styles.cardMeta}>
-                  <span>{content[language].blogs.articles.posts.natural.readTime}</span>
-                  <span>•</span>
-                  <span>{content[language].blogs.articles.posts.natural.date}</span>
-                </div>
-                <a href="#article-3" className="btn btn-secondary">{content[language].blogs.articles.readMore}</a>
-              </div>
-            </article>
-
-            {/* Article 4 */}
-            <article className={styles.articleCard}>
-              <div className={styles.cardImage}>
-                <Image src="/eye-cream.svg" alt="Skin Types" width={300} height={200} />
-              </div>
-              <div className={styles.cardContent}>
-                <span className={styles.category}>{content[language].blogs.articles.categories.guide}</span>
-                <h3>{content[language].blogs.articles.posts.skinTypes.title}</h3>
-                <p>{content[language].blogs.articles.posts.skinTypes.excerpt}</p>
-                <div className={styles.cardMeta}>
-                  <span>{content[language].blogs.articles.posts.skinTypes.readTime}</span>
-                  <span>•</span>
-                  <span>{content[language].blogs.articles.posts.skinTypes.date}</span>
-                </div>
-                <a href="#article-4" className="btn btn-secondary">{content[language].blogs.articles.readMore}</a>
-              </div>
-            </article>
-
-            {/* Article 5 */}
-            <article className={styles.articleCard}>
-              <div className={styles.cardImage}>
-                <Image src="/cleanser.svg" alt="Ingredient Spotlight" width={300} height={200} />
-              </div>
-              <div className={styles.cardContent}>
-                <span className={styles.category}>{content[language].blogs.articles.categories.spotlight}</span>
-                <h3>{content[language].blogs.articles.posts.journey.title}</h3>
-                <p>{content[language].blogs.articles.posts.journey.excerpt}</p>
-                <div className={styles.cardMeta}>
-                  <span>{content[language].blogs.articles.posts.journey.readTime}</span>
-                  <span>•</span>
-                  <span>{content[language].blogs.articles.posts.journey.date}</span>
-                </div>
-                <a href="#article-5" className="btn btn-secondary">{content[language].blogs.articles.readMore}</a>
-              </div>
-            </article>
-
-            {/* Article 6 */}
-            <article className={styles.articleCard}>
-              <div className={styles.cardImage}>
-                <Image src="/serum.svg" alt="Expert Tips" width={300} height={200} />
-              </div>
-              <div className={styles.cardContent}>
-                <span className={styles.category}>{content[language].blogs.articles.categories.expert}</span>
-                <h3>{content[language].blogs.articles.posts.expert.title}</h3>
-                <p>{content[language].blogs.articles.posts.expert.excerpt}</p>
-                <div className={styles.cardMeta}>
-                  <span>{content[language].blogs.articles.posts.expert.readTime}</span>
-                  <span>•</span>
-                  <span>{content[language].blogs.articles.posts.expert.date}</span>
-                </div>
-                <a href="#article-6" className="btn btn-secondary">{content[language].blogs.articles.readMore}</a>
-              </div>
-            </article>
-
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -182,6 +104,6 @@ export default function Blogs() {
         </div>
       </section>
 
-    </>
+      </>
   );
 }
