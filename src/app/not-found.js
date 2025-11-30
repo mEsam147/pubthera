@@ -12,7 +12,7 @@ export default function NotFound() {
       <div className={styles.notFoundContent}>
         <h1 className={styles.errorCode}>404</h1>
         <h2 className={styles.errorTitle}>
-          {language === "ar" ? "الصفحة غير موجودة" : "Page Not Found"}
+          {language === "ar" ? " حالياً الصفحة غير موجودة" : "Page Not Found"}
         </h2>
         <p className={styles.errorDescription}>
           {language === "ar"
