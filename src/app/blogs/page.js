@@ -27,9 +27,9 @@ export default function Blogs() {
       <section className={styles.featured}>
         <div className="container">
           <div className={styles.featuredArticle}>
-            <div className={styles.articleImage}>
+            {/* <div className={styles.articleImage}>
               <Image src="/cleanser.svg" alt="Prickly Pear Cactus" width={500} height={350} />
-            </div>
+            </div> */}
             <div className={styles.articleContent}>
               <span className={styles.articleTag}>{content[language].blogs.featured.title}</span>
               <h2>{content[language].blogs.featured.articleTitle}</h2>
@@ -61,9 +61,9 @@ export default function Blogs() {
           <div className={styles.articlesGrid}>
             {visiblePosts.map((post) => (
               <article key={post.slug} className={styles.articleCard}>
-                <div className={styles.cardImage}>
+                {/* <div className={styles.cardImage}>
                   <Image src={post.image} alt={post.title[language]} width={300} height={200} />
-                </div>
+                </div> */}
                 <div className={styles.cardContent}>
                   <span className={styles.category}>
                     {content[language].blogs.articles.categories[post.categoryKey]}
