@@ -3,70 +3,70 @@
   
   <!-- Homepage -->
   <url>
-    <loc>https://pubthera.com/</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   
   <!-- Products Page -->
   <url>
-    <loc>https://pubthera.com/products</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/products</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <!-- Individual Products -->
   <url>
-    <loc>https://pubthera.com/product/serum-1</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/product/prickly-pear-facial-moisturizer-oily-skin</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://pubthera.com/product/cleanser-1</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/product/prickly-pear-body-lotion</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://pubthera.com/product/moisturizer-1</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/product/prickly-pear-facial-moisturizer-dry-skin</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <!-- About Page -->
   <url>
-    <loc>https://pubthera.com/about</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/about</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <!-- Contact Page -->
   <url>
-    <loc>https://pubthera.com/contact</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/contact</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <!-- Cart Page -->
   <url>
-    <loc>https://pubthera.com/cart</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/cart</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <!-- Blogs Page -->
   <url>
-    <loc>https://pubthera.com/blogs</loc>
-    <lastmod>2025-01-12</lastmod>
+    <loc>https://www.pubthera.com/blogs</loc>
+    <lastmod>2025-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
