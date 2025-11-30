@@ -271,6 +271,20 @@
   color: var(--text-color);
 }
 
+.articleBody table.blog-table-en {
+  direction: ltr;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.articleBody table.blog-table-en th,
+.articleBody table.blog-table-en td {
+  padding: 0.5rem 1rem;
+  vertical-align: top;
+}
+
 .articleBody ul {
   padding-inline-start: 1.2rem;
   margin: 0 0 1rem 0;
