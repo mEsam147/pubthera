@@ -266,6 +266,148 @@ export const posts = [
       `,
     },
   },
+  {
+    slug: "benefits-of-prickly-pear-oil-biological-composition",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "8 min read", ar: "8 دقائق قراءة" },
+    title: {
+      en: "Benefits of Prickly Pear Oil | The Biological Composition & Its Impact on Skin and Hair",
+      ar: "فوائد زيت التين الشوكي | التركيب البيولوجي وتأثيره على الشعر والبشرة",
+    },
+    excerpt: {
+      en: "Discover the science-backed benefits of prickly pear oil. From exceptional vitamin E levels to linoleic/oleic acids and antioxidant phytosterols and polyphenols, learn how this rare oil supports calm, resilient skin and healthy hair.",
+      ar: "تعرفي على فوائد زيت التين الشوكي المدعومة علمياً: أعلى تركيزات فيتامين E، أحماض دهنية أساسية، ومركبات نباتية مضادة للأكسدة تدعم تهدئة البشرة وحاجزها وترطيبها، مع فوائد ملفتة للشعر.",
+    },
+    metaDescription: {
+      en: "A simple scientific guide to the benefits of prickly pear oil. Explore its biological composition (vitamin E, linoleic/oleic acids, phytosterols, polyphenols) and how it improves skin and hair.",
+      ar: "دليل علمي مبسط ل فوائد زيت التين الشوكي: تركيبته البيولوجية (فيتامين E، أحماض اللينوليك/الأوليك، فيتوستيرول، بوليفينول) وتأثيرها على صحة البشرة والشعر.",
+    },
+    contentHtml: {
+      ar: `
+        <p>KW فوائد زيت</p>
+        <h2>فوائد زيت التين الشوكي | التركيب البيولوجي وتأثيره على الشعر والبشرة</h2>
+        <p>
+          في سعينا الدائم لفهم أسرار الطبيعة، نجد أن جمال وروتين العناية المثاليين يكمنان في التراكيب البيولوجية الدقيقة التي تقدمها لنا الأرض.
+          زيت التين الشوكي (Prickly Pear Oil)، الذي هو المكون الأساسي لمنتجات PubThera، ليس مجرد زيت، بل هو مستودع للمركبات النشطة التي تترجم مباشرة إلى فوائد استثنائية للبشرة والشعر.
+        </p>
+        <p>
+          هنا نستعرض رحلة علمية بسيطة، نكتشف فيها كيف تتفاعل مكونات هذا الزيت النادر مع خلايانا، وكيف يجسد بتركيبته المذهلة الاندماج المثالي بين العلم والطبيعة (Science + Nature Fusion) الذي هو جوهر علامتنا التجارية.
+        </p>
+
+        <h3 id="benefits">المكونات الأساسية وفوائد زيت التين الشوكي</h3>
+
+        <h4>فيتامين E (Tocopherol)</h4>
+        <ul>
+          <li><strong>لماذا هو الأفضل؟</strong> يحتوي زيت التين الشوكي على أعلى نسبة من فيتامين E (ألفا توكوفيرول) بين الزيوت النباتية المعروفة، متجاوزاً زيت الأرغان مرات عديدة.</li>
+          <li><strong>تأثيره على الجلد:</strong> يعمل كمضاد أكسدة قوي يحمي الخلايا من أضرار الجذور الحرة الناتجة عن التلوث وأشعة الشمس، مما يساعد على تقليل الخطوط الدقيقة وتحسين مرونة البشرة.</li>
+          <li><strong>PubThera والرؤية العلمية:</strong> نختار المكونات بناءً على فعاليتها البيولوجية لضمان أقصى استفادة في كل تركيبة.</li>
+        </ul>
+
+        <h4>الأحماض الدهنية: Linoleic & Oleic Acids</h4>
+        <p>يتكون جزء كبير من زيت التين الشوكي من الأحماض الدهنية الأساسية، خصوصاً حمض اللينوليك وحمض الأوليك — سر الترطيب العميق وتجديد حاجز البشرة.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>الحمض الدهني</th>
+              <th>نسبته (تقريبًا)</th>
+              <th>الفائدة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Linoleic Acid (Omega-6)</td>
+              <td>60% +</td>
+              <td>ترميم الحاجز الجلدي وتقليل فقدان الماء للمحافظة على امتلاء ومرونة البشرة.</td>
+            </tr>
+            <tr>
+              <td>Oleic Acid (Omega-9)</td>
+              <td>20–30%</td>
+              <td>ترطيب عميق مع امتصاص سريع دون ترك إحساس دهني ثقيل للبشرة والشعر.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>Phytosterols & Polyphenols</h4>
+        <ul>
+          <li><strong>Phytosterols:</strong> مركبات نباتية تشبه الكوليسترول الجلدي تساعد على تقليل الالتهاب ودعم وظيفة حاجز البشرة.</li>
+          <li><strong>Polyphenols:</strong> مضادات أكسدة قوية تحمي من التلف البيئي وتساعد على تفتيح التصبغات وتقليل مظهر البقع الداكنة.</li>
+        </ul>
+
+        <h3 id="tips">فوائد زيت التين الشوكي للبشرة الحساسة والمتهيجة</h3>
+        <p>على الرغم من فخامته، زيت التين الشوكي غير كوميدوغينيك (لا يسد المسام)، مما يجعله مناسباً لمختلف أنواع البشرة.</p>
+        <ul>
+          <li><strong>للبشرة الحساسة:</strong> خصائص مهدئة ومضادة للالتهاب بفضل محتواه العالي من حمض اللينوليك — يقلل الاحمرار والتهيج الناتج عن العوامل الخارجية.</li>
+          <li><strong>للبشرة الدهنية والمعرضة لحب الشباب:</strong> يساهم في موازنة إفراز الزيوت الطبيعية وتقليل احتمالية ظهور الحبوب المرتبطة باختلال التوازن.</li>
+        </ul>
+
+        <h3 id="skincare">PubThera | دمج العلم والطبيعة</h3>
+        <p>إن فهم التركيب البيولوجي لزيت التين الشوكي هو مفتاح تقدير ندرته وفعاليته. في PubThera لا نختار المكونات عشوائياً، بل وفق قوة بيولوجية مضمونة النتائج.</p>
+        <p>إذا كنتِ تبحثين عن روتين يجمع قوة العلم ونقاء الطبيعة، ندعوكِ لاكتشاف منتجاتنا المصنوعة بروح <em>Meraki</em> والمصممة لتغذية وتجديد بشرتك وشعرك.</p>
+      `,
+      en: `
+        <p>KW - Benefits of Prickly Pear Oil</p>
+        <h2>Benefits of Prickly Pear Oil | The Biological Composition & Its Impact on Skin and Hair</h2>
+        <p>
+          In skincare, real results often come from biologically rich natural ingredients. Prickly pear oil — the hero in PubThera formulas — is a reservoir of actives that translate into visible benefits for skin and hair.
+        </p>
+        <p>
+          Below is a simple science-led overview of its composition and why it represents a fusion of science and nature — the essence of the PubThera philosophy.
+        </p>
+
+        <h3>Key Components Behind the Benefits of Prickly Pear Oil</h3>
+
+        <h4>Vitamin E (Tocopherol)</h4>
+        <ul>
+          <li><strong>Why it stands out:</strong> Among plant oils, prickly pear oil contains one of the highest known natural vitamin E levels — far surpassing argan oil.</li>
+          <li><strong>Skin impact:</strong> A potent antioxidant that defends against free radicals from pollution and UV, helping reduce fine lines and improve elasticity.</li>
+          <li><strong>PubThera’s lens:</strong> We select ingredients for biological potency, not popularity — to maximize the benefits in every formula.</li>
+        </ul>
+
+        <h4>Linoleic & Oleic Acids</h4>
+        <p>Its essential fatty acid profile powers many of the benefits of prickly pear oil — making it both repairing and deeply nourishing.</p>
+        <table class="blog-table-en">
+          <thead>
+            <tr>
+              <th>Fatty Acid</th>
+              <th>Approx. Ratio</th>
+              <th>Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Linoleic Acid (Omega-6)</td>
+              <td>60% +</td>
+              <td>Strengthens the moisture barrier, reduces TEWL, and keeps skin plump and elastic.</td>
+            </tr>
+            <tr>
+              <td>Oleic Acid (Omega-9)</td>
+              <td>20–30%</td>
+              <td>Provides deep hydration and absorbs easily into skin and hair without a heavy feel.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>Phytosterols & Polyphenols</h4>
+        <ul>
+          <li><strong>Phytosterols:</strong> Plant sterols that help reduce inflammation and support a resilient skin barrier.</li>
+          <li><strong>Polyphenols:</strong> Antioxidants that protect from environmental stress, brighten dark spots, and improve uneven tone.</li>
+        </ul>
+
+        <h3 id="tips">Benefits for Sensitive and Irritated Skin</h3>
+        <p>Despite its luxury status, prickly pear oil is non-comedogenic — it does not clog pores.</p>
+        <ul>
+          <li><strong>For sensitive skin:</strong> Its anti-inflammatory nature and high linoleic acid content help calm redness and irritation from external stressors.</li>
+          <li><strong>For oily/acne-prone skin:</strong> Helps balance natural sebum production and reduce breakouts linked to oil imbalance.</li>
+        </ul>
+
+        <h3 id="skincare">PubThera | Where Science Meets Nature</h3>
+        <p>Understanding the biological composition behind the benefits of prickly pear oil is the key to appreciating its rarity and efficacy. At PubThera, ingredients are chosen with intention — to deliver measurable results.</p>
+        <p>If you seek a routine that unites scientific strength with nature’s purity, explore PubThera products crafted with <em>Meraki</em> — designed to nourish, restore, and elevate your skin and hair.</p>
+      `,
+    },
+  },
 ];
 
 export const getPostBySlug = (slug) => posts.find((p) => p.slug === slug);
