@@ -408,6 +408,115 @@ export const posts = [
       `,
     },
   },
+  {
+    slug: "five-common-questions-about-prickly-pear-oil",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "6 min read", ar: "6 دقائق قراءة" },
+    title: {
+      en: "5 Common Questions About Prickly Pear Oil",
+      ar: "5 أسئلة شائعة عن زيت التين الشوكي",
+    },
+    excerpt: {
+      en: "Answers to five common questions about prickly pear oil: non-comedogenic rating, pregnancy safety, stability and oxidation, oral vs topical use, and realistic timelines for visible results.",
+      ar: "إجابات خمس أسئلة شائعة عن زيت التين الشوكي: لا يسد المسام، آمن موضعياً للحامل، مستقر ضد الأكسدة، الفرق بين الاستخدام الموضعي والداخلي، ومتى تظهر النتائج.",
+    },
+    metaDescription: {
+      en: "FAQ: Is prickly pear oil non-comedogenic and safe in pregnancy? Does it oxidize quickly? Oral vs topical use, and how long to see results.",
+      ar: "أسئلة شائعة: هل زيت التين الشوكي يسد المسام؟ آمن للحامل موضعياً؟ هل يتأكسد بسرعة؟ الاستخدام الداخلي أم الموضعي؟ ومتى تظهر النتائج؟",
+    },
+    contentHtml: {
+      en: `
+        <p>KW - Prickly Pear</p>
+        <h2>5 Common Questions About Prickly Pear Oil</h2>
+        <p>
+          As prickly pear oil continues to gain popularity as one of the most effective and rare natural oils, questions naturally arise around its safety, benefits, and uses.
+          Answering these is part of PubThera’s commitment to transparency and education — Created with Meraki, crafted with clarity, care, and intention.
+        </p>
+        <p>Here are the five most frequently asked questions to help you use it confidently in your routine.</p>
+        <h3>1. Does prickly pear oil clog pores (Comedogenic)?</h3>
+        <p>This is the most common question — and the answer is: No, it does not.</p>
+        <ul>
+          <li><strong>The scientific truth:</strong> Prickly pear oil is non-comedogenic with a very low rating (below 2 on a 0–5 scale).</li>
+          <li><strong>The reason:</strong> It’s rich in linoleic acid — a lightweight essential fatty acid that absorbs easily, helping balance natural oils rather than clogging pores. Suitable for oily and acne‑prone skin and ideal for daily use.</li>
+        </ul>
+        <h3>2. Is prickly pear oil safe for pregnant women?</h3>
+        <p>In general, yes — it is safe for topical use during pregnancy.</p>
+        <ul>
+          <li><strong>Safety:</strong> Pure, cold‑pressed prickly pear oil is free from chemicals, additives, and synthetic fragrances that may irritate the skin.</li>
+          <li><strong>Additional benefits:</strong> Its high vitamin E content supports elasticity, soothes dryness, and relieves tightness. At PubThera, ingredient purity is a core priority.</li>
+        </ul>
+        <h3>3. Does prickly pear oil oxidize quickly, or is it stable?</h3>
+        <p>Compared to many highly unsaturated oils, prickly pear oil shows good stability.</p>
+        <ul>
+          <li><strong>Why it’s stable:</strong> Exceptionally high vitamin E acts as a natural antioxidant shield, reducing oxidation when exposed to air or light.</li>
+          <li><strong>PubThera’s advice:</strong> Store in a dark, airtight bottle away from direct heat to maintain maximum potency.</li>
+        </ul>
+        <h3>4. Can prickly pear oil be taken orally, or is it only for topical use?</h3>
+        <p>It depends on the product’s quality and certification.</p>
+        <ul>
+          <li><strong>Cosmetic‑grade oils:</strong> Intended for topical use and may not meet food‑grade standards.</li>
+          <li><strong>The safe option:</strong> For oral use, choose food‑grade certified products. PubThera focuses on high‑performance topical formulations that deliver the full benefits to skin and hair.</li>
+        </ul>
+        <h3>5. How long does it take to see results from prickly pear oil?</h3>
+        <p>Timelines vary by skin type and goals, but improvements can appear relatively quickly.</p>
+        <ul>
+          <li><strong>Immediate (within days):</strong> Better hydration, softness, and smoother texture thanks to fast absorption.</li>
+          <li><strong>Short‑term (2–4 weeks):</strong> More even tone, improved radiance, and reduced redness/irritation.</li>
+          <li><strong>Long‑term (4–8 weeks):</strong> Fewer fine lines, diminished dark circles, and improved elasticity due to strong antioxidant content (especially vitamin E).</li>
+        </ul>
+        <p>
+          Prickly pear oil is one of nature’s most luxurious gifts — and misconceptions shouldn’t overshadow its true value.
+          Explore PubThera’s scientifically crafted collection — created with Meraki and driven by a passion for innovation.
+        </p>
+      `,
+      ar: `
+        <p>KW التين الشوكي</p>
+        <h2>5 أسئلة شائعة عن زيت التين الشوكي</h2>
+        <p>
+          بينما يكتسب زيت التين الشوكي شهرة واسعة كأحد أكثر الزيوت الطبيعية فعالية وندرة، تثار حوله أسئلة حول الأمان والفوائد والاستخدامات.
+          والإجابة عنها جزء من التزام PubThera بالشفافية والتعليم وتجسيد شعارنا Created with Meraki — مُصنع بعناية ووضوح.
+        </p>
+        <p>هنا نجيب على أهم 5 أسئلة شائعة لمساعدتك على إدماجه بثقة في روتينك.</p>
+        <h3>1. هل زيت التين الشوكي يسد المسام (Comedogenic)؟</h3>
+        <p>هذا هو السؤال الأكثر شيوعاً، والإجابة: لا، ليس كذلك.</p>
+        <ul>
+          <li><strong>الحقيقة العلمية:</strong> يُصنف كزيت غير كوميدوغينيك بتقييم منخفض جداً (أقل من 2 على مقياس 0–5).</li>
+          <li><strong>السبب:</strong> غني بحمض اللينوليك الخفيف سريع الامتصاص، ما يساعد على موازنة دهون البشرة بدلاً من سد المسام — مناسب للبشرة الدهنية والمعرضة للحبوب وللاستخدام اليومي.</li>
+        </ul>
+        <h3>2. هل يمكن للحامل استخدام زيت التين الشوكي؟</h3>
+        <p>بشكل عام نعم — آمن للاستخدام الموضعي خلال الحمل.</p>
+        <ul>
+          <li><strong>السلامة:</strong> زيت نقي 100% مستخلص بالضغط البارد، خالٍ من الإضافات الكيميائية والعطور الاصطناعية المهيجة.</li>
+          <li><strong>الفوائد الإضافية:</strong> محتواه العالي من فيتامين E يدعم مرونة الجلد ويهدئ الجفاف والشد. في PubThera، نقاء المكونات أولوية أساسية.</li>
+        </ul>
+        <h3>3. هل يتأكسد زيت التين الشوكي بسرعة أم أنه ثابت؟</h3>
+        <p>يُظهر استقراراً جيداً مقارنة بالزيوت عالية اللاتشبع.</p>
+        <ul>
+          <li><strong>سرّ الاستقرار:</strong> تركيز مرتفع من فيتامين E يعمل كدرع مضاد للأكسدة يقلل التأكسد عند التعرض للهواء أو الضوء.</li>
+          <li><strong>نصيحة PubThera:</strong> يُحفظ في عبوة معتمة محكمة وبعيداً عن مصادر الحرارة للحفاظ على أعلى فعالية.</li>
+        </ul>
+        <h3>4. هل يمكن تناوله عن طريق الفم أم أنه للاستخدام الموضعي فقط؟</h3>
+        <p>يعتمد على جودة الزيت وتصنيفه.</p>
+        <ul>
+          <li><strong>الزيوت التجميلية:</strong> مخصصة للاستخدام الموضعي وقد لا تستوفي معايير الغذاء.</li>
+          <li><strong>الخيار الآمن:</strong> للاستخدام الداخلي ابحث عن منتجات مصنفة غذائياً (Food Grade). تركيز PubThera على التركيبات الموضعية عالية الأداء لإيصال فوائد الزيت للبشرة والشعر.</li>
+        </ul>
+        <h3>5. متى تبدأ نتائج زيت التين الشوكي في الظهور؟</h3>
+        <p>تختلف المدة حسب نوع البشرة والهدف، لكن يمكن ملاحظة تحسن سريع نسبياً.</p>
+        <ul>
+          <li><strong>فورياً (خلال أيام):</strong> ترطيب أفضل وملمس أنعم.</li>
+          <li><strong>قصير الأجل (2–4 أسابيع):</strong> توحيد لون وإشراقة وتقليل احمرار/تهيج.</li>
+          <li><strong>طويل الأجل (4–8 أسابيع):</strong> تقليل الخطوط الدقيقة والهالات وتحسين المرونة بفضل مضادات الأكسدة (خاصة فيتامين E).</li>
+        </ul>
+        <p>
+          زيت التين الشوكي من أثمن هدايا الطبيعة — ولا يجب أن تحجب الشائعات قيمته الحقيقية.
+          اكتشف مجموعة PubThera المصممة علمياً — صُنعت بروح Meraki وبشغف الابتكار.
+        </p>
+      `,
+    },
+  },
 ];
 
 export const getPostBySlug = (slug) => posts.find((p) => p.slug === slug);
