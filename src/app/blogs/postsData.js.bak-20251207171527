@@ -1,0 +1,522 @@
+export const posts = [
+  {
+    slug: "opuntia-prickly-pear-from-nature-to-bottle",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "November 2025", ar: "نوفمبر 2025" },
+    readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
+    title: {
+      en: "Opuntia Prickly Pear Oil | From Nature to the Bottle",
+      ar: "رحلة زيت التين الشوكي | من الطبيعة إلى الزجاجة",
+    },
+    excerpt: {
+      en: "A journey of opuntia prickly pear oil from nature to the bottle — exploring its Mediterranean heritage, rare extraction, and PubThera’s Meraki philosophy blending nature and science.",
+      ar: "رحلة زيت التين الشوكي من الطبيعة إلى الزجاجة — استكشاف جذوره المتوسطية وندرته في الاستخلاص وكيف تجسد PubThera فلسفة Meraki بدمج روح الطبيعة مع العلم.",
+    },
+    metaDescription: {
+      en: "Explore opuntia prickly pear oil—from Mediterranean roots to modern skincare. Learn its rare cold-pressing, antioxidant benefits, and PubThera’s Meraki blend of nature and science.",
+      ar: "اكتشف زيت التين الشوكي من جذوره المتوسطية إلى العناية الحديثة بالبشرة. تعرّف على استخلاصه النادر على البارد وفوائده المضادة للأكسدة وفلسفة PubThera Meraki التي تمزج الطبيعة بالعلم.",
+    },
+    contentHtml: {
+      ar: `
+        <h2>رحلة زيت التين الشوكي | من الطبيعة إلى الزجاجة</h2>
+        <p>
+          لطالما كانت الطبيعة هي الملهم الأول للإبداع، وبعض كنوزها تنمو في أصعب الظروف لتقدم لنا أنقى وأقوى المستخلصات.
+          في عالم مستحضرات التجميل، يبرز زيت التين الشوكي كأحد هذه الكنوز النادرة، حاملاً معه إرثاً تاريخياً طويلاً ورمزية عميقة.
+          هذا الزيت ليس مجرد مكون فاخر للعناية بالبشرة والشعر؛ بل هو قصة صمود، بدأت من الأراضي القاحلة لتصل إلى زجاجات العناية، متجسدة في فلسفة PubThera, The Meraki of Nature.
+        </p>
+        <p>
+          هنا نبدأ رحلتنا لاستكشاف كيف تحول نبات Opuntia، المعروف بـ التين الشوكي، من نبات بري صامد إلى المكون الأهم الذي يجمع بين روح الطبيعة وابتكار العلم.
+        </p>
+        <h3>تاريخ زيت التين الشوكي | Opuntia</h3>
+        <p>
+          نبات Opuntia ficus-indica، أو التين الشوكي، هو بطل قصتنا، وبدايته ليست حديثة. برغم أن موطنه الأصلي هو الأمريكتان، إلا أن انتشاره في منطقة البحر الأبيض المتوسط أصبح جزءاً لا يتجزأ من تراثها الزراعي والغذائي.
+        </p>
+        <ul>
+          <li>اليونان وحوض المتوسط: في اليونان، التي ألهمت PubThera بفلسفة "Meraki"، كان التين الشوكي يزرع منذ قرون، ليس فقط لثماره المغذية، بل لقدرته المذهلة على التكيف مع المناخ الجاف، ليصبح رمزاً للمرونة والقوة.</li>
+          <li>المغرب وشمال أفريقيا: تعتبر هذه المنطقة من أهم مواطن زراعة التين الشوكي اليوم، حيث تُستخدم ثماره كغذاء تقليدي، وتحولت بذوره في العقود الأخيرة إلى مصدر لزيت التين الشوكي الفاخر.</li>
+          <li>رمزية النبات: لا يمثل Opuntia مجرد مصدر للغذاء والزيت؛ بل يحمل رمزية الصمود والقوة والنقاء المستخلص من قلب البذور الصغيرة.</li>
+        </ul>
+        <h3 id="benefits">التحول من نبات بري إلى مكونات التجميل</h3>
+        <p>
+          كشفت الأبحاث أن بذور Opuntia تحتوي على تركيزات عالية من فيتامين E ومضادات الأكسدة والأحماض الدهنية الأساسية، مما يجعله مكوناً متفوقاً في مكافحة علامات التقدم في السن، وترطيب البشرة، وتغذية الشعر.
+        </p>
+        <ul>
+          <li>مكافحة الشيخوخة وتحسين مرونة البشرة</li>
+          <li>ترطيب عميق وتجديد الحاجز الطبيعي</li>
+          <li>إعادة النضارة والمرونة للبشرة</li>
+          <li>تقوية الشعر وفروة الرأس</li>
+        </ul>
+        <h3 id="tips">Meraki والروتين | العناية المُصممة بالروح</h3>
+        <ul>
+          <li>العناية بالشغف: يتم التعامل مع الزيت كمستخلص يحمل جوهر الطبيعة، مع استخلاص ومعالجة دقيقة للحفاظ على قيمته الغذائية.</li>
+          <li>التعبير الإبداعي: مزج مدروس يدمج بين أحدث الاكتشافات العلمية وأصالة الطبيعة.</li>
+          <li>التجربة الروحانية: روتين واعٍ يحمل روح العناية التي صُنع بها.</li>
+        </ul>
+        <h3 id="skincare">PubThera | الوصل بين الطبيعة والابتكار</h3>
+        <p>
+          تجسد PubThera هذا الالتحام بين قوة الطبيعة وحكمة الابتكار. باستخدام زيت التين الشوكي كمكون أساسي، نترجم صمود هذا النبات إلى قوة علاجية في روتينك اليومي، مع تعزيز فوائده بالتقنيات الحديثة.
+        </p>
+        <p>
+          إذا كنت تبحث عن منتجات تجمع بين نقاء المكونات وقوة الأداء، ندعوك لاكتشاف مجموعتنا المصنوعة بروح Meraki.
+        </p>
+      `,
+      en: `
+        <h2>Opuntia Prickly Pear Oil | From Nature to the Bottle</h2>
+        <p>
+          Nature has always been the first source of inspiration, offering rare treasures that thrive in the harshest conditions and deliver the purest, most powerful extracts. In skincare, opuntia prickly pear oil stands out as a precious gift — more than a luxurious ingredient; it is a story of resilience that reflects PubThera’s philosophy: The Meraki of Nature.
+        </p>
+        <p>
+          Here begins our journey to explore how the Opuntia plant — the prickly pear cactus — evolved from a wild survivor into a hero ingredient that bridges nature and science.
+        </p>
+        <h3>The History of Opuntia Prickly Pear</h3>
+        <p>
+          The Opuntia ficus-indica plant traces back centuries. Though native to the Americas, it became a key part of life, agriculture, and tradition across the Mediterranean.
+        </p>
+        <ul>
+          <li>Greece & the Mediterranean: Grown for generations, valued for its nutritious fruit and ability to thrive in extreme drought — a symbol of endurance and strength.</li>
+          <li>Morocco & North Africa: A leading source of opuntia prickly pear oil today — seeds pressed into a luxurious cosmetic oil celebrated worldwide.</li>
+          <li>Symbolism: More than food and oil, Opuntia represents resilience — purity extracted from tiny seeds, and flourishing in difficult environments.</li>
+        </ul>
+        <h3 id="benefits">From Wild Plant to a High-Value Beauty Ingredient</h3>
+        <p>
+          Research revealed exceptionally high levels of Vitamin E, powerful antioxidants, and essential fatty acids — making this oil an elite ingredient for skin and hair.
+        </p>
+        <ul>
+          <li>Anti-aging</li>
+          <li>Deep hydration</li>
+          <li>Restoring skin elasticity</li>
+          <li>Strengthening hair and scalp</li>
+        </ul>
+        <h3 id="tips">Opuntia Prickly Pear | Skincare Crafted with Meraki</h3>
+        <ul>
+          <li>Care with Passion: Treated as an essence carrying nature’s spirit, extracted carefully to preserve full nutritional value.</li>
+          <li>Creative Expression: Thoughtfully blended — combining scientific innovation with authentic nature-based skincare.</li>
+          <li>A Mindful Experience: Daily rituals practiced with awareness — reflecting the same care and soul poured into each product.</li>
+        </ul>
+        <h3 id="skincare">PubThera | Where Nature Meets Innovation</h3>
+        <p>
+          PubThera embodies harmony between natural strength and scientific wisdom. Using opuntia prickly pear oil as a cornerstone ingredient, we translate the resilience of this plant into nurturing power for your daily routine and enhance it with advanced technology.
+        </p>
+        <p>
+          If you seek natural beauty and wellness products that combine purity with performance, explore our collection made with Meraki.
+        </p>
+      `,
+    },
+  },
+  {
+    slug: "most-expensive-natural-oils-prickly-pear-oil",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "November 2025", ar: "نوفمبر 2025" },
+    readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
+    title: {
+      en: "The Most Expensive Natural Oils | Why Is Prickly Pear Oil So Valuable?",
+      ar: "أغلى الزيوت الطبيعية | ما سبب القيمة العالية لزيت التين الشوكي؟",
+    },
+    excerpt: {
+      ar: "في عالم العناية بالبشرة، حيث تتنافس الزيوت الطبيعية على إثبات فعاليتها، يتربع زيت التين الشوكي (Prickly Pear Oil) على عرش الفخامة والقيمة. غالباً ما يُشار إليه بـ \"الذهب السائل\"، ليس فقط لندرته وفوائده المذهلة، بل لعملية إنتاجه التي تعكس دقة متناهية وجهداً يدوياً هائلاً. إن قيمته العالية ليست مجرد علامة تجارية، بل هي انعكاس لعلم الاقتصاد الطبيعي الذي يحكم إنتاجه.",
+      en: "In the world of skincare, where natural oils compete to prove their effectiveness, prickly pear oil stands at the top of luxury and value. Often called \"liquid gold,\" its high price isn’t just about branding — it reflects its rarity, its powerful benefits, and the extremely delicate effort required to produce it.",
+    },
+    metaDescription: {
+      ar: "في عالم العناية بالبشرة، حيث تتنافس الزيوت الطبيعية على إثبات فعاليتها، يتربع زيت التين الشوكي (Prickly Pear Oil) على عرش الفخامة والقيمة. غالباً ما يُشار إليه بـ \"الذهب السائل\"، ليس فقط لندرته وفوائده المذهلة، بل لعملية إنتاجه التي تعكس دقة متناهية وجهداً يدوياً هائلاً. إن قيمته العالية ليست مجرد علامة تجارية، بل هي انعكاس لعلم الاقتصاد الطبيعي الذي يحكم إنتاجه.",
+      en: "In the world of skincare, where natural oils compete to prove their effectiveness, prickly pear oil stands at the top of luxury and value. Often called \"liquid gold,\" its high price isn’t just about branding — it reflects its rarity, its powerful benefits, and the extremely delicate effort required to produce it.",
+    },
+    contentHtml: {
+      ar: `
+        <p>KW الزيوت الطبيعية</p>
+        <h2>أغلى الزيوت الطبيعية | ما سبب القيمة العالية لزيت التين الشوكي؟</h2>
+        <p>
+          في عالم العناية بالبشرة، حيث تتنافس الزيوت الطبيعية على إثبات فعاليتها، يتربع زيت التين الشوكي (Prickly Pear Oil) على عرش الفخامة والقيمة. غالباً ما يُشار إليه بـ "الذهب السائل"، ليس فقط لندرته وفوائده المذهلة، بل لعملية إنتاجه التي تعكس دقة متناهية وجهداً يدوياً هائلاً. إن قيمته العالية ليست مجرد علامة تجارية، بل هي انعكاس لعلم الاقتصاد الطبيعي الذي يحكم إنتاجه.
+        </p>
+        <p>
+          تسعى PubThera، التي تؤمن بأن الابتكار الحقيقي يُزرع وليس يُصنَّع، إلى استخدام هذا الزيت النادر كركيزة لمنتجاتها. لنتعرف على الأسباب الحقيقية التي تجعل زيت التين الشوكي أغلى الزيوت الطبيعية وأكثرها تميزاً في صناعة الجمال الفاخرة.
+        </p>
+        <h3>أسباب القيمة العالية لزيت التين الشوكي بين الزيوت الطبيعية</h3>
+        <p>
+          إن أول وأهم عامل في تحديد قيمة زيت التين الشوكي هو ندرته المطلقة. لنتخيل عملية الإنتاج:
+        </p>
+        <p>•	المحصول الضئيل: يتطلب إنتاج لتر واحد من زيت التين الشوكي ما يقارب 1000 كيلوجرام (واحد طن) من ثمار التين الشوكي الناضجة.</p>
+        <p>•	البذور النادرة: تستخرج البذور الصلبة من هذا الطن، ثم يتم تنظيفها وتجفيفها بعناية فائقة. إن كمية الزيت في كل بذرة ضئيلة جداً، مما يفسر سبب هذا العائد المنخفض.</p>
+        <p>•	الجهد اليدوي: تتطلب عملية جمع البذور يدوياً ساعات طويلة من العمل الشاق والمتقن، مما يضيف إلى القيمة البشرية لزيتنا، وهو ما يتوافق مع فلسفة Meraki في PubThera، حيث كل منتج يُصنع بالروح والعناية.</p>
+        <h3>الاستخلاص البارد للحفاظ على خصائصه الطبيعية (Cold-Pressing)</h3>
+        <p>
+          للحفاظ على التركيبة البيولوجية المذهلة لزيت التين الشوكي وتجنب إفساد خصائصه العلاجية، لا يمكن استخلاصه إلا باستخدام طريقة الضغط البارد (Cold Pressing).
+        </p>
+        <p>•	الاستخلاص البارد: تعتمد هذه الطريقة على الضغط الميكانيكي للبذور دون استخدام الحرارة أو المذيبات الكيميائية. هذه العملية بطيئة ومكلفة وتضمن أن كل قطرة من الزيت تحافظ على أعلى تركيز من فيتامين E ومضادات الأكسدة والأحماض الدهنية.</p>
+        <p>•	النقاء: هذا يضمن منتجاً نقياً 100%، خالٍ من أي شوائب أو بقايا كيميائية، ليصبح فعلاً من أنقى الزيوت الطبيعية التي يمكن استخدامها على البشرة.</p>
+        <h3>تفوق زيت التين الشوكي بين الزيوت الطبيعية</h3>
+        <p>
+          عند مقارنة زيت التين الشوكي ببعض الزيوت الطبيعية المشهورة الأخرى، نجد أن التين الشوكي يتميز بتفوق في التركيز لبعض العناصر الحيوية:
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>الزيت الطبيعي</th>
+              <th>ميزة زيت التين الشوكي الرئيسية</th>
+              <th>القيمة المضافة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>زيت الورد  (Rosehip Oil)</td>
+              <td>يحتوي على تركيز أعلى بكثير من فيتامين E.</td>
+              <td>فيتامين E مضاد أكسدة فائق لمكافحة شيخوخة البشرة.</td>
+            </tr>
+            <tr>
+              <td>زيت الأرغان  (Argan Oil)</td>
+              <td>يمتاز بخاصية الامتصاص السريع وعدم ترك أثر دهني.</td>
+              <td>يجعله زيتاً فاخراً ومثالياً للاستخدام اليومي تحت المكياج أو ليلاً.</td>
+            </tr>
+            <tr>
+              <td>زيت الجوجوبا  (Jojoba Oil)</td>
+              <td>يحتوي على نسبة أعلى من حمض اللينوليك (Linoleic Acid).</td>
+              <td>يساعد في توازن البشرة الدهنية/المعرضة لحب الشباب وتجديد الخلايا.</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>أفضل الزيوت الطبيعية في صناعة العناية بالبشرة (Skincare Industry)</h3>
+        <p>
+          بفضل ندرته وتفوقه البيولوجي، لم يعد زيت التين الشوكي مجرد زيت، بل أصبح مكوناً أساسياً ضمن فئة الزيوت الفاخرة (Luxury Oils) التي تبحث عنها علامات التجميل الراقية. إنه يقدم فوائد لا مثيل لها:
+        </p>
+        <p>•	مضاد شيخوخة فائق: لغناه بمضادات الأكسدة التي تحارب الجذور الحرة وتخفف من مظهر التجاعيد والخطوط الدقيقة.</p>
+        <p>•	علاج الهالات السوداء: لخصائصه المجددة والمنعمة التي تساعد في تحسين مرونة منطقة محيط العين.</p>
+        <p>•	تجديد الخلايا: يساعد محتواه العالي من الأحماض الدهنية على دعم حاجز البشرة وتجديد الخلايا.</p>
+        <h3>أفضل استخداماته وتأثيره على الشعر والبشرة</h3>
+        <p>
+          هذا الزيت الثمين لا يقتصر تأثيره على البشرة؛ بل يمتد ليشمل روتين العناية بالشعر أيضاً:
+        </p>
+        <p>•	للبشرة: يستخدم كزيت ليلي لترطيب عميق ومكافحة الشيخوخة، أو كزيت مركز للمناطق الجافة، أو لتهدئة البشرة المتهيجة والحساسة.</p>
+        <p>•	للشعر: يوفر لمعاناً طبيعياً ويساعد على ترويض التجعد (Frizz) وتغذية فروة الرأس بفضل تركيبته الغنية.</p>
+        <p>
+          زيت التين الشوكي هو استثمار في صحة وجمال يدوم طويلاً، وقيمته ترجع لقصة طبيعية ومعالجة متقنة. في PubThera، نؤمن بأن الجودة لا تعرف المساومة. لذا، قمنا بدمج هذا الـ "الذهب السائل" في مجموعتنا، حيث يترجم شعارنا The Meraki of Nature إلى منتجات مصنعة بالحب والإتقان العلمي. استكشفوا منتجاتنا وشاهدوا بأنفسكم سرّ الأغلى بين الزيوت الطبيعية.
+        </p>
+      `,
+      en: `
+        <p>KW - Natural Oils</p>
+        <h2>The Most Expensive Natural Oils | Why Is Prickly Pear Oil So Valuable?</h2>
+        <p>
+          In the world of skincare, where natural oils compete to prove their effectiveness, prickly pear oil stands at the top of luxury and value. Often called “liquid gold,” its high price isn’t just about branding — it reflects its rarity, its powerful benefits, and the extremely delicate effort required to produce it.
+        </p>
+        <p>
+          At PubThera, we believe true innovation is grown, not manufactured. That’s why this rare oil lies at the heart of our formulations. Here’s why prickly pear oil is considered one of the most valuable natural oils in the beauty industry.
+        </p>
+        <h3>Why Prickly Pear Oil Is One of the Most Valuable Natural Oils?</h3>
+        <p>
+          The first and most important reason behind its high value is its extreme rarity. Here’s what it takes to produce it:
+        </p>
+        <p>•	Limited yield: Producing just one liter of prickly pear oil requires almost 1,000 kg (one ton) of ripe prickly pear fruits.</p>
+        <p>•	Tiny seeds: The seeds inside the fruit contain very small amounts of oil, which explains the extremely low yield.</p>
+        <p>•	Intensive manual work: Extracting and collecting the seeds is done manually and requires long hours of precise handwork. This human effort aligns with PubThera’s Meraki philosophy — creating every product with soul and care.</p>
+        <h3>Cold-Press Extraction to Preserve Its Natural Benefits</h3>
+        <p>
+          To protect the powerful biological properties of prickly pear oil, it can only be extracted using cold-pressing.
+        </p>
+        <p>•	Cold-press method: The seeds are pressed mechanically without heat or chemicals. It’s a slow and expensive method, but it keeps the oil rich in vitamin E, antioxidants, and essential fatty acids.</p>
+        <p>•	Purity: This process ensures a 100% pure oil, free from chemicals or residues — making it one of the purest natural oils used in skincare.</p>
+        <h3>How Prickly Pear Oil Outperforms Other Natural Oils?</h3>
+        <p>
+          Compared to many popular natural oils, prickly pear oil has unique strengths:
+        </p>
+        <table class="blog-table-en">
+          <thead>
+            <tr>
+              <th>Added Value</th>
+              <th>Key Advantage of Prickly Pear Oil</th>
+              <th>Natural Oil</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Strong anti-aging antioxidant.</td>
+              <td>Much higher vitamin E concentration.</td>
+              <td>Rosehip Oil</td>
+            </tr>
+            <tr>
+              <td>Perfect for daily use and under makeup.</td>
+              <td>Absorbs faster and leaves no greasy feel.</td>
+              <td>Argan Oil</td>
+            </tr>
+            <tr>
+              <td>Helps balance oily/acne-prone skin and boosts cell renewal.</td>
+              <td>Higher linoleic acid content.</td>
+              <td>Jojoba Oil</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>A Luxury Ingredient in the Skincare Industry</h3>
+        <p>
+          Thanks to its rarity and biological richness, prickly pear oil is no longer just another oil — it has become a premium ingredient among luxury natural oils. Its benefits include:
+        </p>
+        <p>•	Potent anti-aging effects: Rich in antioxidants that fight free radicals and reduce fine lines.</p>
+        <p>•	Dark circle reduction: Enhances elasticity around the eye area.</p>
+        <p>•	Cell regeneration: Strengthens the skin barrier and supports healthier cell turnover.</p>
+        <h3>For Both Skin and Hair: A Truly Versatile Oil</h3>
+        <p>
+          The value of this precious oil goes beyond skincare and extends to haircare too:
+        </p>
+        <p>•	For the skin: Ideal as a night oil for deep hydration, anti-aging, soothing irritated skin, and treating dry patches.</p>
+        <p>•	For the hair: Provides natural shine, reduces frizz, and supports scalp health thanks to its rich nutrient content — making it one of the most luxurious natural oils to add to your routine.</p>
+        <p>
+          Prickly pear oil is more than a beauty ingredient — it's a long-term investment in healthier skin and hair. Its value reflects its rarity, the effort behind its extraction, and the purity that sets it apart from other natural oils.
+        </p>
+        <p>
+          At PubThera, we believe quality is never negotiable. That’s why we infused this “liquid gold” into our collection, bringing The Meraki of Nature to every formula we create.
+        </p>
+      `,
+    },
+  },
+  {
+    slug: "benefits-of-prickly-pear-oil-biological-composition",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "8 min read", ar: "8 دقائق قراءة" },
+    title: {
+      en: "Benefits of Prickly Pear Oil | The Biological Composition & Its Impact on Skin and Hair",
+      ar: "فوائد زيت التين الشوكي | التركيب البيولوجي وتأثيره على الشعر والبشرة",
+    },
+    excerpt: {
+      en: "Discover the science-backed benefits of prickly pear oil. From exceptional vitamin E levels to linoleic/oleic acids and antioxidant phytosterols and polyphenols, learn how this rare oil supports calm, resilient skin and healthy hair.",
+      ar: "تعرفي على فوائد زيت التين الشوكي المدعومة علمياً: أعلى تركيزات فيتامين E، أحماض دهنية أساسية، ومركبات نباتية مضادة للأكسدة تدعم تهدئة البشرة وحاجزها وترطيبها، مع فوائد ملفتة للشعر.",
+    },
+    metaDescription: {
+      en: "A simple scientific guide to the benefits of prickly pear oil. Explore its biological composition (vitamin E, linoleic/oleic acids, phytosterols, polyphenols) and how it improves skin and hair.",
+      ar: "دليل علمي مبسط ل فوائد زيت التين الشوكي: تركيبته البيولوجية (فيتامين E، أحماض اللينوليك/الأوليك، فيتوستيرول، بوليفينول) وتأثيرها على صحة البشرة والشعر.",
+    },
+    contentHtml: {
+      ar: `
+        <p>KW فوائد زيت</p>
+        <h2>فوائد زيت التين الشوكي | التركيب البيولوجي وتأثيره على الشعر والبشرة</h2>
+        <p>
+          في سعينا الدائم لفهم أسرار الطبيعة، نجد أن جمال وروتين العناية المثاليين يكمنان في التراكيب البيولوجية الدقيقة التي تقدمها لنا الأرض.
+          زيت التين الشوكي (Prickly Pear Oil)، الذي هو المكون الأساسي لمنتجات PubThera، ليس مجرد زيت، بل هو مستودع للمركبات النشطة التي تترجم مباشرة إلى فوائد استثنائية للبشرة والشعر.
+        </p>
+        <p>
+          هنا نستعرض رحلة علمية بسيطة، نكتشف فيها كيف تتفاعل مكونات هذا الزيت النادر مع خلايانا، وكيف يجسد بتركيبته المذهلة الاندماج المثالي بين العلم والطبيعة (Science + Nature Fusion) الذي هو جوهر علامتنا التجارية.
+        </p>
+
+        <h3 id="benefits">المكونات الأساسية وفوائد زيت التين الشوكي</h3>
+
+        <h4>فيتامين E (Tocopherol)</h4>
+        <ul>
+          <li><strong>لماذا هو الأفضل؟</strong> يحتوي زيت التين الشوكي على أعلى نسبة من فيتامين E (ألفا توكوفيرول) بين الزيوت النباتية المعروفة، متجاوزاً زيت الأرغان مرات عديدة.</li>
+          <li><strong>تأثيره على الجلد:</strong> يعمل كمضاد أكسدة قوي يحمي الخلايا من أضرار الجذور الحرة الناتجة عن التلوث وأشعة الشمس، مما يساعد على تقليل الخطوط الدقيقة وتحسين مرونة البشرة.</li>
+          <li><strong>PubThera والرؤية العلمية:</strong> نختار المكونات بناءً على فعاليتها البيولوجية لضمان أقصى استفادة في كل تركيبة.</li>
+        </ul>
+
+        <h4>الأحماض الدهنية: Linoleic & Oleic Acids</h4>
+        <p>يتكون جزء كبير من زيت التين الشوكي من الأحماض الدهنية الأساسية، خصوصاً حمض اللينوليك وحمض الأوليك — سر الترطيب العميق وتجديد حاجز البشرة.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>الحمض الدهني</th>
+              <th>نسبته (تقريبًا)</th>
+              <th>الفائدة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Linoleic Acid (Omega-6)</td>
+              <td>60% +</td>
+              <td>ترميم الحاجز الجلدي وتقليل فقدان الماء للمحافظة على امتلاء ومرونة البشرة.</td>
+            </tr>
+            <tr>
+              <td>Oleic Acid (Omega-9)</td>
+              <td>20–30%</td>
+              <td>ترطيب عميق مع امتصاص سريع دون ترك إحساس دهني ثقيل للبشرة والشعر.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>Phytosterols & Polyphenols</h4>
+        <ul>
+          <li><strong>Phytosterols:</strong> مركبات نباتية تشبه الكوليسترول الجلدي تساعد على تقليل الالتهاب ودعم وظيفة حاجز البشرة.</li>
+          <li><strong>Polyphenols:</strong> مضادات أكسدة قوية تحمي من التلف البيئي وتساعد على تفتيح التصبغات وتقليل مظهر البقع الداكنة.</li>
+        </ul>
+
+        <h3 id="tips">فوائد زيت التين الشوكي للبشرة الحساسة والمتهيجة</h3>
+        <p>على الرغم من فخامته، زيت التين الشوكي غير كوميدوغينيك (لا يسد المسام)، مما يجعله مناسباً لمختلف أنواع البشرة.</p>
+        <ul>
+          <li><strong>للبشرة الحساسة:</strong> خصائص مهدئة ومضادة للالتهاب بفضل محتواه العالي من حمض اللينوليك — يقلل الاحمرار والتهيج الناتج عن العوامل الخارجية.</li>
+          <li><strong>للبشرة الدهنية والمعرضة لحب الشباب:</strong> يساهم في موازنة إفراز الزيوت الطبيعية وتقليل احتمالية ظهور الحبوب المرتبطة باختلال التوازن.</li>
+        </ul>
+
+        <h3 id="skincare">PubThera | دمج العلم والطبيعة</h3>
+        <p>إن فهم التركيب البيولوجي لزيت التين الشوكي هو مفتاح تقدير ندرته وفعاليته. في PubThera لا نختار المكونات عشوائياً، بل وفق قوة بيولوجية مضمونة النتائج.</p>
+        <p>إذا كنتِ تبحثين عن روتين يجمع قوة العلم ونقاء الطبيعة، ندعوكِ لاكتشاف منتجاتنا المصنوعة بروح <em>Meraki</em> والمصممة لتغذية وتجديد بشرتك وشعرك.</p>
+      `,
+      en: `
+        <p>KW - Benefits of Prickly Pear Oil</p>
+        <h2>Benefits of Prickly Pear Oil | The Biological Composition & Its Impact on Skin and Hair</h2>
+        <p>
+          In skincare, real results often come from biologically rich natural ingredients. Prickly pear oil — the hero in PubThera formulas — is a reservoir of actives that translate into visible benefits for skin and hair.
+        </p>
+        <p>
+          Below is a simple science-led overview of its composition and why it represents a fusion of science and nature — the essence of the PubThera philosophy.
+        </p>
+
+        <h3>Key Components Behind the Benefits of Prickly Pear Oil</h3>
+
+        <h4>Vitamin E (Tocopherol)</h4>
+        <ul>
+          <li><strong>Why it stands out:</strong> Among plant oils, prickly pear oil contains one of the highest known natural vitamin E levels — far surpassing argan oil.</li>
+          <li><strong>Skin impact:</strong> A potent antioxidant that defends against free radicals from pollution and UV, helping reduce fine lines and improve elasticity.</li>
+          <li><strong>PubThera’s lens:</strong> We select ingredients for biological potency, not popularity — to maximize the benefits in every formula.</li>
+        </ul>
+
+        <h4>Linoleic & Oleic Acids</h4>
+        <p>Its essential fatty acid profile powers many of the benefits of prickly pear oil — making it both repairing and deeply nourishing.</p>
+        <table class="blog-table-en">
+          <thead>
+            <tr>
+              <th>Fatty Acid</th>
+              <th>Approx. Ratio</th>
+              <th>Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Linoleic Acid (Omega-6)</td>
+              <td>60% +</td>
+              <td>Strengthens the moisture barrier, reduces TEWL, and keeps skin plump and elastic.</td>
+            </tr>
+            <tr>
+              <td>Oleic Acid (Omega-9)</td>
+              <td>20–30%</td>
+              <td>Provides deep hydration and absorbs easily into skin and hair without a heavy feel.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>Phytosterols & Polyphenols</h4>
+        <ul>
+          <li><strong>Phytosterols:</strong> Plant sterols that help reduce inflammation and support a resilient skin barrier.</li>
+          <li><strong>Polyphenols:</strong> Antioxidants that protect from environmental stress, brighten dark spots, and improve uneven tone.</li>
+        </ul>
+
+        <h3 id="tips">Benefits for Sensitive and Irritated Skin</h3>
+        <p>Despite its luxury status, prickly pear oil is non-comedogenic — it does not clog pores.</p>
+        <ul>
+          <li><strong>For sensitive skin:</strong> Its anti-inflammatory nature and high linoleic acid content help calm redness and irritation from external stressors.</li>
+          <li><strong>For oily/acne-prone skin:</strong> Helps balance natural sebum production and reduce breakouts linked to oil imbalance.</li>
+        </ul>
+
+        <h3 id="skincare">PubThera | Where Science Meets Nature</h3>
+        <p>Understanding the biological composition behind the benefits of prickly pear oil is the key to appreciating its rarity and efficacy. At PubThera, ingredients are chosen with intention — to deliver measurable results.</p>
+        <p>If you seek a routine that unites scientific strength with nature’s purity, explore PubThera products crafted with <em>Meraki</em> — designed to nourish, restore, and elevate your skin and hair.</p>
+      `,
+    },
+  },
+  {
+    slug: "five-common-questions-about-prickly-pear-oil",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "6 min read", ar: "6 دقائق قراءة" },
+    title: {
+      en: "5 Common Questions About Prickly Pear Oil",
+      ar: "5 أسئلة شائعة عن زيت التين الشوكي",
+    },
+    excerpt: {
+      en: "Answers to five common questions about prickly pear oil: non-comedogenic rating, pregnancy safety, stability and oxidation, oral vs topical use, and realistic timelines for visible results.",
+      ar: "إجابات خمس أسئلة شائعة عن زيت التين الشوكي: لا يسد المسام، آمن موضعياً للحامل، مستقر ضد الأكسدة، الفرق بين الاستخدام الموضعي والداخلي، ومتى تظهر النتائج.",
+    },
+    metaDescription: {
+      en: "FAQ: Is prickly pear oil non-comedogenic and safe in pregnancy? Does it oxidize quickly? Oral vs topical use, and how long to see results.",
+      ar: "أسئلة شائعة: هل زيت التين الشوكي يسد المسام؟ آمن للحامل موضعياً؟ هل يتأكسد بسرعة؟ الاستخدام الداخلي أم الموضعي؟ ومتى تظهر النتائج؟",
+    },
+    contentHtml: {
+      en: `
+        <p>KW - Prickly Pear</p>
+        <h2>5 Common Questions About Prickly Pear Oil</h2>
+        <p>
+          As prickly pear oil continues to gain popularity as one of the most effective and rare natural oils, questions naturally arise around its safety, benefits, and uses.
+          Answering these is part of PubThera’s commitment to transparency and education — Created with Meraki, crafted with clarity, care, and intention.
+        </p>
+        <p>Here are the five most frequently asked questions to help you use it confidently in your routine.</p>
+        <h3>1. Does prickly pear oil clog pores (Comedogenic)?</h3>
+        <p>This is the most common question — and the answer is: No, it does not.</p>
+        <ul>
+          <li><strong>The scientific truth:</strong> Prickly pear oil is non-comedogenic with a very low rating (below 2 on a 0–5 scale).</li>
+          <li><strong>The reason:</strong> It’s rich in linoleic acid — a lightweight essential fatty acid that absorbs easily, helping balance natural oils rather than clogging pores. Suitable for oily and acne‑prone skin and ideal for daily use.</li>
+        </ul>
+        <h3>2. Is prickly pear oil safe for pregnant women?</h3>
+        <p>In general, yes — it is safe for topical use during pregnancy.</p>
+        <ul>
+          <li><strong>Safety:</strong> Pure, cold‑pressed prickly pear oil is free from chemicals, additives, and synthetic fragrances that may irritate the skin.</li>
+          <li><strong>Additional benefits:</strong> Its high vitamin E content supports elasticity, soothes dryness, and relieves tightness. At PubThera, ingredient purity is a core priority.</li>
+        </ul>
+        <h3>3. Does prickly pear oil oxidize quickly, or is it stable?</h3>
+        <p>Compared to many highly unsaturated oils, prickly pear oil shows good stability.</p>
+        <ul>
+          <li><strong>Why it’s stable:</strong> Exceptionally high vitamin E acts as a natural antioxidant shield, reducing oxidation when exposed to air or light.</li>
+          <li><strong>PubThera’s advice:</strong> Store in a dark, airtight bottle away from direct heat to maintain maximum potency.</li>
+        </ul>
+        <h3>4. Can prickly pear oil be taken orally, or is it only for topical use?</h3>
+        <p>It depends on the product’s quality and certification.</p>
+        <ul>
+          <li><strong>Cosmetic‑grade oils:</strong> Intended for topical use and may not meet food‑grade standards.</li>
+          <li><strong>The safe option:</strong> For oral use, choose food‑grade certified products. PubThera focuses on high‑performance topical formulations that deliver the full benefits to skin and hair.</li>
+        </ul>
+        <h3>5. How long does it take to see results from prickly pear oil?</h3>
+        <p>Timelines vary by skin type and goals, but improvements can appear relatively quickly.</p>
+        <ul>
+          <li><strong>Immediate (within days):</strong> Better hydration, softness, and smoother texture thanks to fast absorption.</li>
+          <li><strong>Short‑term (2–4 weeks):</strong> More even tone, improved radiance, and reduced redness/irritation.</li>
+          <li><strong>Long‑term (4–8 weeks):</strong> Fewer fine lines, diminished dark circles, and improved elasticity due to strong antioxidant content (especially vitamin E).</li>
+        </ul>
+        <p>
+          Prickly pear oil is one of nature’s most luxurious gifts — and misconceptions shouldn’t overshadow its true value.
+          Explore PubThera’s scientifically crafted collection — created with Meraki and driven by a passion for innovation.
+        </p>
+      `,
+      ar: `
+        <p>KW التين الشوكي</p>
+        <h2>5 أسئلة شائعة عن زيت التين الشوكي</h2>
+        <p>
+          بينما يكتسب زيت التين الشوكي شهرة واسعة كأحد أكثر الزيوت الطبيعية فعالية وندرة، تثار حوله أسئلة حول الأمان والفوائد والاستخدامات.
+          والإجابة عنها جزء من التزام PubThera بالشفافية والتعليم وتجسيد شعارنا Created with Meraki — مُصنع بعناية ووضوح.
+        </p>
+        <p>هنا نجيب على أهم 5 أسئلة شائعة لمساعدتك على إدماجه بثقة في روتينك.</p>
+        <h3>1. هل زيت التين الشوكي يسد المسام (Comedogenic)؟</h3>
+        <p>هذا هو السؤال الأكثر شيوعاً، والإجابة: لا، ليس كذلك.</p>
+        <ul>
+          <li><strong>الحقيقة العلمية:</strong> يُصنف كزيت غير كوميدوغينيك بتقييم منخفض جداً (أقل من 2 على مقياس 0–5).</li>
+          <li><strong>السبب:</strong> غني بحمض اللينوليك الخفيف سريع الامتصاص، ما يساعد على موازنة دهون البشرة بدلاً من سد المسام — مناسب للبشرة الدهنية والمعرضة للحبوب وللاستخدام اليومي.</li>
+        </ul>
+        <h3>2. هل يمكن للحامل استخدام زيت التين الشوكي؟</h3>
+        <p>بشكل عام نعم — آمن للاستخدام الموضعي خلال الحمل.</p>
+        <ul>
+          <li><strong>السلامة:</strong> زيت نقي 100% مستخلص بالضغط البارد، خالٍ من الإضافات الكيميائية والعطور الاصطناعية المهيجة.</li>
+          <li><strong>الفوائد الإضافية:</strong> محتواه العالي من فيتامين E يدعم مرونة الجلد ويهدئ الجفاف والشد. في PubThera، نقاء المكونات أولوية أساسية.</li>
+        </ul>
+        <h3>3. هل يتأكسد زيت التين الشوكي بسرعة أم أنه ثابت؟</h3>
+        <p>يُظهر استقراراً جيداً مقارنة بالزيوت عالية اللاتشبع.</p>
+        <ul>
+          <li><strong>سرّ الاستقرار:</strong> تركيز مرتفع من فيتامين E يعمل كدرع مضاد للأكسدة يقلل التأكسد عند التعرض للهواء أو الضوء.</li>
+          <li><strong>نصيحة PubThera:</strong> يُحفظ في عبوة معتمة محكمة وبعيداً عن مصادر الحرارة للحفاظ على أعلى فعالية.</li>
+        </ul>
+        <h3>4. هل يمكن تناوله عن طريق الفم أم أنه للاستخدام الموضعي فقط؟</h3>
+        <p>يعتمد على جودة الزيت وتصنيفه.</p>
+        <ul>
+          <li><strong>الزيوت التجميلية:</strong> مخصصة للاستخدام الموضعي وقد لا تستوفي معايير الغذاء.</li>
+          <li><strong>الخيار الآمن:</strong> للاستخدام الداخلي ابحث عن منتجات مصنفة غذائياً (Food Grade). تركيز PubThera على التركيبات الموضعية عالية الأداء لإيصال فوائد الزيت للبشرة والشعر.</li>
+        </ul>
+        <h3>5. متى تبدأ نتائج زيت التين الشوكي في الظهور؟</h3>
+        <p>تختلف المدة حسب نوع البشرة والهدف، لكن يمكن ملاحظة تحسن سريع نسبياً.</p>
+        <ul>
+          <li><strong>فورياً (خلال أيام):</strong> ترطيب أفضل وملمس أنعم.</li>
+          <li><strong>قصير الأجل (2–4 أسابيع):</strong> توحيد لون وإشراقة وتقليل احمرار/تهيج.</li>
+          <li><strong>طويل الأجل (4–8 أسابيع):</strong> تقليل الخطوط الدقيقة والهالات وتحسين المرونة بفضل مضادات الأكسدة (خاصة فيتامين E).</li>
+        </ul>
+        <p>
+          زيت التين الشوكي من أثمن هدايا الطبيعة — ولا يجب أن تحجب الشائعات قيمته الحقيقية.
+          اكتشف مجموعة PubThera المصممة علمياً — صُنعت بروح Meraki وبشغف الابتكار.
+        </p>
+      `,
+    },
+  },
+];
+
+export const getPostBySlug = (slug) => posts.find((p) => p.slug === slug);
