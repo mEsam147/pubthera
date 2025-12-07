@@ -517,6 +517,91 @@
       `,
     },
   },
+  {
+    slug: "pubthera-moisturizer-for-dry-skin",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
+    title: {
+      en: "PubThera Moisturizer for Dry Skin | Deep Hydration and Care",
+      ar: "PubThera أفضل مرطب للبشرة الجافة",
+    },
+    excerpt: {
+      en: "Dry skin needs more than temporary hydration; it requires a formula that understands its nature and restores vitality and radiance. PubThera’s moisturizer with prickly pear oil provides a deep and effective solution for dry skin, blending science and nature through carefully selected ingredients like ceramides, hyaluronic acid, and panthenol.",
+      ar: "البشرة الجافة تحتاج أكثر من مجرد ترطيب عابر؛ تحتاج تركيبة تفهم طبيعتها وتعيد إليها الحيوية والنضارة. يأتي مرطب PubThera بزيت التين الشوكي ليقدم حلاً عميقاً وفعّالاً للبشرة الجافة، بفضل مزج العلم بالطبيعة عبر مكونات مدروسة مثل السيراميدات، حمض الهيالورونيك، والبانثينول.",
+    },
+    metaDescription: {
+      en: "Dry skin needs more than temporary hydration; it requires a formula that understands its nature and restores vitality and radiance. PubThera’s moisturizer with prickly pear oil provides a deep and effective solution for dry skin, blending science and nature through carefully selected ingredients like ceramides, hyaluronic acid, and panthenol.",
+      ar: "البشرة الجافة تحتاج أكثر من مجرد ترطيب عابر؛ تحتاج تركيبة تفهم طبيعتها وتعيد إليها الحيوية والنضارة. يأتي مرطب PubThera بزيت التين الشوكي ليقدم حلاً عميقاً وفعّالاً للبشرة الجافة، بفضل مزج العلم بالطبيعة عبر مكونات مدروسة مثل السيراميدات، حمض الهيالورونيك، والبانثينول.",
+    },
+    contentHtml: {
+      en: `
+        <p>KW - Dry Skin</p>
+        <h2>PubThera Moisturizer for Dry Skin | Deep Hydration and Care</h2>
+        <p>Dry skin needs more than temporary hydration; it requires a formula that understands its nature and restores vitality and radiance.</p>
+        <p>PubThera’s moisturizer with prickly pear oil provides a deep and effective solution for dry skin, blending science and nature through carefully selected ingredients like ceramides, hyaluronic acid, and panthenol.</p>
+        <p>At PubThera, we follow the Meraki philosophy to deliver a product that helps dry skin retain moisture throughout the day.</p>
+        <h3>Why PubThera Is the Best Moisturizer for Dry Skin?</h3>
+        <p>This moisturizer stands out with a rich formula containing 3% prickly pear oil, one of the most powerful natural oils for deep nourishment.</p>
+        <p>The oil gently cares for dry skin and supports skin rejuvenation with potent antioxidants and vitamin E. With the addition of ceramides, the skin barrier becomes stronger, helping to lock in moisture and prevent dryness and cracking.</p>
+        <p>What makes PubThera truly unique is the combination of natural ingredients and scientific research to provide long-lasting hydration without leaving a greasy feel.</p>
+        <h3>Key Ingredients of PubThera Moisturizer and Their Benefits?</h3>
+        <p>Before choosing a moisturizer for dry skin, it’s important to understand which ingredients actually improve skin texture and elasticity.</p>
+        <p>PubThera’s formula targets the needs of dry skin at the cellular level, from hydration to barrier repair. The ingredients work in harmony to deliver continuous results:</p>
+        <p>·        3% Prickly Pear Oil</p>
+        <p>Deeply nourishes dry skin, provides gentle care, and supports cell renewal with its rich fatty acid content.</p>
+        <p>·        3% Ceramides</p>
+        <p>Strengthen the skin barrier, reduce water loss, and provide long-lasting hydration.</p>
+        <p>·        3% Panthenol</p>
+        <p>Soothes irritated skin and restores its natural elasticity.</p>
+        <p>·        1% Hyaluronic Acid</p>
+        <p>Attracts moisture into the deeper layers of the skin, leaving it plump and refreshed.</p>
+        <p>·        0.5 0.5% Vitamin E</p>
+        <p>An antioxidant that protects dry skin from damage and supports regeneration.</p>
+        <h3>How PubThera Delivers a Complete Hydration Experience for Dry Skin?</h3>
+        <p>PubThera moisturizer does more than surface hydration; it offers a full care system for dry skin:</p>
+        <p>·        Enhances skin softness and reduces tightness.</p>
+        <p>·        Leaves a smooth, non-greasy texture.</p>
+        <p>·        Rebuilds the skin barrier with a mix of ceramides and natural oils.</p>
+        <p>·        Perfect for daily use, morning and evening.</p>
+        <p>PubThera moisturizer is the ideal blend of science and nature, providing an effective yet gentle solution for dry skin. Its rich formula with prickly pear oil and supportive ingredients nourishes, revitalizes, and deeply hydrates your skin all day.</p>
+        <p>Discover PubThera products enriched with prickly pear oil and give your dry skin the care it truly deserves.</p>
+      `,
+      ar: `
+        <p>KW للبشرة الجافة</p>
+        <h2>PubThera أفضل مرطب للبشرة الجافة</h2>
+        <p>البشرة الجافة تحتاج أكثر من مجرد ترطيب عابر؛ تحتاج تركيبة تفهم طبيعتها وتعيد إليها الحيوية والنضارة.</p>
+        <p>يأتي مرطب PubThera بزيت التين الشوكي ليقدم حلاً عميقاً وفعّالاً للبشرة الجافة، بفضل مزج العلم بالطبيعة عبر مكونات مدروسة مثل السيراميدات، حمض الهيالورونيك، والبانثينول.</p>
+        <p>في PubThera نعتمد على فلسفة Meraki لنقدم منتجاً يعيد للبشرة قدرتها على الاحتفاظ بالرطوبة طوال اليوم.</p>
+        <h3>لماذا يعتبر PubThera أفضل مرطب للبشرة الجافة؟</h3>
+        <p>يتميز هذا المرطب بتركيبة غنية تعتمد على قوة زيت التين الشوكي بنسبة 3%، وهو أحد أقوى الزيوت الطبيعية في التغذية العميقة.</p>
+        <p>يعمل الزيت على توفير عناية ملطفة للبشرة الجافة، ويعزز إعادة حيوية البشرة من خلال مضادات الأكسدة الفعالة وفيتامين هـ. ومع إضافة السيراميدات، يصبح حاجز البشرة أكثر قوة، ما يساعد على الاحتفاظ بالرطوبة ومنع الجفاف والتشقق.</p>
+        <p>الاختلاف الحقيقي في PubThera هو الدمج بين الطبيعة والبحث العلمي ليقدم ترطيبًا يدوم طويلًا دون أن يترك ملمسًا دهنيًا.</p>
+        <h3>المكونات الأساسية لمرطب PubThera وفوائدها؟</h3>
+        <p>قبل اختيار أي مرطب للبشرة الجافة، لا بد من فهم المكونات التي تساهم فعلاً في تحسين ملمس ومرونة البشرة.</p>
+        <p>تركيبة PubThera تم تصميمها لتخاطب احتياجات البشرة الجافة على المستوى الخلوي، من الترطيب إلى إصلاح الحاجز الجلدي. المكونات تعمل بتناغم لنتيجة مستمرة:</p>
+        <p>·        3% زيت التين الشوكي</p>
+        <p>يغذي البشرة بعمق، يمنحها عناية ملطفة، ويعزز تجدد الخلايا بفضل محتواه الغني بالأحماض الدهنية.</p>
+        <p>·        3% سيراميدات</p>
+        <p>تساعد على دعم حاجز البشرة، ما يقلل فقدان الماء ويمنح ترطيبًا يدوم طويلًا.</p>
+        <p>·        3% بانثينول</p>
+        <p>يلطف البشرة المتهيجة ويعيد مرونتها الطبيعية.</p>
+        <p>·        1% حمض الهيالورونيك</p>
+        <p>يجذب الرطوبة إلى طبقات الجلد ويحافظ عليها، ما يمنح البشرة امتلاءً ونضارة.</p>
+        <p>·        0.5% فيتامين هـ</p>
+        <p>مضاد أكسدة يحمي البشرة من التلف ويعزز قدرتها على التجدد.</p>
+        <h3>كيف يقدّم PubThera تجربة ترطيب متكاملة للبشرة الجافة؟</h3>
+        <p>لا يعتمد المرطب على الترطيب السطحي فقط، بل يقدم نظام عناية متكامل للبشرة الجافة:</p>
+        <p>·        يعزز ليونة البشرة ويقلل الشعور بالشد.</p>
+        <p>·        يمنح ملمسًا ناعمًا دون أي ملمس دهني.</p>
+        <p>·        يعيد بناء حاجز البشرة بفضل مزيج السيراميدات والزيوت الطبيعية.</p>
+        <p>·        مثالي للاستخدام اليومي وفي الروتين الصباحي والمسائي.</p>
+        <p>مرطب PubThera هو النتيجة المثالية لدمج العلم بالطبيعة، ولتقديم منتج فعّال ورقيق في الوقت نفسه للبشرة الجافة. تركيبته الغنية بزيت التين الشوكي والمكونات الداعمة تمنح بشرتك الغذاء، الحيوية، والترطيب العميق طوال اليوم.</p>
+        <p>اكتشفي الآن منتجات PubThera المعززة بزيت التين الشوكي، وامنحي بشرتك لمسة العناية التي تستحقها.</p>
+      `,
+    },
+  },
 ];
 
 export const getPostBySlug = (slug) => posts.find((p) => p.slug === slug);
