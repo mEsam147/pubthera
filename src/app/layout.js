@@ -62,7 +62,7 @@ function LayoutContent({ children }) {
           <div className={styles.promoContent}>
             <span className={styles.promoText}>
               {language === "ar" 
-                ? "توصيل مجاني لجميع الطلبات فوق 800 جنيه مصري" 
+                ? "توصيل مجاني لجميع الطلبات فوق 800 جنيه " 
                 : "Free delivery for all orders over 800 EGP"}
             </span>
             <div>
