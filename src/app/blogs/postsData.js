@@ -602,6 +602,90 @@
       `,
     },
   },
+  {
+    slug: "dry-skin-routine",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
+    title: {
+      en: "Dry Skin Routine | PubThera Moisturizer with Prickly Pear Oil",
+      ar: "روتين البشرة الجافة | مرطب PubThera بزيت التين الشوكي",
+    },
+    excerpt: {
+      en: "Following a consistent dry skin routine is not a luxury—it's essential for maintaining softness and elasticity. With changing seasons and constant exposure to dryness, choosing the right moisturizer becomes a key step in any effective routine.",
+      ar: "الالتزام اليومي بروتين البشرة الجافة ليست رفاهية، بل ضرورة للحفاظ على نعومتها ومرونتها. ومع تغيّر الفصول وتعرض الجلد للجفاف المستمر، يصبح اختيار المرطب المناسب خطوة أساسية في أي روتين فعّال.",
+    },
+    metaDescription: {
+      en: "Following a consistent dry skin routine is not a luxury—it's essential for maintaining softness and elasticity. With changing seasons and constant exposure to dryness, choosing the right moisturizer becomes a key step in any effective routine.",
+      ar: "الالتزام اليومي بروتين البشرة الجافة ليست رفاهية، بل ضرورة للحفاظ على نعومتها ومرونتها. ومع تغيّر الفصول وتعرض الجلد للجفاف المستمر، يصبح اختيار المرطب المناسب خطوة أساسية في أي روتين فعّال.",
+    },
+    contentHtml: {
+      en: `
+        <p>KW - Dry Skin Routine</p>
+        <h2>Dry Skin Routine | PubThera Moisturizer with Prickly Pear Oil</h2>
+        <p>Following a consistent dry skin routine is not a luxury—it's essential for maintaining softness and elasticity. With changing seasons and constant exposure to dryness, choosing the right moisturizer becomes a key step in any effective routine.</p>
+        <p>PubThera Moisturizer with Prickly Pear Oil reflects our philosophy of blending nature and science with Meraki, restoring the skin's natural balance and providing deep hydration all day long.</p>
+        <h3>The Importance of a Dry Skin Routine</h3>
+        <p>Dry skin loses water quickly and has a weakened barrier, making it prone to cracking and irritation. The core of a dry skin routine is providing deep hydration with moderate oiliness to restore natural skin suppleness.</p>
+        <p>PubThera Moisturizer combines Prickly Pear Oil, ceramides, panthenol, and hyaluronic acid to keep moisture locked in while giving the skin a healthy glow without heaviness.</p>
+        <h3>Steps for Your Daily Dry Skin Routine with PubThera</h3>
+        <p>A successful dry skin routine is not just about the product—it's about using it correctly:</p>
+        <p>•	Cleansing: Use a gentle, alcohol-free cleanser to preserve natural skin oils.</p>
+        <p>•	Moisturizing: Apply PubThera Moisturizer on slightly damp skin to enhance absorption of Prickly Pear Oil and ceramides.</p>
+        <p>•	Morning Protection: Follow with a suitable sunscreen to prevent water loss from sun exposure.</p>
+        <p>•	Night Routine: Apply a slightly larger amount of moisturizer in circular motions to boost softness and restore vitality.</p>
+        <h3>How PubThera Moisturizer Enhances Your Dry Skin Routine?</h3>
+        <p>To achieve the best results, a moisturizer must work in harmony with the skin's needs. PubThera Moisturizer plays a precise and effective role:</p>
+        <p>•	3% Prickly Pear Oil — deeply hydrates and restores elasticity with Vitamin E and essential fatty acids.</p>
+        <p>•	3% Ceramides — strengthen the skin barrier, reduce moisture loss, and provide long-lasting hydration.</p>
+        <p>•	3% Panthenol — soothes redness and irritation caused by dryness, improving skin appearance quickly.</p>
+        <p>•	1% Hyaluronic Acid — draws water into deep skin layers for double hydration and a healthy plump look.</p>
+        <h3>Results from Using PubThera Moisturizer with Prickly Pear Oil</h3>
+        <p>After a few weeks of consistent use as part of your dry skin routine, dry skin will feel noticeably smoother. Tightness diminishes, and fine lines caused by dryness start to fade.</p>
+        <p>The rich Prickly Pear Oil provides a natural radiance, while ceramides restore barrier balance, leaving your face soft, healthy, and glowing.</p>
+        <h3>Lifestyle Tips for a Successful Dry Skin Routine</h3>
+        <p>•	Avoid very hot water when washing.</p>
+        <p>•	Use soft cotton towels to minimize friction.</p>
+        <p>•	Drink water regularly to maintain internal hydration.</p>
+        <p>•	Apply PubThera Moisturizer immediately after showering to lock in moisture.</p>
+        <p>Building an effective dry skin routine depends on choosing products that deeply nourish and protect. PubThera Moisturizer with Prickly Pear Oil offers a unique blend of natural purity and scientific innovation, crafted with Meraki.</p>
+        <p>Discover the full PubThera collection and enjoy radiant, strong, and hydrated skin all day long.</p>
+      `,
+      ar: `
+        <p>KW روتين البشرة الجافة</p>
+        <h2>روتين البشرة الجافة | مرطب PubThera بزيت التين الشوكي</h2>
+        <p>الالتزام اليومي بروتين البشرة الجافة ليست رفاهية، بل ضرورة للحفاظ على نعومتها ومرونتها.</p>
+        <p>ومع تغيّر الفصول وتعرض الجلد للجفاف المستمر، يصبح اختيار المرطب المناسب خطوة أساسية في أي روتين فعّال.</p>
+        <p>مرطب PubThera بزيت التين الشوكي يعكس فلسفتنا التي تمزج بين الطبيعة والعلم بروح Meraki، ليعيد للبشرة توازنها الطبيعي ويحافظ على الترطيب العميق طوال اليوم.</p>
+        <h3>أهمية روتين البشرة الجافة</h3>
+        <p>تعاني البشرة الجافة من فقدان سريع للماء وضعف واضح في الحاجز الجلدي، مما يجعلها أكثر عرضة للتشقق والتهيج. لذلك، تكمن أهمية روتين البشرة الجافة على توفير ترطيب عميق ودهني معتدل يعيد إلى الجلد ليونته الطبيعية.</p>
+        <p>مرطب PubThera يعتمد على زيت التين الشوكي، السيراميدات، البانثينول، وحمض الهيالورونيك لضمان مزيج مثالي يحافظ على الماء داخل البشرة ويمنحها لمعاناً صحياً دون إثقالها.</p>
+        <h3>خطوات روتين البشرة الجافة اليومي مع PubThera</h3>
+        <p>لا يعتمد الروتين على المنتج فقط، بل على الطريقة الصحيحة لاستخدامه لضمان نتائج واضحة:</p>
+        <p>•	التنظيف ـــ استخدمي منظف لطيف خالٍ من الكحول للحفاظ على زيوت البشرة الطبيعية دون تجريدها.</p>
+        <p>•	الترطيب ـــ وزّعي مرطب PubThera على بشرة رطبة قليلاً لتعزيز امتصاص زيت التين الشوكي والسيراميدات.</p>
+        <p>•	الحماية الصباحية ـــ ضعي واقي الشمس المناسب لروتين البشرة الجافة لمنع فقدان الماء الناتج عن الشمس.</p>
+        <p>•	الروتين الليلي ـــ استخدمي كمية أكبر من المرطب ومرريه بحركات دائرية لتعزيز التنعيم وإعادة الحيوية للبشرة.</p>
+        <h3>كيف يعزز مرطب PubThera فعالية روتين البشرة الجافة؟</h3>
+        <p>لكي تنجح خطوات الترطيب، يجب أن يعمل المرطب بتناغم مع الاحتياجات البيولوجية للبشرة. وهنا يلعب مرطب PubThera دوراً دقيقاً وفعّالاً:</p>
+        <p>•	3% زيت التين الشوكي ـــ يرطب بعمق ويعيد للجلد مرونته بفضل فيتامين E والأحماض الدهنية.</p>
+        <p>•	3%سيراميدات ـــ تدعم حاجز البشرة، ما يقلل من فقدان الرطوبة ويمنح ترطيباً يدوم لساعات طويلة.</p>
+        <p>•	3% بانثينول ـــ يهدئ الاحمرار ويعالج التهيج الناتج عن الجفاف، مما يحسّن مظهر البشرة بشكل سريع.</p>
+        <p>•	1% حمض الهيالورونيك ـــ يجذب الماء إلى طبقات الجلد العميقة، ليمنح ترطيباً مضاعفاً وامتلاءً صحياً.</p>
+        <h3>نتائج استخدام مرطب PubThera بزيت التين الشوكي</h3>
+        <p>بعد أسابيع قليلة من الاستخدام المنتظم، ستلاحظ البشرة الجافة فرقاً ملموساً. يصبح الجلد أكثر امتلاءً، ويختفي الشعور بالشد التدريجي، بينما تبدأ الخطوط الدقيقة الناتجة عن الجفاف بالتراجع.</p>
+        <p>التركيبة الغنية بزيت التين الشوكي تمنح إشراقة طبيعية، والسيراميدات تعيد التوازن للحاجز الجلدي، ليبدو الوجه أكثر نعومة وصحة.</p>
+        <h3>Lifestyle Tips لنجاح روتين البشرة الجافة</h3>
+        <p>•	تجنّب الماء الساخن جداً أثناء الغسيل.</p>
+        <p>•	استخدام فوط قطنية ناعمة لتقليل الاحتكاك.</p>
+        <p>•	شرب الماء بانتظام للحفاظ على الترطيب الداخلي.</p>
+        <p>•	استخدام مرطب PubThera بعد الاستحمام مباشرة لحبس الرطوبة.</p>
+        <p>إن بناء روتين البشرة الجافة يعتمد على اختيار منتجات تمنح البشرة ما تحتاجه بعمق وفعالية. مرطب PubThera بزيت التين الشوكي يقدم مزيجاً فريداً يجمع بين النقاء الطبيعي والابتكار العلمي بروح Meraki.</p>
+        <p>اكتشفي الآن مجموعتنا الكاملة من منتجات PubThera واستمتعي ببشرة مشرقة، قوية، ومرطبة طوال اليوم.</p>
+      `,
+    },
+  },
 ];
 
 export const getPostBySlug = (slug) => posts.find((p) => p.slug === slug);
