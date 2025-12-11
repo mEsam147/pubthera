@@ -603,6 +603,113 @@
     },
   },
   {
+    slug: "pubthera-moisturizer-for-oily-skin",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
+    title: {
+      en: "PubThera Moisturizer for Oily Skin | Shine Control Meets Deep Hydration",
+      ar: "PubThera أفضل مرطب للبشرة الدهنية",
+    },
+    excerpt: {
+      en: "Oily skin needs a lightweight, effective, and balanced moisturizer that controls shine without disrupting its natural hydration. PubThera has developed a moisturizer for oily skin with a carefully crafted formula combining Prickly Pear Oil, Niacinamide, Hyaluronic Acid, and Tea Tree Oil—delivering the perfect balance between hydration, purification, and calming blemishes. This formula aligns with PubThera’s philosophy of blending nature and science to provide safe and visible results.",
+      ar: "تحتاج البشرة الدهنية إلى مرطب خفيف، فعّال، ومتوازن، قادر على التحكم في اللمعان دون الإضرار بترطيبها الطبيعي. وهنا يأتي دور PubThera الذي طور مرطبًا للبشرة الدهنية بتركيبة تجمع بين زيت التين الشوكي، النياسيناميد، حمض الهيالورونيك، وزيت شجرة الشاي، في مزيج يحقق توازنًا دقيقًا بين الترطيب والتنقية وتهدئة الشوائب. هذه الصيغة تتماشى تمامًا مع فلسفة PubThera التي تدمج الطبيعة بالعلم لتقديم نتائج ملموسة وآمنة..",
+    },
+    metaDescription: {
+      en: "Oily skin needs a lightweight, effective, and balanced moisturizer that controls shine without disrupting its natural hydration. PubThera has developed a moisturizer for oily skin with a carefully crafted formula combining Prickly Pear Oil, Niacinamide, Hyaluronic Acid, and Tea Tree Oil—delivering the perfect balance between hydration, purification, and calming blemishes. This formula aligns with PubThera’s philosophy of blending nature and science to provide safe and visible results.",
+      ar: "تحتاج البشرة الدهنية إلى مرطب خفيف، فعّال، ومتوازن، قادر على التحكم في اللمعان دون الإضرار بترطيبها الطبيعي. وهنا يأتي دور PubThera الذي طور مرطبًا للبشرة الدهنية بتركيبة تجمع بين زيت التين الشوكي، النياسيناميد، حمض الهيالورونيك، وزيت شجرة الشاي، في مزيج يحقق توازنًا دقيقًا بين الترطيب والتنقية وتهدئة الشوائب. هذه الصيغة تتماشى تمامًا مع فلسفة PubThera التي تدمج الطبيعة بالعلم لتقديم نتائج ملموسة وآمنة..",
+    },
+    contentHtml: {
+      ar: `
+KW للبشرة الدهنية
+PubThera أفضل مرطب للبشرة الدهنية
+
+تحتاج البشرة الدهنية إلى مرطب خفيف، فعّال، ومتوازن، قادر على التحكم في اللمعان دون الإضرار بترطيبها الطبيعي.
+وهنا يأتي دور PubThera الذي طور مرطبًا للبشرة الدهنية بتركيبة تجمع بين زيت التين الشوكي، النياسيناميد، حمض الهيالورونيك، وزيت شجرة الشاي، في مزيج يحقق توازنًا دقيقًا بين الترطيب والتنقية وتهدئة الشوائب.
+هذه الصيغة تتماشى تمامًا مع فلسفة PubThera التي تدمج الطبيعة بالعلم لتقديم نتائج ملموسة وآمنة..
+
+التحكم في اللمعان والعناية العميقة للبشرة الدهنية
+
+تعاني البشرة الدهنية عادةً من لمعان زائد، مسام متسعة، وعدم توازن في إفراز الزيوت. مرطب PubThera للبشرة الدهنية يعالج هذه التحديات من خلال تركيبته الخفيفة التي تمتص سريعًا وتترك البشرة بملمس ناعم غير لامع.
+يعمل النياسيناميد بنسبة 4% على تنظيم إفراز الدهون وتضييق المسام بشكل ملحوظ، بينما يساعد زيت التين الشوكي بفضل فيتامين E والأحماض الدهنية على دعم مرونة الجلد دون ترك أي أثر دهني. هذه التوليفة تمنح البشرة مظهرًا متوازنًا وصحيًا طوال اليوم.
+
+المكونات الفعّالة لمرطب PubThera للبشرة الدهنية
+
+تجمع تركيبة PubThera بين عدة مواد فعّالة تعمل بانسجام لتحقيق أفضل عناية للبشرة الدهنية، أبرز المكونات:
+·        3% زيت التين الشوكي
+يدعم صحة الحاجز الجلدي بفضل مضادات الأكسدة، ويهدّئ الالتهابات الناتجة عن الشوائب دون إثقال البشرة.
+
+·        4% نياسيناميد
+أحد أقوى مكونات العناية للبشرة الدهنية، يساعد على التحكم في الإفرازات الدهنية، توحيد لون البشرة، وتقليل مظهر المسام.
+
+·        1% حمض الهيالورونيك
+يوفر ترطيبًا خفيفًا وعميقًا في الوقت نفسه، مما يعوض نقص الرطوبة دون إضافة ملمس دهني.
+
+·        1% زيت شجرة الشاي
+مكون أساسي للبشرة المعرضة للشوائب، يعمل كمضاد بكتيري طبيعي يساعد على الحد من ظهور الحبوب وتنقية المسام.
+
+·        2% أحماض ألفا هيدروكسي
+تعمل على تقشير لطيف للطبقة السطحية من الجلد، مما يساعد على منع انسداد المسام وتجديد الخلايا للحصول على مظهر أكثر صفاءً.
+
+
+نتائج ملموسة وملمس غير دهني
+
+يحقق هذا المرطب توازنًا مثاليًا بين الترطيب والتنقية، مما يجعله مناسبًا للاستخدام اليومي للبشرة الدهنية، فتركيبته خفيفة وسريعة الامتصاص وتمنح:
+·        لمسة غير لامعة تدوم لساعات.
+·        ترطيب عميق بدون أي إحساس بدهنية.
+·        مظهر مسام أضيق بفعل النياسيناميد وتقشير AHA اللطيف.
+·        عناية مضادة للشوائب بفضل زيت شجرة الشاي وزيت التين الشوكي.
+هذه النتائج تتكامل مع رؤية PubThera التي تعتمد على دمج الطبيعة النقية بالابتكار العلمي لتقديم عناية فعّالة وواقعية.
+
+البشرة الدهنية لا تحتاج إلى تجفيفها، بل إلى توازن ذكي بين الترطيب والتنظيم — وهذا ما يقدمه مرطب PubThera للبشرة الدهنية بروح Meraki ومكوناته الفعالة، تجربة متكاملة تجمع بين التحكم في اللمعان، ترطيب متوازن، وتقليل الشوائب بفضل تركيبته المدروسة والغنية بزيت التين الشوكي.
+إذا كنتِ تبحثين عن مرطب ينسجم مع احتياجات بشرتك ويمنحك نتائج حقيقية، اكتشفي منتجات PubThera الغنية بزيت التين الشوكي، وابدئي رحلتك نحو بشرة صحية ومتوازنة كل يوم.
+      `,
+      en: `
+KW - Oily Skin
+PubThera Moisturizer for Oily Skin | Shine Control Meets Deep Hydration
+
+Oily skin needs a lightweight, effective, and balanced moisturizer that controls shine without disrupting its natural hydration.
+PubThera has developed a moisturizer for oily skin with a carefully crafted formula combining Prickly Pear Oil, Niacinamide, Hyaluronic Acid, and Tea Tree Oil—delivering the perfect balance between hydration, purification, and calming blemishes.
+This formula aligns with PubThera’s philosophy of blending nature and science to provide safe and visible results.
+
+Shine Control and Deep Care for Oily Skin
+
+Oily skin often suffers from excess shine, enlarged pores, and imbalanced oil production. PubThera Moisturizer for oily skin addresses these challenges with a lightweight, fast-absorbing formula that leaves skin soft and matte.
+4% Niacinamide helps regulate sebum production and visibly tighten pores, while Prickly Pear Oil, rich in Vitamin E and fatty acids, supports skin elasticity without leaving any greasy residue. This combination keeps skin looking balanced and healthy all day.
+
+Key Ingredients in PubThera Moisturizer for Oily Skin
+
+The formula blends several active ingredients that work together to deliver optimal care for oily skin:
+·        3% Prickly Pear Oil
+Supports the skin barrier with antioxidants and soothes inflammation caused by impurities without heaviness.
+
+·        4% Niacinamide
+Controls excess oil, evens skin tone, and minimizes the appearance of pores.
+
+·        1% Hyaluronic Acid
+Provides light yet deep hydration, replenishing moisture without a greasy feel.
+
+·        1% Tea Tree Oil
+A natural antibacterial ingredient that helps reduce breakouts and purify pores.
+
+·        2% Alpha Hydroxy Acids (AHA)
+Gently exfoliates the surface, preventing clogged pores and promoting cell renewal for a clearer look.
+Visible Results and Non-Greasy Feel
+
+This moisturizer balances hydration and purification, making it ideal for daily use on oily skin. Its lightweight, fast-absorbing texture provides:
+·        A long-lasting matte finish.
+·        Deep hydration without heaviness.
+·        Reduced pore appearance thanks to Niacinamide and gentle AHA exfoliation.
+·        Anti-blemish care with Tea Tree Oil and Prickly Pear Oil.
+These benefits reflect PubThera’s vision of combining natural purity with scientific innovation for effective, realistic skin care.
+
+Oily skin doesnt need to be dried out—it needs a smart balance between hydration and control. PubThera Moisturizer for oily skin delivers this with Meraki-inspired care and active ingredients, offering a complete experience of shine control, balanced hydration, and blemish reduction.
+If you are looking for a moisturizer that meets your skins needs and delivers real results, explore PubThera products enriched with Prickly Pear Oil and start your journey toward healthy, balanced skin every day.
+      `,
+    },
+  },
+  {
     slug: "dry-skin-routine",
     image: "/cleanser.svg",
     categoryKey: "spotlight",
