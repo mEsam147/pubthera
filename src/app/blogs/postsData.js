@@ -963,6 +963,111 @@ If you are looking for a moisturizer that meets your skins needs and delivers r
       `,
     },
   },
+  {
+    slug: "body-care-routine",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
+    title: {
+      en: "Body Care Routine | PubThera Body Lotion with Prickly Pear Oil",
+      ar: "روتين العناية بالجسم | لوشن PubThera بزيت التين الشوكي",
+    },
+    excerpt: {
+      en: "Daily body care is more than a beauty step — it’s an investment in your skin’s health and comfort.",
+      ar: "العناية اليومية بالجسم ليست مجرد خطوة جمالية، بل استثمار لصحة البشرة وراحتها.",
+    },
+    metaDescription: {
+      en: "Daily body care is more than a beauty step — it’s an investment in your skin’s health and comfort.",
+      ar: "العناية اليومية بالجسم ليست مجرد خطوة جمالية، بل استثمار لصحة البشرة وراحتها.",
+    },
+    contentHtml: {
+      en: `
+        <p>KW - Body Care Routine</p>
+        <h2>Body Care Routine | PubThera Body Lotion with Prickly Pear Oil</h2>
+        <p>Daily body care is more than a beauty step — it’s an investment in your skin’s health and comfort.</p>
+        <p>Skin often suffers from dryness, loss of elasticity, and rough texture due to weather changes, hot showers, or exposure to harsh environmental factors.</p>
+        <p>With a consistent body care routine using PubThera Body Lotion with Prickly Pear Oil, you enjoy a complete experience that blends natural benefits with scientific innovation, inspired by the spirit of Meraki.</p>
+        <p>Your skin becomes softer, deeply hydrated, and naturally radiant from within.</p>
+        <h3>Why a Body Care Routine Matters for Healthy Skin?</h3>
+        <p>Following a proper body care routine gives your skin the nourishment and protection it needs every day:</p>
+        <p>•	Enhances skin elasticity: Helps the skin resist dryness and cracking.</p>
+        <p>•	Deep and long-lasting hydration: Reaches deeper skin layers for a smoother feel.</p>
+        <p>•	Intensive repair for damaged skin: Reduces roughness, dryness, and tired-looking texture.</p>
+        <p>•	Reinforces the skin barrier: Protects against environmental stressors like pollution and sun exposure.</p>
+        <h3>Key Ingredients in PubThera Body Lotion & Their Benefits</h3>
+        <p>Every ingredient in PubThera Body Lotion is carefully selected to boost your body care routine and deliver real, visible results:</p>
+        <p>•	2% Prickly Pear Oil</p>
+        <p>Rich in Vitamin E and essential fatty acids. Deeply hydrates, improves elasticity, and leaves the skin naturally vibrant.</p>
+        <p>•	1.5% Ceramides</p>
+        <p>Strengthen the skin barrier, reduce moisture loss, and maintain long-lasting hydration.</p>
+        <p>•	0.5% Hyaluronic Acid</p>
+        <p>Pulls water into deeper layers of the skin for double hydration and a plump, smooth feel.</p>
+        <p>•	3% Sweet Almond Oil</p>
+        <p>Nourishes the skin, restores softness, and maintains balance.</p>
+        <p>•	2% Shea Butter</p>
+        <p>Provides intense moisture, calms dry or rough patches, and prevents dehydration.</p>
+        <p>•	5% Urea</p>
+        <p>Improves elasticity, renews skin cells, and reduces roughness and dry spots.</p>
+        <h3>How to Follow Your Daily Body Care Routine with PubThera</h3>
+        <p>To maximize your results, follow these simple steps as part of your Body Care Routine:</p>
+        <p>•	Apply morning and night: Keeps your skin hydrated and smooth all day long.</p>
+        <p>•	Focus on dry areas: Such as elbows, knees, and heels for extra moisture and protection.</p>
+        <p>•	Weekly gentle exfoliation: Helps remove dead skin and improves ingredient absorption.</p>
+        <p>•	Use after showering: Apply the lotion on slightly damp skin and massage gently to boost the effect of Prickly Pear Oil and other nourishing ingredients.</p>
+        <p>•	Adopt healthy habits: Drink enough water, avoid overly hot showers, and use soft cotton towels to maintain skin hydration.</p>
+        <h3>Extra Tips to Elevate Your Body Care Routine</h3>
+        <p>•	Avoid harsh cleansers that strip natural oils.</p>
+        <p>•	Reapply lotion after washing hands or showering to prevent dryness.</p>
+        <p>•	Protect your skin from the sun with a suitable sunscreen.</p>
+        <p>•	Wear breathable cotton clothing to support the skin’s natural moisture.</p>
+        <p>•	Enjoy a gentle massage while applying lotion to stimulate circulation and improve skin elasticity.</p>
+        <p>Following a consistent body care routine with PubThera Body Lotion with Prickly Pear Oil gives your skin deep moisture, rich nourishment, and long-lasting softness and flexibility.</p>
+        <p>Explore the full PubThera collection and enjoy a luxury natural experience that blends Meraki with scientific innovation — for skin that feels healthy, radiant, and full of life.</p>
+      `,
+      ar: `
+        <p>KW روتين العناية بالجسم</p>
+        <h2>روتين العناية بالجسم | لوشن PubThera بزيت التين الشوكي</h2>
+        <p>العناية اليومية بالجسم ليست مجرد خطوة جمالية، بل استثمار لصحة البشرة وراحتها. فيعاني الجلد من الجفاف، فقدان المرونة، والخشونة بسبب التغيرات المناخية، الاستحمام بالماء الساخن، أو التعرض للعوامل البيئية الضارة.</p>
+        <p>مع روتين العناية بالجسم باستخدام لوشن PubThera بزيت التين الشوكي، تحصلي على تجربة متكاملة تمزج بين فوائد الطبيعة وقوة الابتكار العلمي بروح Meraki، لتصبح البشرة أكثر نعومة، ترطيبًا، وحيويةً من الأعماق.</p>
+        <h3>أهمية روتين العناية بالجسم للبشرة الصحية</h3>
+        <p>اتباع روتين العناية بالجسم يمنح البشرة التغذية والوقاية التي تحتاجها يوميًا:</p>
+        <p>•	تعزيز مرونة الجلد: يمنح البشرة قدرة أكبر على مقاومة الجفاف والتشققات.</p>
+        <p>•	ترطيب عميق ومستمر: للوصول إلى طبقات الجلد الداخلية ومنح البشرة ملمسًا ناعمًا.</p>
+        <p>•	إصلاح مكثف للبشرة التالفة: معالجة التشققات والخشونة وتحسين مظهر البشرة المتعبة.</p>
+        <p>•	دعم الحماية الطبيعية للبشرة: يساعد على مقاومة العوامل البيئية الضارة مثل التلوث والشمس.</p>
+        <h3>المكونات الفعّالة في لوشن PubThera وتأثيرها على الجسم</h3>
+        <p>كل مكون في لوشن PubThera تم اختياره بعناية لتعزيز روتين العناية بالجسم وتقديم نتائج ملموسة للبشرة:</p>
+        <p>•	2% زيت التين الشوكي</p>
+        <p>يحتوي على فيتامين E والأحماض الدهنية الأساسية، يرطب البشرة بعمق، يعزز مرونتها ويجعلها أكثر حيوية.</p>
+        <p>•	1.5% سيراميدات</p>
+        <p>تدعم حاجز البشرة، تمنع فقدان الرطوبة، وتحافظ على ترطيب طويل الأمد.</p>
+        <p>•	0.5% حمض الهيالورونيك</p>
+        <p>يجذب الماء إلى طبقات الجلد العميقة، يمنح ترطيبًا مضاعفًا وملمسًا ممتلئًا.</p>
+        <p>•	3% زيت اللوز الحلو</p>
+        <p>يغذي البشرة ويعيد ليونتها، ويترك ملمسًا ناعمًا ومتوازنًا.</p>
+        <p>•	2% زبدة الشيا</p>
+        <p>توفر ترطيبًا مكثفًا وتهدئة للبشرة الجافة والخشنة، وتحميها من فقدان الرطوبة.</p>
+        <p>•	5% يوريا</p>
+        <p>تحسن مرونة الجلد وتجدد خلايا البشرة، وتساعد على التخلص من الخشونة والبقع الجافة.</p>
+        <h3>خطوات تطبيق روتين العناية بالجسم اليومي مع PubThera</h3>
+        <p>لتعزيز فعالية روتين العناية بالجسم، من المهم اتباع خطوات دقيقة تضمن امتصاص المكونات الفعالة وتحقيق أقصى استفادة للبشرة:</p>
+        <p>•	التطبيق المنتظم صباحًا ومساءً: للحفاظ على ترطيب مستمر وملمس ناعم طوال اليوم.</p>
+        <p>•	التركيز على المناطق الجافة: مثل المرفقين، الركبتين والكعبين لضمان ترطيب مكثف وحماية إضافية.</p>
+        <p>•	التقشير الأسبوعي: استخدام مقشر لطيف قبل الترطيب لتعزيز امتصاص المكونات الفعالة وتحفيز تجديد الخلايا.</p>
+        <p>•	بعد الاستحمام مباشرة: ضعي كمية مناسبة من اللوشن على الجسم مع تدليك بلطف لتحفيز امتصاص زيت التين الشوكي والمكونات المغذية.</p>
+        <p>•	الاهتمام بأسلوب الحياة: شرب الماء بانتظام، تجنب الاستحمام بالماء الساخن جدًا، واستخدام فوط قطنية ناعمة للحفاظ على الترطيب الداخلي والخارجي للبشرة.</p>
+        <h3>نصائح إضافية لتعزيز نتائج روتين العناية بالجسم</h3>
+        <p>•	تجنب المنظفات القاسية أو الصابون الذي يزيل الزيوت الطبيعية.</p>
+        <p>•	استخدام اللوشن بعد كل غسل لليدين أو الاستحمام لتجنب الجفاف.</p>
+        <p>•	حماية البشرة من الشمس باستخدام واقي مناسب قبل التعرض المباشر.</p>
+        <p>•	ارتداء مـلابس قطنية تسمح للبشرة بالتنفس وتحــافظ على ترطيبهــا الطبيعي.</p>
+        <p>•	الاستمتاع بتدليك لطيف للجسم أثناء وضع اللوشن لتحفيز الدورة الدموية وتحسين مرونة الجلد.</p>
+        <p>اتباع روتين العناية بالجسم مع لوشن PubThera بزيت التين الشوكي يمنح بشرتك ترطيبًا عميقًا، تغذية مكثفة، وملمسًا ناعمًا ومرنًا يدوم طوال اليوم.</p>
+        <p>اكتشفي الآن مجموعتنا الكاملة من منتجات PubThera وتمتعي بعناية طبيعية فاخرة تمزج بين Meraki والابتكار العلمي في كل استخدام، لتشعري ببشرة صحية ومفعمة بالحيوية.</p>
+      `,
+    },
+  },
 ];
 
 export const getPostBySlug = (slug) => posts.find((p) => p.slug === slug);
