@@ -878,6 +878,91 @@ If you are looking for a moisturizer that meets your skins needs and delivers r
       `,
     },
   },
+  {
+    slug: "pubthera-body-lotion",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
+    title: {
+      en: "PubThera Body Lotion: Your Best Choice for Deep Hydration",
+      ar: "PubThera أفضل مرطب للجسم",
+    },
+    excerpt: {
+      en: "Using a body lotion isn’t just an extra step in your routine — it’s the key to maintaining healthy, elastic, and well-protected skin.",
+      ar: "مرطب للجسم مش مجرد خطوة عابرة في الروتين، بل هو المفتاح للحفاظ على بشرة صحية، مرنة، ومحمية من الجفاف اليومي.",
+    },
+    metaDescription: {
+      en: "Using a body lotion isn’t just an extra step in your routine — it’s the key to maintaining healthy, elastic, and well-protected skin.",
+      ar: "مرطب للجسم مش مجرد خطوة عابرة في الروتين، بل هو المفتاح للحفاظ على بشرة صحية، مرنة، ومحمية من الجفاف اليومي.",
+    },
+    contentHtml: {
+      en: `
+        <p>KW - Body Lotion</p>
+        <h2>PubThera Body Lotion: Your Best Choice for Deep Hydration</h2>
+        <p>Using a body lotion isn’t just an extra step in your routine — it’s the key to maintaining healthy, elastic, and well-protected skin. With daily exposure to water, soap, heat, and physical effort, choosing an effective body lotion becomes essential.</p>
+        <p>PubThera’s Prickly Pear Oil body lotion offers a deeply nourishing solution that blends nature with innovation, giving your skin long-lasting hydration and softness.</p>
+        <h3>What Makes PubThera the Best Body Lotion?</h3>
+        <p>PubThera body lotion combines powerful active ingredients designed for deep hydration and intensive skin repair, all in a lightweight, fast-absorbing formula.</p>
+        <p>With 2% Prickly Pear Oil delivering noticeable smoothness, and ceramides plus hyaluronic acid restoring moisture levels, this innovative formula helps rebuild your skin’s natural balance and improves its daily hydration response.</p>
+        <h3>Benefits of Using PubThera Body Lotion</h3>
+        <p>Before choosing any body lotion, it’s important to know what real results it provides. PubThera delivers more than just surface hydration:</p>
+        <p>•	Deep Hydration: Hyaluronic Acid and Sweet Almond Oil help the skin retain moisture for longer.</p>
+        <p>•	Intensive Repair: 1.5% Ceramides strengthen the moisture barrier and prevent recurring dryness.</p>
+        <p>•	Improved Elasticity: 2% Shea Butter boosts softness and enhances skin elasticity.</p>
+        <p>•	Long-Lasting Nourishment: Prickly Pear Oil enriches the skin with antioxidants and essential fatty acids.</p>
+        <h3>Key Ingredients Inside PubThera’s Body Lotion</h3>
+        <p>Each concentration is carefully chosen to deliver maximum results without leaving a greasy or shiny finish. The formula blends nature with science through:</p>
+        <p>•	2% Prickly Pear Oil: Reduces dryness and keeps the skin soft all day.</p>
+        <p>•	1.5% Ceramides: Strengthen and protect the skin barrier from external stressors.</p>
+        <p>•	0.5% Hyaluronic Acid: Deeply attracts moisture for plumper, more radiant skin.</p>
+        <p>•	3% Sweet Almond Oil: Provides lightweight nourishment with a velvety feel.</p>
+        <p>•	2% Shea Butter: Enhances elasticity and prevents repeated dryness.</p>
+        <p>•	5% Urea: Acts as a gentle hydrating exfoliant to smooth skin texture over time.</p>
+        <h3>Visible Results with PubThera Body Lotion</h3>
+        <p>With consistent use, PubThera body lotion delivers noticeable improvements:</p>
+        <p>•	Revitalized, more radiant skin.</p>
+        <p>•	Reduced redness and irritation.</p>
+        <p>•	Enhanced elasticity and resistance to cracks.</p>
+        <p>•	A stronger moisture barrier.</p>
+        <p>•	Better protection against daily environmental stress.</p>
+        <p>Thanks to its rich Prickly Pear Oil content and deeply hydrating, barrier-supporting ingredients, PubThera offers one of the best body lotion options for daily skin needs.</p>
+        <p>If you’re looking for a lotion that provides luxurious, effective care, discover PubThera’s Prickly Pear–infused products and enjoy balanced, healthy-looking skin every day.</p>
+      `,
+      ar: `
+        <p>KW مرطب للجسم</p>
+        <h2>PubThera أفضل مرطب للجسم</h2>
+        <p>مرطب للجسم مش مجرد خطوة عابرة في الروتين، بل هو المفتاح للحفاظ على بشرة صحية، مرنة، ومحمية من الجفاف اليومي. ومع زيادة التعرض للماء، الصابون، الحرارة، والمجهود اليومي؛ يصبح اختيار مرطب فعال ضرورة يومية.</p>
+        <p>لوشن PubThera بزيت التين الشوكي يقدم حلاً عميقاً يجمع بين الطبيعة والابتكار، ليمنح بشرتك ترطيباً يدوم طويلًا.</p>
+        <h3>ما الذي يجعل PubThera أفضل مرطب للجسم؟</h3>
+        <p>يجمع لوشن PubThera بين مكوّنات فعّالة مصممة خصيصاً لترطيب عميق وإصلاح مكثف للبشرة، بتركيبة خفيفة وسريعة الامتصاص.</p>
+        <p>زيت التين الشوكي بتركيز 2% يمنح البشرة نعومة ملحوظة، بينما تدعم السيراميدات وحمض الهيالورونيك حاجز الترطيب وتقلل فقدان الماء. هذه التركيبة المبتكرة تعيد لبشرتك توازنها الطبيعي واستجابتها للترطيب اليومي.</p>
+        <h3>فوائد استخدام مرطب للجسم من PubThera</h3>
+        <p>قبل اختيار أي مرطب للجسم، من المهم معرفة ما يقدمه من نتائج فعلية، فتركيبة PubThera تمنح البشرة أكثر من مجرد طبقة ترطيب:</p>
+        <p>•	ترطيب عميق: مزيج الهيالورونيك وزيت اللوز يعزز احتفاظ البشرة برطوبتها.</p>
+        <p>•	إصلاح مكثف: السيراميدات 1.5% تساعد على تقوية الحاجز الجلدي ومنع الجفاف المتكرر.</p>
+        <p>•	مرونة محسنة: زبدة الشيا 2% تدعم النعومة وتزيد من ليونة الجلد.</p>
+        <p>•	تغذية تدوم طويلاً: زيت التين الشوكي يغمر البشرة بمضادات الأكسدة والدهون الطبيعية.</p>
+        <h3>مكوّنات فعّالة في أقوى مرطب للجسم من PubThera</h3>
+        <p>تعمل المكوّنات بنسبة مدروسة لضمان أعلى مستوى من النتائج، دون قوام دهني أو طبقة لامعة مزعجة، فتقدم PubThera تركيبة تجمع بين الطبيعة والابتكار:</p>
+        <p>•	2% زيت التين الشوكي: يقلل الجفاف بفضل الأحماض الدهنية ويمنح البشرة ملمساً ناعماً طوال اليوم.</p>
+        <p>•	1.5% سيراميدات: تقوي الحاجز الجلدي وتحمي البشرة من العوامل الخارجية.</p>
+        <p>•	0.5% حمض الهيالورونيك: يجذب الماء بعمق لزيادة امتلاء البشرة وحيويتها.</p>
+        <p>•	3% زيت اللوز الحلو: يمنح تغذية خفيفة وملمساً مخملياً.</p>
+        <p>•	2% زبدة الشيا: تعزز المرونة وتقلل آثار الجفاف المتكرر.</p>
+        <p>•	5% يوريا: تعمل كمكوّن مرطب ومقشر لطيف يحسّن ملمس الجلد بمرور الوقت.</p>
+        <h3>نتائج استخدام مرطب للجسم من PubThera</h3>
+        <p>يوفّر اللّوشن نتائج ملموسة وملحوظة مع الانتظام:</p>
+        <p>•	تحسين مظهر البشرة وحيويتها.</p>
+        <p>•	تهدئة الاحمرار والتهيجات الجلدية.</p>
+        <p>•	تعزيز مرونة الجلد ومقاومة التشققات.</p>
+        <p>•	بناء حاجز جلدي أقوى وأكثر مقاومة للجفاف.</p>
+        <p>•	دعم الحماية الطبيعية للبشرة ضد العوامل البيئية الضارة.</p>
+        <p>بفضل تركيبته الغنية بزيت التين الشوكي والمكوّنات الداعمة لترطيب عميق وإصلاح فوري، يقدم PubThera أفضل مرطب للجسم يناسب الاحتياجات اليومية للبشرة.</p>
+        <p>إذا كنتِ تبحثين عن لوشن يمنح بشرتك عناية فاخرة وملموسة، ندعوكِ لاكتشاف منتجات PubThera المميزة التي تتوي على زيت التين الشوكي وتمنح بشرتك توازناً صحياً يدوم.</p>
+      `,
+    },
+  },
 ];
 
 export const getPostBySlug = (slug) => posts.find((p) => p.slug === slug);
