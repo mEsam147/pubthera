@@ -793,6 +793,91 @@ If you are looking for a moisturizer that meets your skins needs and delivers r
       `,
     },
   },
+  {
+    slug: "oily-skin-routine",
+    image: "/cleanser.svg",
+    categoryKey: "spotlight",
+    date: { en: "December 2025", ar: "ديسمبر 2025" },
+    readTime: { en: "7 min read", ar: "7 دقائق قراءة" },
+    title: {
+      en: "Oily Skin Routine | PubThera Moisturizer with Prickly Pear Oil",
+      ar: "روتين البشرة الدهنية | مرطب PubThera بزيت التين الشوكي",
+    },
+    excerpt: {
+      ar: "البشرة الدهنية تحتاج إلى روتين متوازن يحافظ على ترطيبها ويحد من لمعانها الزائد ويقلل ظهور الشوائب.",
+      en: "Oily skin needs a balanced routine that maintains hydration, controls excess shine, and reduces blemishes.",
+    },
+    metaDescription: {
+      ar: "البشرة الدهنية تحتاج إلى روتين متوازن يحافظ على ترطيبها ويحد من لمعانها الزائد ويقلل ظهور الشوائب.",
+      en: "Oily skin needs a balanced routine that maintains hydration, controls excess shine, and reduces blemishes.",
+    },
+    contentHtml: {
+      ar: `
+        <p>KW روتين البشرة الدهنية</p>
+        <h2>روتين البشرة الدهنية | مرطب PubThera بزيت التين الشوكي</h2>
+        <p>البشرة الدهنية تحتاج إلى روتين متوازن يحافظ على ترطيبها ويحد من لمعانها الزائد ويقلل ظهور الشوائب.</p>
+        <p>روتين البشرة الدهنية مع مرطب PubThera بزيت التين الشوكي يجمع بين الطبيعة والعلم بروح Meraki ليمنح البشرة ترطيبًا عميقًا، ملمسًا غير لامع، وعناية شاملة تحافظ على توازن البشرة طوال اليوم.</p>
+        <h3>أهمية روتين البشرة الدهنية</h3>
+        <p>البشرة الدهنية غالبًا ما تعاني من إفراز زائد للزيوت وتوسّع المسام، مما يجعلها أكثر عرضة للبثور والشوائب. لذلك، يكمن أهمية روتين البشرة الدهنية في:</p>
+        <p>•	التحكم في إفراز الزيوت دون تجريد البشرة من ترطيبها الطبيعي.</p>
+        <p>•	الحد من الشوائب والبثور ومنح البشرة مظهرًا نقيًا وصحيًا.</p>
+        <p>•	الحفاظ على لمسة نهائية غير لامعة.</p>
+        <p>مرطب PubThera يحتوي على زيت التين الشوكي، نياسيناميد، حمض الهيالورونيك، وزيت شجرة الشاي، ليشكل مزيجًا مثاليًا يدعم صحة البشرة الدهنية بشكل متكامل.</p>
+        <h3>خطوات روتين البشرة الدهنية اليومي مع PubThera</h3>
+        <p>تطبيق روتين البشرة الدهنية بشكل صحيح يضمن نتائج فعّالة وواضحة مع مرور الوقت:</p>
+        <p>•	التنظيف ـــ استخدمي غسولًا لطيفًا للتحكم في الإفرازات الدهنية وإزالة الشوائب دون تجفيف البشرة.</p>
+        <p>•	الترطيب ـــ وزّعي مرطب PubThera على البشرة النظيفة والرطبة قليلًا لامتصاص أفضل للزيت والمكونات الفعّالة.</p>
+        <p>•	الحماية الصباحية ـــ احرصي على استخدام واقي الشمس خفيف الوزن يحمي البشرة دون زيادة لمعانها.</p>
+        <p>•	الروتين الليلي ـــ ضعي كمية مناسبة من المرطب ودلكي بلطف على الوجه والرقبة لتعزيز التوازن الطبيعي للبشرة.</p>
+        <h3>كيف يعزز مرطب PubThera فعالية روتين البشرة الدهنية؟</h3>
+        <p>لكي يحقق روتين البشرة الدهنية نتائج واضحة، تعتمد فعالية المرطب على مزجه المثالي من المكونات الفعّالة التي تعتني بكل جانب من احتياجات البشرة:</p>
+        <p>•	3% زيت التين الشوكي: يرطب البشرة دون إثقالها ويوازن إفراز الزيوت بفضل فيتامين E والأحماض الدهنية.</p>
+        <p>•	4% نياسيناميد: يقلل من حجم المسام ويحسن إشراقة البشرة الطبيعية.</p>
+        <p>•	1% حمض الهيالورونيك: يرطب الطبقات العميقة دون انسداد المسام.</p>
+        <p>•	1% زيت شجرة الشاي: مضاد للبكتيريا ويساعد في منع ظهور البثور والشوائب.</p>
+        <p>•	2% أحماض ألفا هيدروكسي: تقشير لطيف لتحسين ملمس البشرة وتحفيز تجديد الخلايا.</p>
+        <h3>نصائح للحفاظ على نتائج روتين البشرة الدهنية</h3>
+        <p>•	استخدام منتجات خفيفة الوزن لا تسد المسام.</p>
+        <p>•	التقشير مرة أو مرتين أسبوعيًا لإزالة الخلايا الميتة.</p>
+        <p>•	الحفاظ على الترطيب الداخلي بشرب الماء والسوائل بانتظام.</p>
+        <p>•	دمج الروتين مع نظام غذائي متـوازن لتقليل إفـراز الدهـون الزائد.</p>
+        <p>اتباع روتين البشرة الدهنية مع مرطب PubThera بزيت التين الشوكي يمنح بشرتك ترطيبًا متوازنًا، تحكمًا في اللمعان، وعناية فعّالة بالشوائب.</p>
+        <p>اكتشفي منتجات PubThera الآن واستمتعي ببشرة صحية، مشرقة، ومتوازنة مع تجربة Meraki التي تمزج بين الطبيعة والابتكار في كل استخدام.</p>
+      `,
+      en: `
+        <p>KW - Oily Skin Routine</p>
+        <h2>Oily Skin Routine | PubThera Moisturizer with Prickly Pear Oil</h2>
+        <p>Oily skin needs a balanced routine that maintains hydration, controls excess shine, and reduces blemishes.</p>
+        <p>The oily skin routine with PubThera Moisturizer and Prickly Pear Oil combines nature and science with the spirit of Meraki to provide deep hydration, a non-greasy finish, and comprehensive care that keeps skin balanced all day.</p>
+        <h3>Why an Oily Skin Routine Matters?</h3>
+        <p>Oily skin often produces excess sebum and has enlarged pores, making it more prone to breakouts and impurities. A proper oily skin routine focuses on:</p>
+        <p>•	Controlling oil production without stripping natural moisture.</p>
+        <p>•	Reducing blemishes and promoting a clean, healthy appearance.</p>
+        <p>•	Maintaining a non-shiny, matte finish.</p>
+        <p>PubThera Moisturizer contains Prickly Pear Oil, Niacinamide, Hyaluronic Acid, and Tea Tree Oil—a perfect blend to fully support oily skin health.</p>
+        <h3>Daily Oily Skin Routine with PubThera</h3>
+        <p>Following the oily skin routine correctly ensures effective, visible results over time:</p>
+        <p>•	Cleansing — Use a gentle cleanser to control oil and remove impurities without drying the skin.</p>
+        <p>•	Moisturizing — Apply PubThera Moisturizer to slightly damp skin for better absorption of the oil and active ingredients.</p>
+        <p>•	Morning Protection — Use a lightweight sunscreen to protect the skin without adding shine.</p>
+        <p>•	Night Routine — Apply an appropriate amount of moisturizer and gently massage onto face and neck to restore natural balance.</p>
+        <h3>How PubThera Moisturizer Enhances Your Oily Skin Routine?</h3>
+        <p>For the oily skin routine to be effective, the moisturizer’s blend of active ingredients targets all aspects of oily skin needs:</p>
+        <p>•	3% Prickly Pear Oil: Hydrates without heaviness and balances oil production with Vitamin E and fatty acids.</p>
+        <p>•	4% Niacinamide: Minimizes pore appearance and improves natural radiance.</p>
+        <p>•	1% Hyaluronic Acid: Deeply hydrates without clogging pores.</p>
+        <p>•	1% Tea Tree Oil: Natural antibacterial that helps prevent breakouts and impurities.</p>
+        <p>•	2% Alpha Hydroxy Acids (AHA): Gentle exfoliation to improve skin texture and promote cell renewal.</p>
+        <h3>Tips to Maintain Your Oily Skin Routine Results</h3>
+        <p>•	Use lightweight, non-comedogenic products.</p>
+        <p>•	Exfoliate once or twice a week to remove dead skin cells.</p>
+        <p>•	Stay hydrated by drinking water regularly.</p>
+        <p>•	Combine your routine with a balanced diet to help reduce excess oil production.</p>
+        <p>Following the oily skin routine with PubThera Moisturizer and Prickly Pear Oil delivers balanced hydration, shine control, and effective care for blemishes.</p>
+        <p>Explore PubThera products today and enjoy healthy, radiant, and balanced skin with the Meraki experience that blends nature and innovation in every use.</p>
+      `,
+    },
+  },
 ];
 
 export const getPostBySlug = (slug) => posts.find((p) => p.slug === slug);
