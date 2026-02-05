@@ -101,10 +101,15 @@
 .overlayBtn {
   background: #1a1a1a;
   color: white;
-  padding: 12px 25px;
+  padding: 12px 20px;
   border-radius: 15px;
+  white-space: nowrap;
   text-decoration: none;
   font-weight: 700;
+  display: flex ;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .sideText {
@@ -279,7 +284,7 @@
 .overlayBtn {
   background: #E03C31;
   color: white;
-  padding: 20px 40px;
+  padding: 14px 40px;
   border-radius: 50px;
   text-decoration: none;
   font-weight: 800;

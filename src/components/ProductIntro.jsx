@@ -49,7 +49,7 @@ export default function ProductIntro({
             width: '95%',
             maxWidth: '1400px',
             height: '90vh',
-            duration: 1,
+            duration: 0.3,
             ease: 'elastic',
           },
           0
@@ -60,7 +60,7 @@ export default function ProductIntro({
           {
             scale: 1.1,
             filter: 'brightness(0.7)',
-            duration: 1,
+            duration: 0.3,
           },
           0
         )
@@ -71,10 +71,10 @@ export default function ProductIntro({
           {
             y: 0,
             opacity: 1,
-            duration: 0.8,
+            duration: 0,
             ease: 'power3.out',
           },
-          0.3
+          0.1
         )
 
         // 3. Side text fades out as we focus on the card
@@ -83,7 +83,7 @@ export default function ProductIntro({
           {
             opacity: 1,
             // x: isReversed ? 100 : 100,
-            duration: 0.5,
+            duration: 0.2,
           },
           0
         )
@@ -130,9 +130,9 @@ export default function ProductIntro({
                     <span className={styles.overlayPrice}>{price}</span>
                   </div>
                   <Link href="/products" className={styles.overlayBtn}>
-                    {buttonText}{' '}
+                    {buttonText}
                     <span>
-                      <ArrowRight />
+                      <ArrowRight size={15} />
                     </span>
                   </Link>
                 </div>
