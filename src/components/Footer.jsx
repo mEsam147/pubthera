@@ -187,7 +187,7 @@ export default function Footer() {
     () => {
       gsap.from(`.${styles.footerSection}`, {
         y: 50,
-        opacity: 0,
+        opacity: 1,
         duration: 1,
         stagger: 0.2,
         ease: 'power3.out',

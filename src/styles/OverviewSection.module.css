@@ -33,7 +33,7 @@
 .companyStats {
   display: flex;
   flex-direction: column;
-  gap: 30vh;
+  gap: 10vh;
   /* Space between triggers for better scroll feel */
   padding-bottom: 5vh;
 }
@@ -104,6 +104,6 @@
   }
 
   .companyStats {
-    gap: 50vh;
+    gap: 10vh;
   }
 }
