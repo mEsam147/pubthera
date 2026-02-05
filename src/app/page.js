@@ -1,16 +1,24 @@
-"use client";
+'use client'
 
-import Image from "next/image";
-import styles from "./page.module.css";
-import { useLanguage } from "./contexts/LanguageContext";
+import Image from 'next/image'
+import styles from './page.module.css'
+import { useLanguage } from './contexts/LanguageContext'
+import Hero from '@/components/HeroSection'
+import HeroSection from '@/components/HeroSection'
+import AboutSection from '@/components/AboutSection'
+import CoreValues from '@/components/CoreValues'
+import KeyIngredients from '@/components/KeyIngredients'
+import ProductCategories from '@/components/ProductCategories'
+import ProductIntro from '@/components/ProductIntro'
 
 export default function Home() {
-  const { language, content } = useLanguage();
+  const { language, content } = useLanguage()
 
   return (
     <>
       {/* Hero Section */}
-      <section className={styles.hero}>
+
+      {/* <section className={styles.hero}>
         <div className="container">
           <div className={styles.heroGrid}>
             <div className={styles.heroContent}>
@@ -42,10 +50,15 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <HeroSection />
+
+      <AboutSection />
 
       {/* Company Overview Section */}
-      <section className={styles.about}>
+
+      {/* <section className={styles.about}>
         <div className="container">
           <div className={styles.aboutContent}>
             <h2>{content[language].home.labels.aboutPubThera}</h2>
@@ -65,10 +78,10 @@ export default function Home() {
             </a>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Core Values Section */}
-      <section className={styles.coreValues}>
+      {/* <section className={styles.coreValues}>
         <div className="container">
           <h2>{content[language].home.labels.ourCoreValues}</h2>
           <div className={styles.valuesGrid}>
@@ -79,10 +92,12 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <CoreValues />
 
       {/* Key Ingredients Section */}
-      <section className={styles.keyIngredients}>
+      {/* <section className={styles.keyIngredients}>
         <div className="container">
           <h2>{content[language].home.labels.keyIngredients}</h2>
           <div className={styles.ingredientsGrid}>
@@ -111,10 +126,12 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <KeyIngredients />
 
       {/* Product Categories */}
-      <section className={styles.categories}>
+      {/* <section className={styles.categories}>
         <div className="container">
           <h2>{content[language].home.labels.ourProductCategories}</h2>
           <div className={styles.categoryGrid}>
@@ -146,10 +163,13 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <ProductCategories />
 
       {/* Product Introduction Section */}
-      <section className={styles.productIntro}>
+
+      {/* <section className={styles.productIntro}>
         <div className="container">
           <div className={styles.introGrid}>
             <div className={styles.introImage}>
@@ -182,10 +202,10 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Third Product Introduction */}
-      <section className={styles.productIntro}>
+      {/* <section className={styles.productIntro}>
         <div className="container">
           <div className={styles.introGrid}>
             <div className={styles.introImage}>
@@ -218,7 +238,26 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <ProductIntro
+        image="/tein.jpg"
+        title={content[language].home.intro.title}
+        description={content[language].home.intro.description}
+        benefits={content[language].home.products.cleanser.benefits}
+        price={content[language].home.products.cleanser.priceHighlight}
+        buttonText={content[language].home.buttons.learnMore}
+      />
+
+      <ProductIntro
+        image="/دهنيه/Oily 2.jpg" // Note: If this breaks on production, rename folder to 'oily'
+        isReversed={true}
+        title={content[language].home.products.moisturizer.title}
+        description={content[language].home.products.moisturizer.description}
+        benefits={content[language].home.products.moisturizer.benefits}
+        price={content[language].home.products.moisturizer.priceHighlight}
+        buttonText={content[language].home.buttons.learnMore}
+      />
     </>
-  );
+  )
 }

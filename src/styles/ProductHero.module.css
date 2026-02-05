@@ -1,0 +1,114 @@
+.hero {
+  position: relative;
+  /* height: 20vh; */
+  /* يفضل أن يكون كامل الشاشة للـ Cinematic */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--primary-color);
+
+  transition: background-color 0.8s ease;
+  /* لون أساسي غامق */
+}
+
+.parallaxBg {
+  position: absolute;
+  top: -20%;
+  /* مساحة إضافية للحركة */
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background: radial-gradient(circle at center, var(--primary-color) 0%, var(--primary-color) 100%); */
+  background: var(--primary-color);
+  /* يمكنك إضافة صورة هنا */
+  background-size: cover;
+  z-index: 1;
+  opacity: 0.6;
+  transition: background-color 0.8s ease;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.heroContent h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  color: #fff;
+  margin-top: 1.5rem;
+  letter-spacing: -2px;
+  /* Glow Effect */
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.premiumBadge {
+  display: inline-block;
+  background: #000;
+  backdrop-filter: blur(12px);
+  padding: 0.5rem 1.5rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  box-shadow: 0 0 20px rgba(224, 60, 49, 0.1);
+}
+.hero {
+  position: relative;
+  height: 50vh;
+  /* يفضل أن يكون 100vh ليعمل الـ Pin بشكل ممتاز */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--primary-color);
+  /* سواد عميق لإبراز التوهج */
+}
+
+.parallaxBg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(224, 60, 49, 0.2) 0%, transparent 70%);
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  will-change: transform, scale;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+.heroContent h1 {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 900;
+  color: #fff;
+  margin-top: 1.5rem;
+  line-height: 0.9;
+  letter-spacing: -3px;
+  /* تحسين حدة النص */
+  -webkit-font-smoothing: antialiased;
+}
+
+.premiumBadge {
+  display: inline-block;
+  background: rgba(42, 34, 34, 0.03);
+  backdrop-filter: blur(15px);
+  padding: 0.7rem 2rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 0.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}

@@ -2,7 +2,7 @@
   min-height: 100vh;
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
   font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  
+
   /* CSS Variables */
   --primary-color: #E03C31;
   --secondary-color: #C8C9C7;
@@ -368,6 +368,7 @@
 }
 
 /* FAQ Section */
+
 .faq {
   padding: 6rem 0;
   background: var(--white);
@@ -445,39 +446,39 @@
   .heroContent h1 {
     font-size: 2.5rem;
   }
-  
+
   .heroContent p {
     font-size: 1.1rem;
   }
-  
+
   .methodsGrid {
     grid-template-columns: 1fr;
     gap: 2rem;
     max-width: 450px;
   }
-  
+
   .method {
     padding: 2.5rem 2rem;
     max-width: 100%;
   }
-  
+
   .formGrid {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
-  
+
   .formRow {
     grid-template-columns: 1fr;
   }
-  
+
   .faqGrid {
     grid-template-columns: 1fr;
   }
-  
+
   .form {
     padding: 2rem;
   }
-  
+
   .faq h2 {
     font-size: 2.5rem;
   }
@@ -487,17 +488,17 @@
   .hero {
     padding: 4rem 0;
   }
-  
+
   .heroContent h1 {
     font-size: 2rem;
   }
-  
+
   .contactMethods,
   .contactForm,
   .faq {
     padding: 4rem 0;
   }
-  
+
   .methodIcon {
     font-size: 3rem;
   }
@@ -953,24 +954,24 @@
   .navMenu {
     display: none;
   }
-  
+
   .heroContent h1 {
     font-size: 2.5rem;
   }
-  
+
   .methodsGrid {
     grid-template-columns: 1fr;
   }
-  
+
   .formGrid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  
+
   .formRow {
     grid-template-columns: 1fr;
   }
-  
+
   .faqGrid {
     grid-template-columns: 1fr;
   }
@@ -980,15 +981,15 @@
   .logo h1 {
     font-size: 1.5rem;
   }
-  
+
   .heroContent h1 {
     font-size: 2rem;
   }
-  
+
   .method {
     padding: 2rem;
   }
-  
+
   .contactInfo {
     padding: 2.5rem 2rem;
     min-height: auto;

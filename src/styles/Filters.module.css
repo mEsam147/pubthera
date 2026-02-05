@@ -1,0 +1,113 @@
+.filters {
+  margin-bottom: 2.5rem;
+}
+
+.filterTabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filterTab {
+  border: 2px solid var(--primary-color);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--primary-color);
+  padding: 0.6rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filterTab:hover {
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+.active {
+  background: var(--primary-color);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .filterTabs {
+    gap: 0.75rem;
+  }
+
+  .filterTab {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+
+.filters {
+  margin-bottom: 3.5rem;
+}
+
+.filterTabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.filterTab {
+  position: relative;
+  border: 1px solid rgba(224, 60, 49, 0.2);
+  /* حدود ناعمة */
+  border-radius: 50px;
+  /* شكل كبسولة أنيق */
+  background: rgba(255, 255, 255, 0.5);
+  color: #555;
+  padding: 0.7rem 1.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.filterTab:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: rgba(224, 60, 49, 0.05);
+}
+
+.active {
+  background: var(--primary-color) !important;
+  color: #fff !important;
+  border-color: var(--primary-color);
+  box-shadow: 0 10px 20px rgba(224, 60, 49, 0.2);
+}
+
+/* النقطة الصغيرة تحت الفلتر النشط */
+.activeDot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  margin-top: 4px;
+  position: absolute;
+  bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .filterTabs {
+    gap: 0.6rem;
+  }
+
+  .filterTab {
+    font-size: 0.85rem;
+    padding: 0.6rem 1.2rem;
+  }
+}

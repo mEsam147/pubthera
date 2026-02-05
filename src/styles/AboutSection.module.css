@@ -1,0 +1,206 @@
+/* --- Core Container --- */
+.stickyWrapper {
+  width: 100%;
+  background-color: #f9f9f9;
+  position: relative;
+  overflow-x: hidden;
+  max-width: 1600px;
+  padding: 50px;
+  margin: 0 auto;
+  transition: background-color 0.8s ease;
+  direction: ltr;
+}
+
+/* Disable the "stacked" look in Arabic since there is no animation to separate them */
+.stickyWrapper.rtl {
+  height: auto !important;
+  /* Allow page to scroll naturally */
+}
+
+.stickyWrapper.rtl .sectionContainer {
+  height: auto;
+}
+
+.stickyWrapper.rtl .layoutCanvas {
+  flex-direction: column;
+  /* Stack cards vertically */
+  height: auto;
+  gap: 30px;
+  max-width: 600px;
+}
+
+.stickyWrapper.rtl .stackCard {
+  position: relative !important;
+  /* Override absolute positioning */
+  transform: none !important;
+  /* Ensure no GSAP residue */
+  margin-bottom: 20px;
+}
+/* Desktop Only behavior for GSAP Pinning */
+@media (min-width: 1101px) {
+  .stickyWrapper {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+.sectionContainer {
+  width: 100%;
+  height: 100%;
+  /* display: flex; */
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+/* --- Layout Canvas (The Card Holder) --- */
+.layoutCanvas {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 2000px;
+
+}
+
+/* --- The Cards --- */
+.stackCard {
+  position: absolute;
+  width: 100%;
+  min-height: 500px;
+  padding: 50px;
+  border-radius: 45px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  left: 0;
+  right: 0;
+  margin: auto;
+  /* Centers the stack perfectly */
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+/* --- Content Styling --- */
+.mainTitle {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  letter-spacing: -1px;
+}
+
+.subTitle {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.textDesc {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.cardIcon {
+  font-size: 3.5rem;
+  margin-bottom: 25px;
+}
+
+/* --- Premium Button --- */
+.actionBtn {
+  margin-top: 35px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 35px;
+  background: #1a1a1a;
+  color: white;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 700;
+  width: fit-content;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.actionBtn:hover {
+  background: #E03C31;
+  transform: translateY(-3px);
+}
+
+/* --- Dynamic Background Blobs --- */
+.blob1,
+.blob2 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.blob1 {
+  top: -10%;
+  right: -10%;
+  background: radial-gradient(#E03C31, transparent);
+}
+
+.blob2 {
+  bottom: -10%;
+  left: -10%;
+  background: radial-gradient(#1a1a1a, transparent);
+}
+
+/* --- RTL Support --- */
+.rtl {
+  direction: rtl;
+}
+
+/* --- Mobile Responsiveness (Disables Animation/Stacking) --- */
+@media (max-width: 1100px) {
+  .stickyWrapper {
+    height: auto !important;
+    overflow: visible;
+  }
+
+  .sectionContainer {
+    height: auto;
+    padding: 80px 20px;
+  }
+
+  .layoutCanvas {
+    flex-direction: column;
+    height: auto;
+    max-width: 600px;
+    /* Allow wider cards on mobile if screen allows */
+    gap: 30px;
+  }
+
+  .stackCard {
+    position: relative !important;
+    /* Forces normal document flow */
+    width: 100%;
+    min-height: auto;
+    left: auto !important;
+    right: auto !important;
+    margin: 0;
+    transform: none !important;
+    /* Removes GSAP movement */
+    padding: 40px 30px;
+  }
+
+  .mainTitle {
+    font-size: 2rem;
+  }
+
+  .subTitle {
+    font-size: 1.8rem;
+  }
+}

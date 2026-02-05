@@ -1,0 +1,113 @@
+.products {
+  padding: 120px 0;
+  background-color: #f8f8fa;
+  /* Light sophisticated gray */
+  overflow: hidden;
+}
+
+.title {
+  text-align: center;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  color: #121212;
+  margin-bottom: 5rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  perspective: 2000px;
+  /* High perspective for natural 3D */
+}
+
+.productCard {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  /* Elegant vertical ratio */
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f1f1f1;
+  /* The "Gallery Stage" */
+}
+
+.productImage {
+  object-fit: cover;
+  transform: scale(1.1);
+  /* Necessary to hide edges during parallax */
+  will-change: transform;
+}
+
+.cardContent {
+  padding: 2rem 1rem 1rem;
+}
+
+.productCard h3 {
+  font-size: 1.5rem;
+  color: #1a1a1a;
+  margin-bottom: 0.8rem;
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+.productCard p {
+  color: #666666;
+  line-height: 1.7;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.accentLine {
+  width: 30px;
+  height: 3px;
+  background: #E03C31;
+  margin: 1.5rem auto 0;
+  border-radius: 10px;
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+/* Hover State */
+.productCard:hover {
+  transform: translateY(-15px) rotateX(4deg);
+  box-shadow: 0 30px 60px rgba(224, 60, 49, 0.1);
+  background: #ffffff;
+  border-color: rgba(224, 60, 49, 0.1);
+}
+
+.productCard:hover h3 {
+  color: #E03C31;
+}
+
+.productCard:hover .accentLine {
+  transform: scaleX(1);
+}
+
+@media (max-width: 768px) {
+  .products {
+    padding: 80px 0;
+  }
+
+  .productsGrid {
+    gap: 2rem;
+  }
+
+  .productCard {
+    padding: 1rem;
+  }
+}

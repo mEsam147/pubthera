@@ -1,211 +1,75 @@
-"use client";
+'use client'
 
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import "./components/animations.css";
-import Script from "next/script";
-import Link from "next/link";
-import Image from "next/image";
-import styles from "./page.module.css";
-import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
-import { CartProvider } from "./contexts/CartContext";
-import { useState, useEffect, useRef } from "react";
-import { useCart } from "./contexts/CartContext";
-import { Facebook, Instagram, MessageCircle } from "lucide-react";
-import { FaTiktok, FaThreads, FaWhatsapp } from "react-icons/fa6";
-import { siteMetadata, generateOrganizationSchema, generateWebsiteSchema, generateLocalBusinessSchema } from "./lib/metadata";
-import { usePathname } from "next/navigation";
-import { posts } from "./blogs/postsData";
+import { Geist, Geist_Mono } from 'next/font/google'
+import './globals.css'
+import './components/animations.css'
+import Script from 'next/script'
+import Link from 'next/link'
+import Image from 'next/image'
+import styles from './page.module.css'
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
+import { CartProvider } from './contexts/CartContext'
+import { useState, useEffect, useRef } from 'react'
+import { useCart } from './contexts/CartContext'
+import { Facebook, Instagram, MessageCircle } from 'lucide-react'
+import { FaTiktok, FaThreads, FaWhatsapp } from 'react-icons/fa6'
+import {
+  siteMetadata,
+  generateOrganizationSchema,
+  generateWebsiteSchema,
+  generateLocalBusinessSchema,
+} from './lib/metadata'
+import { usePathname } from 'next/navigation'
+import { posts } from './blogs/postsData'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import SmoothScroll from '@/components/SmoothScroll'
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+})
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
+})
 
 function LayoutContent({ children }) {
-  const { language, content, toggleLanguage } = useLanguage();
-  const { getCartItemsCount } = useCart();
-  const [activeDropdown, setActiveDropdown] = useState(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openFooterSection, setOpenFooterSection] = useState(null);
+  const { language, content, toggleLanguage } = useLanguage()
+  const { getCartItemsCount } = useCart()
+  const [activeDropdown, setActiveDropdown] = useState(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [openFooterSection, setOpenFooterSection] = useState(null)
 
   const toggleDropdown = (dropdownName) => {
-    setActiveDropdown(activeDropdown === dropdownName ? null : dropdownName);
-  };
+    setActiveDropdown(activeDropdown === dropdownName ? null : dropdownName)
+  }
 
   const toggleFooterSection = (sectionName) => {
-    setOpenFooterSection(openFooterSection === sectionName ? null : sectionName);
-  };
+    setOpenFooterSection(openFooterSection === sectionName ? null : sectionName)
+  }
 
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (!event.target.closest(`.${styles.navItem}`)) {
-        setActiveDropdown(null);
+        setActiveDropdown(null)
       }
-    };
+    }
 
-    document.addEventListener("click", handleClickOutside);
-    return () => document.removeEventListener("click", handleClickOutside);
-  }, []);
+    document.addEventListener('click', handleClickOutside)
+    return () => document.removeEventListener('click', handleClickOutside)
+  }, [])
 
   return (
     <div className={styles.page}>
       {/* Promotional Banner */}
-      <div className={styles.promoBanner}>
-        <div className="container">
-          <div className={styles.promoContent}>
-            <span className={styles.promoText}>
-              {language === "ar" 
-                ? " توصيل مجاني لجميع الطلبات فوق 800 جنيه" 
-                : "Free delivery for all orders over 800 EGP"}
-            </span>
-            <div>
-              <Link href="/products" className={styles.promoLink}>
-                {language === "ar" ? "تسوق الآن" : "Shop Now"}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Header */}
-      <header className={styles.header}>
-        <div className="container">
-          <nav className={styles.nav}>
-            <div className={styles.logo}>
-              <div className={styles.brandName}>
-                <span style={{ color: "#000000" }}>
-                  Pub
-                </span>
-                <span style={{ color: "#E03C31" }}>
-                  Thera
-                </span>
-              </div>
-              <div className={styles.slogan}>
-                <span style={{ color: "#E03C31" }}>
-                  {content[language].footer.companyInfo.tagline.part1}{" "}
-                </span>
-                <span style={{ color: "#000000" }}>
-                  {" "}
-                  {content[language].footer.companyInfo.tagline.part2}
-                </span>
-              </div>
-            </div>
-            {/* Desktop Navigation */}
-            <div className={styles.navMenu}>
-              {[
-                { href: "/", text: content[language].nav.home },
-                { href: "/about", text: content[language].nav.about },
-                { href: "/products", text: content[language].nav.products },
-                { href: "/contact", text: content[language].nav.contact },
-                { href: "/blogs", text: content[language].nav.blogs }
-              ].map((item, index) => (
-                <div key={item.href}>
-                  {item.href === "/" || item.href === "/products" ? (
-                    <Link href={item.href}>{item.text}</Link>
-                  ) : (
-                    <a href={item.href}>{item.text}</a>
-                  )}
-                </div>
-              ))}
-            </div>
 
-            {/* Right Side Actions */}
-            <div className={styles.headerActions}>
-              <div>
-                <Link href="/cart" className={styles.cartLink}>
-                  <span>
-                    🛒
-                  </span>
-                  {" "}
-                  <span className={styles.cartCount}>
-                    {getCartItemsCount()}
-                  </span>
-                </Link>
-              </div>
-              <div className={styles.languageSwitcher}>
-                <span className={styles.activeLanguage}>
-                  {language === "en" ? "EN" : "AR"}
-                </span>
-                <span className={styles.separator}>|</span>
-                <button
-                  onClick={toggleLanguage}
-                  className={styles.inactiveLanguage}
-                >
-                  {language === "en" ? "AR" : "EN"}
-                </button>
-              </div>
-            </div>
 
-            {/* Mobile Actions */}
-            <div className={styles.mobileActions}>
-              <div>
-                <Link href="/cart" className={styles.mobileCartIcon}>
-                  <span>
-                    🛒
-                  </span>
-                  {" "}
-                  <span className={styles.cartCount}>
-                    {getCartItemsCount()}
-                  </span>
-                </Link>
-              </div>
-              <button
-                className={styles.mobileMenuBtn}
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              >
-                <span></span>
-                <span></span>
-                <span></span>
-              </button>
-            </div>
-            {/* Mobile Menu */}
-            <div
-              className={`${styles.mobileMenu} ${
-                mobileMenuOpen ? styles.mobileMenuOpen : ""
-              }`}
-            >
-              {[
-                { href: "/", text: content[language].nav.home },
-                { href: "/about", text: content[language].nav.about },
-                { href: "/products", text: content[language].nav.products },
-                { href: "/contact", text: content[language].nav.contact },
-                { href: "/blogs", text: content[language].nav.blogs }
-              ].map((item, index) => (
-                <div key={item.href}>
-                  {item.href === "/" || item.href === "/products" ? (
-                    <Link href={item.href} onClick={() => setMobileMenuOpen(false)}>
-                      {item.text}
-                    </Link>
-                  ) : (
-                    <a href={item.href} onClick={() => setMobileMenuOpen(false)}>
-                      {item.text}
-                    </a>
-                  )}
-                </div>
-              ))}
-              <div className={styles.languageSwitcher}>
-                <span className={styles.activeLanguage}>
-                  {language === "en" ? "EN" : "AR"}
-                </span>
-                <span className={styles.separator}>|</span>
-                <button
-                  onClick={toggleLanguage}
-                  className={styles.inactiveLanguage}
-                >
-                  {language === "en" ? "AR" : "EN"}
-                </button>
-              </div>
-            </div>
-          </nav>
-        </div>
-      </header>
+
+      <Header />
 
       {/* Main Content */}
       <main>{children}</main>
@@ -223,47 +87,49 @@ function LayoutContent({ children }) {
       </div>
 
       {/* Footer */}
-      <footer className={styles.footer}>
+
+<Footer/>
+      {/* <footer className={styles.footer}>
         <div className="container">
           <div className={styles.footerContent}>
             <div className={styles.footerSection}>
               <div className={styles.footerLogo}>
                 <h3
                   style={{
-                    borderBottom: "2px solid #E03C31",
-                    paddingBottom: "0.5rem",
-                    marginBottom: "1rem",
+                    borderBottom: '2px solid #E03C31',
+                    paddingBottom: '0.5rem',
+                    marginBottom: '1rem',
                   }}
                 >
-                  <span style={{ color: "#E03C31" }}>Pub</span>
-                  <span style={{ color: "#ffffff" }}>Thera</span>
+                  <span style={{ color: '#E03C31' }}>Pub</span>
+                  <span style={{ color: '#ffffff' }}>Thera</span>
                 </h3>
                 <div
                   style={{
-                    fontSize: "1rem",
-                    marginBottom: "1.5rem",
-                    fontWeight: "500",
+                    fontSize: '1rem',
+                    marginBottom: '1.5rem',
+                    fontWeight: '500',
                   }}
                 >
-                  <span style={{ color: "#E03C31" }}>
+                  <span style={{ color: '#E03C31' }}>
                     {content[language].footer.companyInfo.tagline.part1}
                   </span>
-                  <span style={{ color: "#ffffff" }}>
+                  <span style={{ color: '#ffffff' }}>
                     {content[language].footer.companyInfo.tagline.part2}
                   </span>
                 </div>
                 <p>{content[language].footer.companyInfo.description}</p>
-                <div style={{ marginTop: "2rem" }}>
+                <div style={{ marginTop: '2rem' }}>
                   <div
                     style={{
-                      color: "#E03C31",
-                      fontWeight: "bold",
-                      marginBottom: "0.5rem",
+                      color: '#E03C31',
+                      fontWeight: 'bold',
+                      marginBottom: '0.5rem',
                     }}
                   >
                     {content[language].footer.companyInfo.highlight}
                   </div>
-                  <div style={{ color: "#ccc", fontSize: "0.9rem" }}>
+                  <div style={{ color: '#ccc', fontSize: '0.9rem' }}>
                     {content[language].footer.companyInfo.subtitle}
                   </div>
                 </div>
@@ -274,9 +140,7 @@ function LayoutContent({ children }) {
                     rel="noopener noreferrer"
                     aria-label="Instagram"
                   >
-                    <Instagram
-                      style={{ color: "#C13584", width: "2rem", height: "2rem" }}
-                    />
+                    <Instagram style={{ color: '#C13584', width: '2rem', height: '2rem' }} />
                   </a>
                   <a
                     href="https://www.facebook.com/profile.php?id=61582317240917"
@@ -284,9 +148,7 @@ function LayoutContent({ children }) {
                     rel="noopener noreferrer"
                     aria-label="Facebook"
                   >
-                    <Facebook
-                      style={{ color: "#4267B2", width: "2rem", height: "2rem" }}
-                    />
+                    <Facebook style={{ color: '#4267B2', width: '2rem', height: '2rem' }} />
                   </a>
                   <a
                     href="https://www.threads.com/@pubthera"
@@ -294,9 +156,7 @@ function LayoutContent({ children }) {
                     rel="noopener noreferrer"
                     aria-label="Threads"
                   >
-                    <FaThreads
-                      style={{ color: "#ffffff", width: "2rem", height: "2rem" }}
-                    />
+                    <FaThreads style={{ color: '#ffffff', width: '2rem', height: '2rem' }} />
                   </a>
                   <a
                     href="https://www.tiktok.com/@pubthera"
@@ -304,9 +164,7 @@ function LayoutContent({ children }) {
                     rel="noopener noreferrer"
                     aria-label="TikTok"
                   >
-                    <FaTiktok
-                      style={{ color: "#ffffff", width: "2rem", height: "2rem" }}
-                    />
+                    <FaTiktok style={{ color: '#ffffff', width: '2rem', height: '2rem' }} />
                   </a>
                 </div>
               </div>
@@ -319,7 +177,11 @@ function LayoutContent({ children }) {
                   {openFooterSection === 'company' ? '−' : '+'}
                 </span>
               </h4>
-              <div className={`${styles.footerLinks} ${openFooterSection === 'company' ? styles.footerLinksOpen : ''}`}>
+              <div
+                className={`${styles.footerLinks} ${
+                  openFooterSection === 'company' ? styles.footerLinksOpen : ''
+                }`}
+              >
                 <a href="/about">{content[language].footer.aboutUs}</a>
                 <a href="/products">{content[language].footer.premiumCare}</a>
                 <a href="/contact">{content[language].footer.contactUs}</a>
@@ -334,16 +196,14 @@ function LayoutContent({ children }) {
                   {openFooterSection === 'products' ? '−' : '+'}
                 </span>
               </h4>
-              <div className={`${styles.footerLinks} ${openFooterSection === 'products' ? styles.footerLinksOpen : ''}`}>
-                <a href="/products#serums">
-                  {content[language].footer.antiAgingSerums}
-                </a>
-                <a href="/products#cleansers">
-                  {content[language].footer.luxuryCleanser}
-                </a>
-                <a href="/products#moisturizers">
-                  {content[language].footer.premiumMoisturizers}
-                </a>
+              <div
+                className={`${styles.footerLinks} ${
+                  openFooterSection === 'products' ? styles.footerLinksOpen : ''
+                }`}
+              >
+                <a href="/products#serums">{content[language].footer.antiAgingSerums}</a>
+                <a href="/products#cleansers">{content[language].footer.luxuryCleanser}</a>
+                <a href="/products#moisturizers">{content[language].footer.premiumMoisturizers}</a>
                 <a href="/products">{content[language].footer.viewAllProducts}</a>
               </div>
             </div>
@@ -355,12 +215,14 @@ function LayoutContent({ children }) {
                   {openFooterSection === 'resources' ? '−' : '+'}
                 </span>
               </h4>
-              <div className={`${styles.footerLinks} ${openFooterSection === 'resources' ? styles.footerLinksOpen : ''}`}>
+              <div
+                className={`${styles.footerLinks} ${
+                  openFooterSection === 'resources' ? styles.footerLinksOpen : ''
+                }`}
+              >
                 <a href="/blogs">{content[language].footer.blogs}</a>
                 <a href="/blogs#benefits">{content[language].footer.benefits}</a>
-                <a href="/blogs#skincare">
-                  {content[language].footer.skincareScience}
-                </a>
+                <a href="/blogs#skincare">{content[language].footer.skincareScience}</a>
                 <a href="/blogs#tips">{content[language].footer.beautyTips}</a>
               </div>
             </div>
@@ -369,30 +231,27 @@ function LayoutContent({ children }) {
           <div className={styles.footerBottom}>
             <div
               style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "1rem",
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '1rem',
               }}
             >
-              <p style={{ margin: 0, color: "#ccc" }}>
-                {content[language].footer.copyright}
-              </p>
+              <p style={{ margin: 0, color: '#ccc' }}>{content[language].footer.copyright}</p>
               <div className={styles.footerBadges}>
                 <span>{content[language].footer.badges.premiumQuality}</span>
                 <span>{content[language].footer.badges.ministryCertified}</span>
                 <span>{content[language].footer.badges.cashOnDelivery}</span>
-                <span>
-                  {content[language].footer.badges.worldsMostExpensive}
-                </span>
+                <span>{content[language].footer.badges.worldsMostExpensive}</span>
               </div>
             </div>
           </div>
         </div>
-      </footer>
+      </footer> */}
+
     </div>
-  );
+  )
 }
 
 export default function RootLayout({ children }) {
@@ -402,157 +261,145 @@ export default function RootLayout({ children }) {
         <LayoutWrapper>{children}</LayoutWrapper>
       </CartProvider>
     </LanguageProvider>
-  );
+  )
 }
 
 function LayoutWrapper({ children }) {
-  const { language } = useLanguage();
-  const pathname = usePathname();
-  const hasTrackedRef = useRef(false);
+  const { language } = useLanguage()
+  const pathname = usePathname()
+  const hasTrackedRef = useRef(false)
 
   useEffect(() => {
     if (hasTrackedRef.current) {
-      if (typeof window !== "undefined") {
+      if (typeof window !== 'undefined') {
         if (window.fbq) {
-          window.fbq("track", "PageView");
+          window.fbq('track', 'PageView')
         }
-        if (window.ttq && typeof window.ttq.page === "function") {
-          window.ttq.page();
+        if (window.ttq && typeof window.ttq.page === 'function') {
+          window.ttq.page()
         }
       }
     } else {
-      hasTrackedRef.current = true;
+      hasTrackedRef.current = true
     }
-  }, [pathname]);
+  }, [pathname])
 
   // Dynamic metadata based on current route
-  const isBlogPost = pathname && pathname.startsWith("/blogs/") && pathname.split("/").length === 3;
-  const slug = isBlogPost ? pathname.split("/")[2] : null;
-  const post = slug ? posts.find((p) => p.slug === slug) : null;
+  const isBlogPost = pathname && pathname.startsWith('/blogs/') && pathname.split('/').length === 3
+  const slug = isBlogPost ? pathname.split('/')[2] : null
+  const post = slug ? posts.find((p) => p.slug === slug) : null
 
-  const metaTitle = post
-    ? `${post.title[language]} | PubThera`
-    : siteMetadata.title[language];
+  const metaTitle = post ? `${post.title[language]} | PubThera` : siteMetadata.title[language]
   const metaDescription = post
-    ? (post.metaDescription?.[language] || post.excerpt?.[language] || siteMetadata.description[language])
-    : siteMetadata.description[language];
-  const canonicalUrl = `${siteMetadata.siteUrl}${pathname || ""}`;
-  const ogType = post ? "article" : "website";
+    ? post.metaDescription?.[language] ||
+      post.excerpt?.[language] ||
+      siteMetadata.description[language]
+    : siteMetadata.description[language]
+  const canonicalUrl = `${siteMetadata.siteUrl}${pathname || ''}`
+  const ogType = post ? 'article' : 'website'
 
   return (
-    <html
-      lang={language === "ar" ? "ar" : "en"}
-      dir={language === "ar" ? "rtl" : "ltr"}
-    >
+    <html lang={language === 'ar' ? 'ar' : 'en'} dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        
+
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        
+
         {/* Primary Meta Tags */}
-        <meta
-          name="description"
-          content={metaDescription}
-        />
-        <meta
-          name="keywords"
-          content={siteMetadata.keywords[language]}
-        />
+        <meta name="description" content={metaDescription} />
+        <meta name="keywords" content={siteMetadata.keywords[language]} />
         <meta name="author" content={siteMetadata.author} />
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
         <meta name="googlebot" content="index, follow" />
         <link rel="canonical" href={canonicalUrl} />
-        <meta name="google-site-verification" content="jsmfTTeJag4waLc0Onw7i65td3BT_QQoZJ85K3dAVrQ" />
-        
+        <meta
+          name="google-site-verification"
+          content="jsmfTTeJag4waLc0Onw7i65td3BT_QQoZJ85K3dAVrQ"
+        />
+
         {/* Hreflang Tags for Multi-language */}
         <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl} />
         <link rel="alternate" hrefLang="ar" href={siteMetadata.siteUrl} />
         <link rel="alternate" hrefLang="x-default" href={siteMetadata.siteUrl} />
-        
+
         {/* Open Graph / Facebook */}
         <meta property="og:type" content={ogType} />
         <meta property="og:url" content={canonicalUrl} />
-        <meta
-          property="og:title"
-          content={metaTitle}
-        />
-        <meta
-          property="og:description"
-          content={metaDescription}
-        />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:image" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
-        <meta property="og:image:secure_url" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
+        <meta
+          property="og:image:secure_url"
+          content={`${siteMetadata.siteUrl}${siteMetadata.image}`}
+        />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:alt" content={metaTitle} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content={siteMetadata.siteName} />
         <meta property="og:locale" content={siteMetadata.locale[language]} />
-        
+
         {/* Social Media Profiles */}
         <meta property="og:see_also" content={siteMetadata.social.facebook} />
         <meta property="og:see_also" content={siteMetadata.social.instagram} />
         <meta property="og:see_also" content={siteMetadata.social.tiktok} />
         <meta property="og:see_also" content={siteMetadata.social.threads} />
-        
+
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content={canonicalUrl} />
-        <meta
-          name="twitter:title"
-          content={metaTitle}
-        />
-        <meta
-          name="twitter:description"
-          content={metaDescription}
-        />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:image" content={`${siteMetadata.siteUrl}${siteMetadata.image}`} />
         <meta name="twitter:image:alt" content={metaTitle} />
         <meta name="twitter:creator" content={siteMetadata.twitterHandle} />
         <meta name="twitter:site" content={siteMetadata.twitterHandle} />
-        
+
         {/* Additional Meta Tags */}
         <meta name="format-detection" content="telephone=no" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="PubThera" />
-        
+
         {/* Icons & Manifest */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="alternate icon" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/icon.svg" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#E03C31" />
-        
+
         {/* Schema Markup - Organization */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(generateOrganizationSchema(language))
+            __html: JSON.stringify(generateOrganizationSchema(language)),
           }}
         />
-        
+
         {/* Schema Markup - Website */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(generateWebsiteSchema(language))
+            __html: JSON.stringify(generateWebsiteSchema(language)),
           }}
         />
-        
+
         {/* Schema Markup - Local Business */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(generateLocalBusinessSchema(language))
+            __html: JSON.stringify(generateLocalBusinessSchema(language)),
           }}
         />
-        
+
         <Script id="fb-pixel" strategy="afterInteractive">
           {`!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -587,5 +434,5 @@ ttq.page();}(window, document, 'ttq');`}
         <LayoutContent>{children}</LayoutContent>
       </body>
     </html>
-  );
+  )
 }

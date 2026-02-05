@@ -1,0 +1,120 @@
+.featured {
+  padding: 10rem 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.featuredArticle {
+  position: relative;
+  background: #ffffff;
+  padding: 5rem;
+  border-radius: 40px;
+  /* Premium Shadow */
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.accentLine {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 6px;
+  height: 80%;
+  background: linear-gradient(to bottom, var(--primary-color), #FF6B6B);
+  border-radius: 0 10px 10px 0;
+  transform-origin: top;
+}
+
+[dir="rtl"] .accentLine {
+  left: auto;
+  right: 0;
+  border-radius: 10px 0 0 10px;
+}
+
+.articleContent {
+  max-width: 850px;
+  z-index: 2;
+}
+
+.articleTag {
+  display: inline-block;
+  background: rgba(224, 60, 49, 0.08);
+  color: var(--primary-color);
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin-bottom: 2rem;
+  letter-spacing: -1.5px;
+}
+
+.articleExcerpt {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  color: #4a4a4a;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+.articleMeta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: #999;
+  font-size: 0.95rem;
+  margin-bottom: 4rem;
+}
+
+.author {
+  color: #111;
+  font-weight: 600;
+}
+
+.separator {
+  color: var(--primary-color);
+}
+
+.readMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.2rem 3rem;
+  background: #111;
+  color: #fff !important;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.readMoreBtn:hover {
+  background: var(--primary-color);
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 20px 40px rgba(224, 60, 49, 0.3);
+}
+
+@media (max-width: 768px) {
+  .featured {
+    padding: 5rem 0;
+  }
+
+  .featuredArticle {
+    padding: 3rem 2rem;
+    border-radius: 24px;
+  }
+
+  .accentLine {
+    width: 4px;
+  }
+}

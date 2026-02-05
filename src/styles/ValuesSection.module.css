@@ -1,0 +1,127 @@
+.values {
+  padding: 120px 0;
+  background-color: #ffffff;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.title {
+  text-align: center;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: #121212;
+  margin-bottom: 0.5rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  perspective: 1200px; /* Essential for the entrance animation */
+}
+
+.valueItem {
+  position: relative;
+  background: #fcfcfc;
+  padding: 3rem 2rem;
+  border-radius: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  overflow: hidden; /* Clips the internal glow */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.number {
+  font-family: monospace;
+  font-weight: 700;
+  color: #E03C31;
+  opacity: 0.6;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #E03C31;
+  border-radius: 50%;
+  opacity: 0.2;
+  transition: opacity 0.3s ease;
+}
+
+.valueItem h3 {
+  font-size: 1.5rem;
+  color: #1a1a1a;
+  margin-bottom: 1.2rem;
+  font-weight: 800;
+  position: relative;
+  z-index: 2;
+}
+
+.valueItem p {
+  color: #666;
+  line-height: 1.7;
+  font-size: 1rem;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Spotlight Follower */
+.glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(224, 60, 49, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  z-index: 1;
+}
+
+/* Red Border Reveal on Hover */
+.borderReveal {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #E03C31;
+  border-radius: 30px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.valueItem:hover {
+  transform: translateY(-10px) scale(1.02);
+  background: #ffffff;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+  border-color: rgba(224, 60, 49, 0.1);
+}
+
+.valueItem:hover .dot {
+  opacity: 1;
+  box-shadow: 0 0 10px #E03C31;
+}
+
+.valueItem:hover .borderReveal {
+  opacity: 0.1;
+}
+
+/* RTL Support */
+:global([dir="rtl"]) .valueItem p {
+  text-align: right;
+  text-align-last: right;
+}
+
+@media (max-width: 768px) {
+  .values { padding: 80px 0; }
+  .valueItem { padding: 2.5rem 1.5rem; }
+}
+

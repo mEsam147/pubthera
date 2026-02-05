@@ -1,0 +1,166 @@
+.postWrapper {
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* Progress Bar */
+.progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 1000;
+}
+
+[dir="rtl"] .progressBar { transform-origin: right; }
+
+/* Floating Back Button */
+.floatingBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 10;
+  background-color: var(--secondary-color);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  position: absolute;
+  top: 160px;
+  left: 50px;
+}
+
+.floatingBack:hover {
+  color: var(--primary-color);
+}
+
+[dir="rtl"] .floatingBack:hover { transform: translateX(5px); }
+
+/* Post Hero */
+.hero {
+  padding: 8rem 0 4rem;
+  background: var(--primary-color);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.categoryBadge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(224, 60, 49, 0.15);
+  color: var(--primary-color);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.heroContent h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin-bottom: 2rem;
+}
+
+.heroMeta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Article Body */
+.articleSection {
+  padding: 6rem 0;
+}
+
+.articleBody {
+  max-width: 750px; /* Golden reading width */
+  margin: 0 auto;
+}
+
+.htmlContent {
+  color: #222;
+  line-height: 1.9;
+  font-size: 1.2rem;
+  font-family: 'Inter', sans-serif; /* Use a clean serif if available */
+}
+
+/* Typography Overrides for HTML Content */
+.htmlContent h2 {
+  font-size: 2.2rem;
+  margin: 4rem 0 1.5rem;
+  color: #000;
+  line-height: 1.2;
+}
+
+.htmlContent p {
+  margin-bottom: 2rem;
+}
+
+.htmlContent ul, .htmlContent ol {
+  margin-bottom: 2rem;
+  padding-inline-start: 1.5rem;
+}
+
+.htmlContent li {
+  margin-bottom: 0.8rem;
+}
+
+/* Table Styling - Premium Look */
+.htmlContent table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 3rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.htmlContent th {
+  background: #f8f9fa;
+  padding: 1.2rem;
+  font-weight: 700;
+  text-align: inherit;
+  border-bottom: 2px solid #eee;
+}
+
+.htmlContent td {
+  padding: 1.2rem;
+  border-bottom: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 6rem 0 3rem; }
+  .heroContent h1 { font-size: 2rem; }
+  .htmlContent { font-size: 1.1rem; }
+  .heroMeta { gap: 1rem; flex-direction: column; align-items: center; }
+}

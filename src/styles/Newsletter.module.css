@@ -1,0 +1,201 @@
+.newsletter {
+  padding: 10rem 0;
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.floatingDot {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(224, 60, 49, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.glassCard {
+  background: var(--primary-color);
+  /* Dark theme for high contrast */
+  border-radius: 48px;
+  padding: 6rem 2rem;
+  color: white;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.glassCard::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.headerArea {
+  margin-bottom: 3.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(28, 8, 6, 0.15);
+  color: #fff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(224, 60, 49, 0.2);
+}
+
+.headerArea h2 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+  margin-bottom: 1rem;
+}
+
+.headerArea p {
+  font-size: 1.25rem;
+  color: #aaa;
+  font-weight: 300;
+}
+
+.newsletterForm {
+  display: flex;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+  gap: 1rem;
+}
+
+.inputWrapper {
+  flex: 1;
+  position: relative;
+}
+
+.emailInput {
+  width: 100%;
+  background: rgba(252, 252, 252, 0.05);
+  border: 1px solid #fff;
+  padding: 1.2rem 2rem;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.emailInput:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+.emailInput::placeholder {
+  color: #fff;
+}
+
+.submitBtn {
+  background: var(--primary-color);
+  color: white;
+  border: solid 1px #fff;
+  padding: 0 2.5rem;
+  border-radius: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.submitBtn:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 15px 30px rgba(224, 60, 49, 0.4);
+}
+
+.sendIcon {
+  transition: transform 0.3s ease;
+}
+
+.submitBtn:hover .sendIcon {
+  transform: translate(3px, -3px);
+}
+
+.benefits {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #fffafa;
+  font-weight: 500;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--primary-color);
+  border-radius: 50%;
+}
+
+.successMessage {
+  padding: 2rem 0;
+}
+
+.successIconWrapper {
+  width: 100px;
+  height: 100px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  box-shadow: 0 20px 40px rgba(224, 60, 49, 0.3);
+}
+
+.loader {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .newsletterForm {
+    flex-direction: column;
+  }
+
+  .submitBtn {
+    padding: 1.2rem;
+    justify-content: center;
+  }
+
+  .glassCard {
+    border-radius: 30px;
+    padding: 4rem 1.5rem;
+  }
+}

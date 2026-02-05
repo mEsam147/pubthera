@@ -1,173 +1,166 @@
-"use client";
+'use client'
 
-import { useState } from "react";
-import { useCart } from "../contexts/CartContext";
-import { useLanguage } from "../contexts/LanguageContext";
-import styles from "./cart.module.css";
-import Image from "next/image";
-import { submitOrderToGoogleSheetsForm, validateOrderData } from "../utils/googleSheets";
-import SimpleOrderConfirmation from "../components/SimpleOrderConfirmation";
+import { useState } from 'react'
+import { useCart } from '../contexts/CartContext'
+import { useLanguage } from '../contexts/LanguageContext'
+import styles from './cart.module.css'
+import Image from 'next/image'
+import { submitOrderToGoogleSheetsForm, validateOrderData } from '../utils/googleSheets'
+import SimpleOrderConfirmation from '../components/SimpleOrderConfirmation'
 
 export default function Cart() {
-  const { items, updateQuantity, removeFromCart, getCartTotal, clearCart } =
-    useCart();
-  const { language, content } = useLanguage();
-  const [showCheckout, setShowCheckout] = useState(false);
+  const { items, updateQuantity, removeFromCart, getCartTotal, clearCart } = useCart()
+  const { language, content } = useLanguage()
+  const [showCheckout, setShowCheckout] = useState(false)
   const [orderForm, setOrderForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    address: "",
-    city: "",
-    deliveryArea: "",
-    notes: "",
-  });
-  const [promoCode, setPromoCode] = useState("");
-  const [appliedPromo, setAppliedPromo] = useState(null);
-  const [promoError, setPromoError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [showOrderConfirmation, setShowOrderConfirmation] = useState(false);
-  const [confirmedCustomerName, setConfirmedCustomerName] = useState("");
-  const [confirmedOrderData, setConfirmedOrderData] = useState(null);
-  const [orderJustSubmitted, setOrderJustSubmitted] = useState(false);
+    name: '',
+    email: '',
+    phone: '',
+    address: '',
+    city: '',
+    deliveryArea: '',
+    notes: '',
+  })
+  const [promoCode, setPromoCode] = useState('')
+  const [appliedPromo, setAppliedPromo] = useState(null)
+  const [promoError, setPromoError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [showOrderConfirmation, setShowOrderConfirmation] = useState(false)
+  const [confirmedCustomerName, setConfirmedCustomerName] = useState('')
+  const [confirmedOrderData, setConfirmedOrderData] = useState(null)
+  const [orderJustSubmitted, setOrderJustSubmitted] = useState(false)
 
   // Promo codes database
   const promoCodes = {
-    WELCOME10: { type: "percentage", value: 10, description: "10% discount" },
-    FREEDEL: { type: "freeDelivery", value: 0, description: "Free delivery" },
-    SAVE50: { type: "fixed", value: 50, description: "50 EGP off" },
-    SUMMER20: { type: "percentage", value: 20, description: "20% discount" },
-    FIRST100: { type: "fixed", value: 100, description: "100 EGP off (FIRST100)" },
-  };
+    WELCOME10: { type: 'percentage', value: 10, description: '10% discount' },
+    FREEDEL: { type: 'freeDelivery', value: 0, description: 'Free delivery' },
+    SAVE50: { type: 'fixed', value: 50, description: '50 EGP off' },
+    SUMMER20: { type: 'percentage', value: 20, description: '20% discount' },
+    FIRST100: { type: 'fixed', value: 100, description: '100 EGP off (FIRST100)' },
+  }
 
   // Delivery areas configuration - Unified delivery fee of 65 EGP
   const deliveryAreas = {
-    alSharqia: { fee: 65, nameEn: "Al Sharqia", nameAr: "الشرقية" },
-    alexandria: { fee: 65, nameEn: "Alexandria", nameAr: "الإسكندرية" },
-    aswan: { fee: 65, nameEn: "Aswan", nameAr: "أسوان" },
-    asyut: { fee: 65, nameEn: "Asyut", nameAr: "أسيوط" },
-    beheira: { fee: 65, nameEn: "Beheira", nameAr: "البحيرة" },
-    baniSuef: { fee: 65, nameEn: "Bani Suef", nameAr: "بني سويف" },
-    cairo: { fee: 65, nameEn: "Cairo", nameAr: "القاهرة" },
-    dakahlia: { fee: 65, nameEn: "Dakahlia", nameAr: "الدقهلية" },
-    damietta: { fee: 65, nameEn: "Damietta", nameAr: "دمياط" },
-    faiyum: { fee: 65, nameEn: "Faiyum", nameAr: "الفيوم" },
-    gharbia: { fee: 65, nameEn: "Gharbia", nameAr: "الغربية" },
-    giza: { fee: 65, nameEn: "Giza", nameAr: "الجيزة" },
-    helwan: { fee: 65, nameEn: "Helwan", nameAr: "حلوان" },
-    ismailia: { fee: 65, nameEn: "Ismailia", nameAr: "الإسماعيلية" },
-    kafrElSheikh: { fee: 65, nameEn: "Kafr el-Sheikh", nameAr: "كفر الشيخ" },
-    luxor: { fee: 65, nameEn: "Luxor", nameAr: "الأقصر" },
-    matrouh: { fee: 65, nameEn: "Matrouh", nameAr: "مطروح" },
-    minya: { fee: 65, nameEn: "Minya", nameAr: "المنيا" },
-    monufia: { fee: 65, nameEn: "Monufia", nameAr: "المنوفية" },
-    newValley: { fee: 65, nameEn: "New Valley", nameAr: "الوادي الجديد" },
-    northSinai: { fee: 65, nameEn: "North Sinai", nameAr: "شمال سيناء" },
-    portSaid: { fee: 65, nameEn: "Port Said", nameAr: "بورسعيد" },
-    qalyubia: { fee: 65, nameEn: "Qalyubia", nameAr: "القليوبية" },
-    qena: { fee: 65, nameEn: "Qena", nameAr: "قنا" },
-    redSea: { fee: 65, nameEn: "Red Sea", nameAr: "البحر الأحمر" },
-    sixthOfOctober: { fee: 65, nameEn: "6th of October", nameAr: "6 أكتوبر" },
-    sohag: { fee: 65, nameEn: "Sohag", nameAr: "سوهاج" },
-    southSinai: { fee: 65, nameEn: "South Sinai", nameAr: "جنوب سيناء" },
-    suez: { fee: 65, nameEn: "Suez", nameAr: "السويس" },
-  };
+    alSharqia: { fee: 65, nameEn: 'Al Sharqia', nameAr: 'الشرقية' },
+    alexandria: { fee: 65, nameEn: 'Alexandria', nameAr: 'الإسكندرية' },
+    aswan: { fee: 65, nameEn: 'Aswan', nameAr: 'أسوان' },
+    asyut: { fee: 65, nameEn: 'Asyut', nameAr: 'أسيوط' },
+    beheira: { fee: 65, nameEn: 'Beheira', nameAr: 'البحيرة' },
+    baniSuef: { fee: 65, nameEn: 'Bani Suef', nameAr: 'بني سويف' },
+    cairo: { fee: 65, nameEn: 'Cairo', nameAr: 'القاهرة' },
+    dakahlia: { fee: 65, nameEn: 'Dakahlia', nameAr: 'الدقهلية' },
+    damietta: { fee: 65, nameEn: 'Damietta', nameAr: 'دمياط' },
+    faiyum: { fee: 65, nameEn: 'Faiyum', nameAr: 'الفيوم' },
+    gharbia: { fee: 65, nameEn: 'Gharbia', nameAr: 'الغربية' },
+    giza: { fee: 65, nameEn: 'Giza', nameAr: 'الجيزة' },
+    helwan: { fee: 65, nameEn: 'Helwan', nameAr: 'حلوان' },
+    ismailia: { fee: 65, nameEn: 'Ismailia', nameAr: 'الإسماعيلية' },
+    kafrElSheikh: { fee: 65, nameEn: 'Kafr el-Sheikh', nameAr: 'كفر الشيخ' },
+    luxor: { fee: 65, nameEn: 'Luxor', nameAr: 'الأقصر' },
+    matrouh: { fee: 65, nameEn: 'Matrouh', nameAr: 'مطروح' },
+    minya: { fee: 65, nameEn: 'Minya', nameAr: 'المنيا' },
+    monufia: { fee: 65, nameEn: 'Monufia', nameAr: 'المنوفية' },
+    newValley: { fee: 65, nameEn: 'New Valley', nameAr: 'الوادي الجديد' },
+    northSinai: { fee: 65, nameEn: 'North Sinai', nameAr: 'شمال سيناء' },
+    portSaid: { fee: 65, nameEn: 'Port Said', nameAr: 'بورسعيد' },
+    qalyubia: { fee: 65, nameEn: 'Qalyubia', nameAr: 'القليوبية' },
+    qena: { fee: 65, nameEn: 'Qena', nameAr: 'قنا' },
+    redSea: { fee: 65, nameEn: 'Red Sea', nameAr: 'البحر الأحمر' },
+    sixthOfOctober: { fee: 65, nameEn: '6th of October', nameAr: '6 أكتوبر' },
+    sohag: { fee: 65, nameEn: 'Sohag', nameAr: 'سوهاج' },
+    southSinai: { fee: 65, nameEn: 'South Sinai', nameAr: 'جنوب سيناء' },
+    suez: { fee: 65, nameEn: 'Suez', nameAr: 'السويس' },
+  }
 
   const handleQuantityChange = (productId, newQuantity) => {
     if (newQuantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(productId)
     } else {
-      updateQuantity(productId, newQuantity);
+      updateQuantity(productId, newQuantity)
     }
-  };
+  }
 
   const handleInputChange = (e) => {
     setOrderForm({
       ...orderForm,
       [e.target.name]: e.target.value,
-    });
-  };
+    })
+  }
 
   // Calculate delivery fee based on selected area
   const getDeliveryFee = () => {
     if (!orderForm.deliveryArea || !deliveryAreas[orderForm.deliveryArea]) {
-      return 0;
+      return 0
     }
 
     // Check if promo code provides free delivery
-    if (appliedPromo && appliedPromo.type === "freeDelivery") {
-      return 0;
+    if (appliedPromo && appliedPromo.type === 'freeDelivery') {
+      return 0
     }
 
     // Free shipping if cart total is more than 800 EGP
-    const subtotal = getCartTotal();
+    const subtotal = getCartTotal()
     if (subtotal > 800) {
-      return 0;
+      return 0
     }
 
-    return deliveryAreas[orderForm.deliveryArea].fee;
-  };
+    return deliveryAreas[orderForm.deliveryArea].fee
+  }
 
   // Calculate discount from promo code
   const getPromoDiscount = () => {
-    if (!appliedPromo) return 0;
+    if (!appliedPromo) return 0
 
-    const subtotal = getCartTotal();
+    const subtotal = getCartTotal()
 
-    if (appliedPromo.type === "percentage") {
-      return Math.round((subtotal * appliedPromo.value) / 100);
-    } else if (appliedPromo.type === "fixed") {
-      return appliedPromo.value;
+    if (appliedPromo.type === 'percentage') {
+      return Math.round((subtotal * appliedPromo.value) / 100)
+    } else if (appliedPromo.type === 'fixed') {
+      return appliedPromo.value
     }
 
-    return 0;
-  };
+    return 0
+  }
 
   // Calculate final total
   const getFinalTotal = () => {
-    const subtotal = getCartTotal();
-    const deliveryFee = getDeliveryFee();
-    const discount = getPromoDiscount();
+    const subtotal = getCartTotal()
+    const deliveryFee = getDeliveryFee()
+    const discount = getPromoDiscount()
 
-    return Math.max(0, subtotal + deliveryFee - discount);
-  };
+    return Math.max(0, subtotal + deliveryFee - discount)
+  }
 
   // Handle promo code application
   const handleApplyPromo = () => {
-    const code = promoCode.trim().toUpperCase();
+    const code = promoCode.trim().toUpperCase()
 
     if (!code) {
-      setPromoError(
-        language === "ar"
-          ? "الرجاء إدخال كود الخصم"
-          : "Please enter a promo code"
-      );
-      return;
+      setPromoError(language === 'ar' ? 'الرجاء إدخال كود الخصم' : 'Please enter a promo code')
+      return
     }
 
     if (promoCodes[code]) {
-      setAppliedPromo({ ...promoCodes[code], code });
-      setPromoError("");
-      setPromoCode("");
+      setAppliedPromo({ ...promoCodes[code], code })
+      setPromoError('')
+      setPromoCode('')
     } else {
-      setPromoError(
-        language === "ar" ? "كود الخصم غير صالح" : "Invalid promo-code"
-      );
-      setAppliedPromo(null);
+      setPromoError(language === 'ar' ? 'كود الخصم غير صالح' : 'Invalid promo-code')
+      setAppliedPromo(null)
     }
-  };
+  }
 
   // Remove applied promo code
   const handleRemovePromo = () => {
-    setAppliedPromo(null);
-    setPromoError("");
-  };
+    setAppliedPromo(null)
+    setPromoError('')
+  }
 
   const handleSubmitOrder = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitError("");
+    e.preventDefault()
+    setIsSubmitting(true)
+    setSubmitError('')
 
     try {
       // Prepare order data
@@ -179,13 +172,13 @@ export default function Cart() {
         discount: getPromoDiscount(),
         total: getFinalTotal(),
         promoCode: appliedPromo?.code || null,
-      };
+      }
 
       // Validate order data
-      validateOrderData(orderData);
+      validateOrderData(orderData)
 
       // Submit to Google Sheets
-      await submitOrderToGoogleSheetsForm(orderData);
+      await submitOrderToGoogleSheetsForm(orderData)
 
       // Send confirmation email to customer
       try {
@@ -194,60 +187,62 @@ export default function Cart() {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify(orderData)
-        });
-        
-        const emailResult = await emailResponse.json();
+          body: JSON.stringify(orderData),
+        })
+
+        const emailResult = await emailResponse.json()
         if (emailResult.success) {
-          console.log('Email sent successfully:', emailResult);
+          console.log('Email sent successfully:', emailResult)
         } else {
-          console.error('Email sending failed:', emailResult.error);
+          console.error('Email sending failed:', emailResult.error)
         }
       } catch (emailError) {
-        console.error('Error sending email:', emailError);
+        console.error('Error sending email:', emailError)
         // Don't fail the order if email fails
       }
 
       // Save customer name and order data before clearing
-      const customerName = orderData.name;
-      
-      // Store order data in sessionStorage to show in Thank You page
-      sessionStorage.setItem('orderConfirmation', JSON.stringify({
-        customerName,
-        orderData,
-        language
-      }));
-      
-      // Clear cart
-      clearCart();
-      
-      // Clear form
-      setShowCheckout(false);
-      setAppliedPromo(null);
-      setOrderForm({
-        name: "",
-        email: "",
-        phone: "",
-        address: "",
-        city: "",
-        deliveryArea: "",
-        notes: "",
-      });
-      
-      // Redirect to Thank You page
-      window.location.href = '/thank-you';
+      const customerName = orderData.name
 
+      // Store order data in sessionStorage to show in Thank You page
+      sessionStorage.setItem(
+        'orderConfirmation',
+        JSON.stringify({
+          customerName,
+          orderData,
+          language,
+        })
+      )
+
+      // Clear cart
+      clearCart()
+
+      // Clear form
+      setShowCheckout(false)
+      setAppliedPromo(null)
+      setOrderForm({
+        name: '',
+        email: '',
+        phone: '',
+        address: '',
+        city: '',
+        deliveryArea: '',
+        notes: '',
+      })
+
+      // Redirect to Thank You page
+      window.location.href = '/thank-you'
     } catch (error) {
-      console.error("Error submitting order:", error);
+      console.error('Error submitting order:', error)
       setSubmitError(
-        language === "ar"
-          ? "حدث خطأ أثناء إرسال الطلب. الرجاء المحاولة مرة أخرى."
-          : "Error submitting order. Please try again."
-      );
+        language === 'ar'
+          ? 'حدث خطأ أثناء إرسال الطلب. الرجاء المحاولة مرة أخرى.'
+          : 'Error submitting order. Please try again.'
+      )
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   if (items.length === 0 && !orderJustSubmitted) {
     return (
@@ -262,7 +257,7 @@ export default function Cart() {
           </div>
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -275,48 +270,38 @@ export default function Cart() {
                 <div key={item.id} className={styles.cartItem}>
                   <div className={styles.itemImage}>
                     <Image
-                      src={item.image || "/cleanser.svg"}
+                      src={item.image || '/cleanser.svg'}
                       alt={item.name}
                       width={80}
                       height={80}
                     />
                   </div>
                   <div className={styles.itemDetails}>
-                    <h3>
-                      {language === "ar" ? item.nameAr || item.name : item.name}
-                    </h3>
+                    <h3>{language === 'ar' ? item.nameAr || item.name : item.name}</h3>
                     <p className={styles.itemPrice}>
-                      {content[language].cart.price}: {item.price}{" "}
-                      {language === "ar" ? "جنيه" : "EGP"}
+                      {content[language].cart.price}: {item.price}{' '}
+                      {language === 'ar' ? 'جنيه' : 'EGP'}
                     </p>
                   </div>
                   <div className={styles.quantityControls}>
                     <button
-                      onClick={() =>
-                        handleQuantityChange(item.id, item.quantity - 1)
-                      }
+                      onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
                       className={styles.quantityBtn}
                     >
                       -
                     </button>
                     <span className={styles.quantity}>{item.quantity}</span>
                     <button
-                      onClick={() =>
-                        handleQuantityChange(item.id, item.quantity + 1)
-                      }
+                      onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
                       className={styles.quantityBtn}
                     >
                       +
                     </button>
                   </div>
                   <div className={styles.itemTotal}>
-                    {item.price * item.quantity}{" "}
-                    {language === "ar" ? "جنيه" : "EGP"}
+                    {item.price * item.quantity} {language === 'ar' ? 'جنيه' : 'EGP'}
                   </div>
-                  <button
-                    onClick={() => removeFromCart(item.id)}
-                    className={styles.removeBtn}
-                  >
+                  <button onClick={() => removeFromCart(item.id)} className={styles.removeBtn}>
                     🗑️
                   </button>
                 </div>
@@ -326,21 +311,16 @@ export default function Cart() {
             <div className={styles.cartSummary}>
               <div className={styles.total}>
                 <h3>
-                  {content[language].cart.total}: {getCartTotal()}{" "}
-                  {language === "ar" ? "جنيه" : "EGP"}
+                  {content[language].cart.total}: {getCartTotal()}{' '}
+                  {language === 'ar' ? 'جنيه' : 'EGP'}
                 </h3>
-                <p className={styles.codNote}>
-                  {content[language].cart.codAvailable}
-                </p>
+                <p className={styles.codNote}>{content[language].cart.codAvailable}</p>
               </div>
               <div className={styles.cartActions}>
                 <button onClick={clearCart} className="btn btn-secondary">
                   {content[language].cart.clearCart}
                 </button>
-                <button
-                  onClick={() => setShowCheckout(true)}
-                  className="btn btn-primary"
-                >
+                <button onClick={() => setShowCheckout(true)} className="btn btn-primary">
                   {content[language].cart.checkout}
                 </button>
               </div>
@@ -363,13 +343,13 @@ export default function Cart() {
               </div>
 
               <div className={styles.formGroup}>
-                <label>{language === "ar" ? "البريد الإلكتروني" : "Email"} *</label>
+                <label>{language === 'ar' ? 'البريد الإلكتروني' : 'Email'} *</label>
                 <input
                   type="email"
                   name="email"
                   value={orderForm.email}
                   onChange={handleInputChange}
-                  placeholder={language === "ar" ? "أدخل بريدك الإلكتروني" : "Enter your email"}
+                  placeholder={language === 'ar' ? 'أدخل بريدك الإلكتروني' : 'Enter your email'}
                   required
                 />
               </div>
@@ -405,17 +385,13 @@ export default function Cart() {
                   name="city"
                   value={orderForm.city}
                   onChange={handleInputChange}
-                  placeholder={
-                    language === "ar" ? "أدخل المدينة" : "Enter city"
-                  }
+                  placeholder={language === 'ar' ? 'أدخل المدينة' : 'Enter city'}
                   required
                 />
               </div>
 
               <div className={styles.formGroup}>
-                <label>
-                  {language === "ar" ? "منطقة التوصيل" : "Delivery Area"} *
-                </label>
+                <label>{language === 'ar' ? 'منطقة التوصيل' : 'Delivery Area'} *</label>
                 <select
                   name="deliveryArea"
                   value={orderForm.deliveryArea}
@@ -424,25 +400,23 @@ export default function Cart() {
                   className={styles.deliverySelect}
                 >
                   <option value="">
-                    {language === "ar"
-                      ? "اختر منطقة التوصيل"
-                      : "Select delivery area"}
+                    {language === 'ar' ? 'اختر منطقة التوصيل' : 'Select delivery area'}
                   </option>
                   {Object.entries(deliveryAreas).map(([key, area]) => (
                     <option key={key} value={key}>
-                      {language === "ar" ? area.nameAr : area.nameEn}
+                      {language === 'ar' ? area.nameAr : area.nameEn}
                     </option>
                   ))}
                 </select>
                 {orderForm.deliveryArea && (
                   <div className={styles.deliveryFeeNote}>
-                    {language === "ar" ? "رسوم التوصيل:" : "Delivery fee:"}{" "}
-                    {getDeliveryFee()} {language === "ar" ? "جنيه" : "EGP"}
+                    {language === 'ar' ? 'رسوم التوصيل:' : 'Delivery fee:'} {getDeliveryFee()}{' '}
+                    {language === 'ar' ? 'جنيه' : 'EGP'}
                     {getDeliveryFee() === 0 && getCartTotal() > 800 && (
                       <div className={styles.freeDeliveryHint}>
-                        {language === "ar" 
-                          ? "🎉 توصيل مجاني! طلبك تعدى 800 جنيه" 
-                          : "🎉 Free delivery! Your order exceeds 800 EGP"}
+                        {language === 'ar'
+                          ? '🎉 توصيل مجاني! طلبك تعدى 800 جنيه'
+                          : '🎉 Free delivery! Your order exceeds 800 EGP'}
                       </div>
                     )}
                   </div>
@@ -462,20 +436,14 @@ export default function Cart() {
 
               {/* Promo Code Section */}
               <div className={styles.promoCodeSection}>
-                <h3>{language === "ar" ? "كود الخصم" : "Promo Code"}</h3>
+                <h3>{language === 'ar' ? 'كود الخصم' : 'Promo Code'}</h3>
                 {!appliedPromo ? (
                   <div className={styles.promoCodeInput}>
                     <input
                       type="text"
                       value={promoCode}
-                      onChange={(e) =>
-                        setPromoCode(e.target.value.toUpperCase())
-                      }
-                      placeholder={
-                        language === "ar"
-                          ? "أدخل كود الخصم"
-                          : "Enter promo code"
-                      }
+                      onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                      placeholder={language === 'ar' ? 'أدخل كود الخصم' : 'Enter promo code'}
                       className={styles.promoInput}
                     />
                     <button
@@ -483,18 +451,14 @@ export default function Cart() {
                       onClick={handleApplyPromo}
                       className={styles.applyPromoBtn}
                     >
-                      {language === "ar" ? "تطبيق" : "Apply"}
+                      {language === 'ar' ? 'تطبيق' : 'Apply'}
                     </button>
                   </div>
                 ) : (
                   <div className={styles.appliedPromo}>
                     <div className={styles.promoDetails}>
-                      <span className={styles.promoCode}>
-                        🎉 {appliedPromo.code}
-                      </span>
-                      <span className={styles.promoDescription}>
-                        {appliedPromo.description}
-                      </span>
+                      <span className={styles.promoCode}>🎉 {appliedPromo.code}</span>
+                      <span className={styles.promoDescription}>{appliedPromo.description}</span>
                     </div>
                     <button
                       type="button"
@@ -505,9 +469,7 @@ export default function Cart() {
                     </button>
                   </div>
                 )}
-                {promoError && (
-                  <p className={styles.promoError}>{promoError}</p>
-                )}
+                {promoError && <p className={styles.promoError}>{promoError}</p>}
               </div>
 
               <div className={styles.orderSummary}>
@@ -515,46 +477,34 @@ export default function Cart() {
                 {items.map((item) => (
                   <div key={item.id} className={styles.orderItem}>
                     <span>
-                      {language === "ar" ? item.nameAr || item.name : item.name}{" "}
-                      × {item.quantity}
+                      {language === 'ar' ? item.nameAr || item.name : item.name} × {item.quantity}
                     </span>
                     <span>
-                      {item.price * item.quantity}{" "}
-                      {language === "ar" ? "جنيه" : "EGP"}
+                      {item.price * item.quantity} {language === 'ar' ? 'جنيه' : 'EGP'}
                     </span>
                   </div>
                 ))}
 
                 <div className={styles.orderItem}>
+                  <span>{language === 'ar' ? 'المجموع الفرعي:' : 'Subtotal:'}</span>
                   <span>
-                    {language === "ar" ? "المجموع الفرعي:" : "Subtotal:"}
-                  </span>
-                  <span>
-                    {getCartTotal()} {language === "ar" ? "جنيه" : "EGP"}
+                    {getCartTotal()} {language === 'ar' ? 'جنيه' : 'EGP'}
                   </span>
                 </div>
 
                 {orderForm.deliveryArea && (
                   <div className={styles.orderItem}>
-                    <span>
-                      {language === "ar" ? "رسوم التوصيل:" : "Delivery Fee:"}
-                    </span>
+                    <span>{language === 'ar' ? 'رسوم التوصيل:' : 'Delivery Fee:'}</span>
                     <span
-                      className={
-                        appliedPromo?.type === "freeDelivery"
-                          ? styles.freeDelivery
-                          : ""
-                      }
+                      className={appliedPromo?.type === 'freeDelivery' ? styles.freeDelivery : ''}
                     >
-                      {appliedPromo?.type === "freeDelivery" ? (
+                      {appliedPromo?.type === 'freeDelivery' ? (
                         <>
-                          <s>{deliveryAreas[orderForm.deliveryArea].fee}</s>{" "}
-                          {language === "ar" ? "مجاناً" : "FREE"}
+                          <s>{deliveryAreas[orderForm.deliveryArea].fee}</s>{' '}
+                          {language === 'ar' ? 'مجاناً' : 'FREE'}
                         </>
                       ) : (
-                        `${getDeliveryFee()} ${
-                          language === "ar" ? "جنيه" : "EGP"
-                        }`
+                        `${getDeliveryFee()} ${language === 'ar' ? 'جنيه' : 'EGP'}`
                       )}
                     </span>
                   </div>
@@ -562,22 +512,20 @@ export default function Cart() {
 
                 {appliedPromo && getPromoDiscount() > 0 && (
                   <div className={`${styles.orderItem} ${styles.discountItem}`}>
-                    <span>{language === "ar" ? "الخصم:" : "Discount:"}</span>
+                    <span>{language === 'ar' ? 'الخصم:' : 'Discount:'}</span>
                     <span className={styles.discountAmount}>
-                      -{getPromoDiscount()} {language === "ar" ? "جنيه" : "EGP"}
+                      -{getPromoDiscount()} {language === 'ar' ? 'جنيه' : 'EGP'}
                     </span>
                   </div>
                 )}
 
                 <div className={styles.orderTotal}>
                   <strong>
-                    {content[language].cart.total}: {getFinalTotal()}{" "}
-                    {language === "ar" ? "جنيه" : "EGP"}
+                    {content[language].cart.total}: {getFinalTotal()}{' '}
+                    {language === 'ar' ? 'جنيه' : 'EGP'}
                   </strong>
                 </div>
-                <p className={styles.paymentNote}>
-                  {content[language].cart.codPayment}
-                </p>
+                <p className={styles.paymentNote}>{content[language].cart.codPayment}</p>
               </div>
 
               {/* Error Message */}
@@ -598,15 +546,12 @@ export default function Cart() {
                 >
                   {content[language].cart.form.cancel}
                 </button>
-                <button 
-                  type="submit" 
-                  className="btn btn-primary"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting 
-                    ? (language === "ar" ? "جاري الإرسال..." : "Submitting...")
-                    : content[language].cart.form.submitOrder
-                  }
+                <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+                  {isSubmitting
+                    ? language === 'ar'
+                      ? 'جاري الإرسال...'
+                      : 'Submitting...'
+                    : content[language].cart.form.submitOrder}
                 </button>
               </div>
             </form>
@@ -618,19 +563,19 @@ export default function Cart() {
       <SimpleOrderConfirmation
         isVisible={showOrderConfirmation}
         onClose={() => {
-          console.log('Closing order confirmation');
-          setShowOrderConfirmation(false);
-          setOrderJustSubmitted(false);
-          setConfirmedOrderData(null);
+          console.log('Closing order confirmation')
+          setShowOrderConfirmation(false)
+          setOrderJustSubmitted(false)
+          setConfirmedOrderData(null)
           // Clear cart when modal is closed with small delay
           setTimeout(() => {
-            clearCart();
-          }, 300);
+            clearCart()
+          }, 300)
         }}
         language={language}
         customerName={confirmedCustomerName}
         orderData={confirmedOrderData}
       />
     </div>
-  );
+  )
 }

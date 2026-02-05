@@ -1,0 +1,114 @@
+.articles {
+  padding: 10rem 0;
+  background: #ffffff;
+  overflow: visible;
+  /* Needed for the magnetic tilt to not get cut off */
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 3.5rem;
+  color: #111;
+  margin-bottom: 6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.articlesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  perspective: 2000px;
+  /* Stronger perspective for the magnetic tilt */
+}
+
+.articleCard {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 32px;
+  padding: 3rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s ease;
+  transform-style: preserve-3d;
+  /* Required for 3D effect */
+}
+
+.articleCard:hover {
+  border-color: var(--primary-color);
+}
+
+.cardContent {
+  transform: translateZ(20px);
+  /* Makes content feel like it's floating above the card */
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 1.5rem 0;
+  line-height: 1.2;
+}
+
+.excerpt {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.footerRow {
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.link {
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.link:hover .iconContainer {
+  background-color: var(--primary-color);
+  transform: translateX(4px);
+}
+
+/* RTL Adjustments */
+[dir="rtl"] .link:hover .iconContainer {
+  transform: translateX(-4px);
+}
+
+/* Response for Tablet/Mobile */
+@media (max-width: 1024px) {
+  .articlesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .articlesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .articleCard {
+    padding: 2rem;
+  }
+}

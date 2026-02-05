@@ -1,0 +1,156 @@
+.keyIngredients {
+  padding: 120px 0;
+  background: #0a0a0b;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Digital Grid Background */
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(224, 60, 49, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224, 60, 49, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.title {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  margin-bottom: 80px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.ingredientsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ingredientItem {
+  background: rgba(20, 20, 22, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 50px 40px;
+  border-radius: 4px;
+  /* Tech cards look better with sharper corners */
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.ingredientItem:hover {
+  border-color: #E03C31;
+}
+
+/* Electronic Corner Accents */
+.cornerTL,
+.cornerBR {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #E03C31;
+}
+
+.cornerTL {
+  top: 10px;
+  left: 10px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.cornerBR {
+  bottom: 10px;
+  right: 10px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* The Scanning Line */
+.scanLine {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #E03C31, transparent);
+  box-shadow: 0 0 15px #E03C31;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Neon Glow Follower */
+.shimmer {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(224, 60, 49, 0.2) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+
+.serialNumber {
+  font-family: monospace;
+  color: #E03C31;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.cardHeader h3 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  letter-spacing: -0.5px;
+}
+
+.statusText {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #00ffcc;
+  /* Tech-cyan status text */
+  opacity: 0.8;
+}
+
+.benefitsList {
+  list-style: none;
+  padding: 0;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.benefitsList li {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.binary {
+  width: 4px;
+  height: 4px;
+  background: #E03C31;
+  box-shadow: 0 0 5px #E03C31;
+}
+
+@media (max-width: 768px) {
+  .ingredientsGrid {
+    padding: 0 15px;
+  }
+
+  .ingredientItem {
+    padding: 40px 25px;
+  }
+}

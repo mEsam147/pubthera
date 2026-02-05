@@ -1,0 +1,951 @@
+/* 1. Root & Base Variables */
+.headerWrapper {
+  --primary: #E03C31;
+  --dark: #121212;
+  --white: #ffffff;
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-dark: rgba(245, 245, 247, 0.7);
+}
+
+/* GSAP Guard: Prevents flicker before animation starts */
+.promoBanner,
+.header {
+  visibility: hidden;
+}
+
+/* 2. Promo Banner */
+.promoBanner {
+  background: linear-gradient(135deg, var(--primary), #FF6B6B);
+  color: white;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 40px;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(224, 60, 49, 0.2);
+}
+
+.promoContent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.promoText {
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.promoLink {
+  background: white;
+  color: var(--primary);
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.promoLink:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
+}
+
+/* 3. Main Header */
+.headerWrapper {
+  position: relative;
+}
+.header {
+  background: white;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  position: fixed;
+  top: 40px;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: background-color 0.4s ease, padding 0.4s ease;
+}
+
+/* Scroll Progress Bar */
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 10;
+}
+
+.rtl .progressBar {
+  transform-origin: right;
+}
+
+/* 4. Navigation & Logo */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brandName {
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.pub {
+  color: var(--dark);
+}
+
+.thera {
+  color: var(--primary);
+}
+
+.slogan {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-top: -4px;
+  opacity: 0.8;
+}
+
+.accent {
+  color: var(--primary);
+}
+
+.navMenu {
+  display: flex;
+  gap: 35px;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform: translateX(-50%);
+}
+
+.navLink:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+/* 5. Header Actions (Icons) */
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actionIconBtn,
+.langSwitch,
+.menuToggle {
+  background: var(--glass-dark);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--dark);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  text-decoration: none;
+}
+
+.actionIconBtn:hover,
+.langSwitch:hover,
+.langActive {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+}
+
+.iconWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cartBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--primary);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+.langText {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* 6. Language Dropdown */
+.langContainer {
+  position: relative;
+}
+
+.langDropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: 8px;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.95);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1001;
+}
+
+.showLang {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.langOption {
+  background: transparent;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dark);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.langOption:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.activeOption {
+  color: var(--primary);
+  background: rgba(224, 60, 49, 0.05);
+}
+
+/* 7. Mobile Menu Button (Hamburger) */
+.hamburgerBox {
+  width: 20px;
+  height: 14px;
+  position: relative;
+}
+
+.hamburgerInner,
+.hamburgerInner::before,
+.hamburgerInner::after {
+  width: 20px;
+  height: 2px;
+  background-color: currentColor;
+  position: absolute;
+  border-radius: 4px;
+  transition: transform 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+.hamburgerInner {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hamburgerInner::before {
+  content: '';
+  top: -6px;
+}
+
+.hamburgerInner::after {
+  content: '';
+  bottom: 6px;
+}
+
+/* Animation to X */
+.btnActive .hamburgerInner {
+  background-color: transparent;
+}
+
+.btnActive .hamburgerInner::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.btnActive .hamburgerInner::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* 8. Mobile Sidebar & Overlay */
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s;
+  z-index: 1999;
+}
+
+.overlayVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobileSidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(15px);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+}
+
+.sidebarOpen {
+  transform: translateX(-100%);
+}
+
+.mobileNavLinks a {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--dark);
+  text-decoration: none;
+  margin: 15px 0;
+  transition: 0.3s;
+}
+
+.mobileNavLinks a:hover {
+  color: var(--primary);
+  transform: scale(1.1);
+}
+
+/* 9. Responsiveness & RTL */
+@media (max-width: 992px) {
+  .navMenu {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+}
+
+@media (min-width: 993px) {
+  .menuToggle {
+    display: none;
+  }
+}
+
+.rtl {
+  direction: rtl;
+}
+
+.rtl .mobileSidebar {
+  right: auto;
+  left: -100%;
+}
+
+.rtl .sidebarOpen {
+  transform: translateX(100%);
+}
+
+.rtl .cartBadge {
+  right: auto;
+  left: -8px;
+}
+
+.rtl .langDropdown {
+  right: auto;
+  left: 0;
+}
+
+.rtl .langOption {
+  text-align: right;
+}
+
+/* --- Active Link Styles --- */
+
+/* Desktop Active Link */
+.activeLink {
+  color: var(--primary) !important;
+}
+
+/* Force the underline to be visible for the active link */
+.activeLink::after {
+  width: 100% !important;
+}
+
+/* Mobile Active Link */
+.activeMobileLink {
+  color: var(--primary) !important;
+  transform: scale(1.1);
+  padding-inline-start: 10px;
+  border-inline-start: 4px solid var(--primary);
+}
+
+/* Optional: Subtle pulse for the active link */
+@keyframes activePulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.activeLink {
+  animation: activePulse 2s infinite ease-in-out;
+}
+
+
+/* --- 8. Mobile Sidebar & Overlay --- */
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  /* Darker for better contrast */
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s;
+  z-index: 1999;
+}
+
+.overlayVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobileSidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  /* Wider on small screens */
+  max-width: 500px;
+  height: 100vh;
+  background: white;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 40px;
+  /* Better spacing for the top */
+  transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.2);
+}
+
+.sidebarOpen {
+  transform: translateX(-100%);
+}
+
+/* RTL Support for Sidebar */
+.rtl .mobileSidebar {
+  right: auto;
+  left: -100%;
+}
+
+.rtl .sidebarOpen {
+  transform: translateX(100%);
+}
+
+/* Modernized Mobile Links */
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.mobileNavLinks a {
+  font-size: 1.5rem;
+  /* Slightly smaller for better fit */
+  font-weight: 800;
+  color: var(--dark);
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Arrow indicator for links (optional) */
+.mobileNavLinks a::after {
+  content: '→';
+  font-size: 1.2rem;
+  opacity: 0.3;
+  transition: 0.3s;
+}
+
+.rtl .mobileNavLinks a::after {
+  content: '←';
+}
+
+.mobileNavLinks a:hover,
+.activeMobileLink {
+  color: var(--primary) !important;
+  padding-left: 10px;
+  /* Slide effect */
+}
+
+/* 9. Small Device Specific Refinements */
+@media (max-width: 480px) {
+  .logo {
+    transform: scale(0.85);
+    /* Prevent logo crowding */
+    transform-origin: left;
+  }
+
+  .rtl .logo {
+    transform-origin: right;
+  }
+
+  .promoText {
+    font-size: 0.75rem;
+    /* Smaller banner text */
+  }
+
+  .headerActions {
+    gap: 8px;
+    /* Tighter gap for smaller screens */
+  }
+
+  .actionIconBtn,
+  .langSwitch,
+  .menuToggle {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+
+.mobileHeader {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  /* Places icon on the right */
+  padding-bottom: 20px;
+}
+
+.rtl .mobileHeader {
+  justify-content: flex-start;
+  /* Places icon on the left for Arabic */
+}
+
+.closeBtn {
+  background: var(--glass-dark);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--dark);
+  transition: all 0.3s ease;
+}
+
+.closeBtn:hover {
+  background: var(--primary);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.mobileFooter {
+  margin-top: auto;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 25px;
+  width: 100%;
+}
+
+.followText {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 20px;
+}
+
+.socialIcon {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--dark);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.socialIcon:hover {
+  color: var(--primary);
+}
+
+/* --- Shadcn Bottom Drawer --- */
+.mobileDrawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: white;
+  z-index: 2100;
+  border-top-left-radius: 32px;
+  /* Very rounded corners */
+  border-top-right-radius: 32px;
+  padding: 0 24px 34px;
+  /* extra bottom padding for home indicator */
+  transform: translateY(105%);
+  /* Start hidden below */
+  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerOpen {
+  transform: translateY(0);
+}
+
+
+/* Handle indicator */
+
+.drawerHandleWrapper {
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawerHandle {
+  width: 40px;
+  height: 5px;
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+
+/* Header inside drawer */
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 20px;
+}
+
+.drawerCloseX {
+  background: #f4f4f5;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #71717a;
+}
+
+/* Nav Links */
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawerLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 16px;
+  background: #f9fafb;
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+}
+
+.drawerLink svg {
+  opacity: 0.3;
+  transition: transform 0.2s;
+}
+
+.activeDrawerLink {
+  background: rgba(224, 60, 49, 0.05);
+  color: var(--primary);
+}
+
+.activeDrawerLink svg {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.rtl .activeDrawerLink svg {
+  transform: translateX(-4px) rotate(180deg);
+}
+
+/* Footer */
+.drawerFooter {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #f4f4f5;
+}
+
+.footerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.primaryActionBtn {
+  width: 100%;
+  padding: 16px;
+  background: var(--dark);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* Overlay dark/blur */
+.mobileOverlay {
+  position: fixed;
+  height: 100vh;
+
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 2050;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.overlayVisible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.langWrapper {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.segmentedControl {
+  --segment-width: 45px;
+  --segment-height: 34px;
+  position: relative;
+  display: flex;
+  background: rgba(0, 0, 0, 0.05);
+  /* Light grey track */
+  backdrop-filter: blur(10px);
+  padding: 3px;
+  border-radius: 20px;
+  width: calc(var(--segment-width) * 2 + 6px);
+  height: calc(var(--segment-height) + 6px);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.langBtn {
+  position: relative;
+  z-index: 2;
+  width: var(--segment-width);
+  height: var(--segment-height);
+  border: none;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #f4f4f7;
+  /* Muted color for inactive */
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activeLang {
+  color: var(--dark) !important;
+}
+
+/* The Sliding Background */
+.glider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: var(--segment-width);
+  height: var(--segment-height);
+  background: var(--dark);
+  /* Or var(--primary) if you want it red */
+  border-radius: 18px;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Logic for the slider position */
+.gliderLeft {
+  transform: translateX(0);
+}
+
+.gliderRight {
+  transform: translateX(var(--segment-width));
+}
+
+/* Hover Effect for the whole pill */
+.segmentedControl:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile Tweak: Make it slightly larger for better touch */
+@media (max-width: 768px) {
+  .segmentedControl {
+    --segment-width: 50px;
+    --segment-height: 38px;
+  }
+}
+
+
+.langWrapper {
+  display: flex;
+  align-items: center;
+  margin: 0 8px;
+}
+
+.segmentedControl {
+  --pill-width: 44px;
+  --pill-height: 32px;
+  position: relative;
+  display: flex;
+  background: rgba(0, 0, 0, 0.05);
+  /* Subtle track */
+  padding: 2px;
+  border-radius: 100px;
+  /* Fully pill-shaped */
+  width: calc(var(--pill-width) * 2 + 4px);
+  height: calc(var(--pill-height) + 4px);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+  user-select: none;
+}
+
+.langBtn {
+  position: relative;
+  z-index: 2;
+  width: var(--pill-width);
+  height: var(--pill-height);
+  border: none;
+  background: transparent;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #a1a1aa;
+  /* Muted for inactive state */
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.5px;
+}
+
+.activeLangText {
+  color: white !important;
+  /* Text color when active */
+}
+
+/* The Sliding Background */
+.glider {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: var(--pill-width);
+  height: var(--pill-height);
+  background: var(--dark);
+  /* Use your --primary red here if preferred */
+  border-radius: 100px;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  /* Bouncy feel */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Logic for slider movement */
+.gliderLeft {
+  transform: translateX(0);
+}
+
+.gliderRight {
+  transform: translateX(var(--pill-width));
+}
+
+/* Dark mode adjustment (if applicable) */
+.segmentedControl:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+

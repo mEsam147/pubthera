@@ -1,0 +1,119 @@
+.visionMission {
+  background-color: var(--secondary-color);
+  /* يبدأ باللون الثانوي */
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  transition: background-color 0.8s ease;
+  /* transition احتياطية */
+}
+
+.stickyStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.vmCard {
+  position: absolute;
+  width: 100%;
+  max-width: 900px;
+  height: 450px;
+  border-radius: 40px;
+  padding: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+}
+
+/* Different gradients for Vision and Mission */
+.vision {
+  background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%);
+  z-index: 1;
+}
+
+.mission {
+  background: linear-gradient(135deg, #E03C31 0%, #FF6B6B 100%);
+  z-index: 2;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 600px;
+}
+
+.tag {
+  display: block;
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+  color: #fff;
+}
+
+.vmCard h2 {
+  color: #ffffff;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+/* The Animated Line */
+.line {
+  width: 60px;
+  height: 4px;
+  background: #fff;
+  margin: 2rem auto;
+  border-radius: 10px;
+  opacity: 0.3;
+}
+
+.vision .line {
+  background: #E03C31;
+  opacity: 1;
+}
+
+.vmCard p {
+  color: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* Glowing Aura Effect */
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  z-index: 1;
+}
+
+.mission .glow {
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.1) 0%, transparent 70%);
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+  .vmCard {
+    height: 550px;
+    padding: 2.5rem;
+    border-radius: 30px;
+  }
+}

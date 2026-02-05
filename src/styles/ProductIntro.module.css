@@ -1,0 +1,345 @@
+.productIntro {
+  height: 120vh;
+  /* ارتفاع كبير للسماح بالتثبيت */
+  padding: 50px 0;
+  background: var(--secondary-color);
+  transition: background-color 0.8s ease;
+}
+
+.stickyWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.reversed {
+  flex-direction: row-reverse;
+}
+
+.imageCard {
+  position: relative;
+  flex: 1;
+  max-width: 550px;
+  height: 850px;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+
+.mainImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* Overlay Styling */
+.infoOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  transform: translateY(100%);
+  /* مختفي للأسفل */
+  opacity: 0;
+  z-index: 2;
+}
+
+.overlayContent {
+  width: 100%;
+}
+
+.overlayTitle {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fffbfb;
+  margin-bottom: 15px;
+}
+
+.overlayDesc {
+  color: #ededed;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.overlayBenefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.tag {
+  background: rgba(156, 131, 130, 0.076);
+  color: #E03C31;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.overlayFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 20px;
+}
+
+.overlayPrice {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #E03C31;
+}
+
+.overlayBtn {
+  background: #1a1a1a;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 15px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.sideText {
+  flex: 0.8;
+}
+
+.mainTitle {
+  font-size: 4rem;
+  font-weight: 900;
+  opacity: 0.1;
+  /* نص باهت خلفي يعطي طابع تصميم عصري */
+  line-height: 0.9;
+}
+
+.scrollHint {
+  display: block;
+  font-weight: 800;
+  color: #E03C31;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+  .productIntro {
+    height: auto;
+  transition: background-color 0.8s ease;
+  }
+
+  .stickyWrapper {
+    flex-direction: column;
+  }
+
+  .infoOverlay {
+    transform: translateY(0);
+    opacity: 1;
+    position: relative;
+  }
+}
+
+
+.productIntro {
+  height: 120vh;
+  /* Increased for longer sticky feeling */
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+  transition: background-color 0.8s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: sticky;
+  top: 5vh;
+}
+
+.stickyWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Center the card as it expands */
+  gap: 60px;
+  position: relative;
+  width: 100%;
+}
+
+.reversed {
+  flex-direction: row-reverse;
+}
+
+.imageCard {
+  position: relative;
+  width: 600px;
+  /* Starting width */
+  height: 100vh;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  background: #000;
+}
+
+.mainImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Info Overlay - Glassmorphism UI */
+.infoOverlay {
+  height: auto;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 60px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, transparent);
+  color: white;
+  transform: translateY(50px);
+  opacity: 0;
+  z-index: 2;
+}
+
+.meta {
+  margin-bottom: 20px;
+}
+
+.categoryBadge {
+  color: #E03C31;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+}
+
+.overlayTitle {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+  margin-top: 10px;
+  line-height: 1;
+}
+
+.overlayDesc {
+  font-size: 1.1rem;
+  max-width: 600px;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+.overlayBenefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+.overlayFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.priceLabel {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  margin-bottom: 5px;
+}
+
+.overlayPrice {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.overlayBtn {
+  background: #E03C31;
+  color: white;
+  padding: 20px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 800;
+  transition: transform 0.3s ease;
+}
+
+.overlayBtn:hover {
+  transform: scale(1.05);
+}
+
+/* Side Text */
+.sideText {
+  width: 400px;
+  pointer-events: none;
+}
+
+.mainTitle {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #3e3131;
+  letter-spacing: -3px;
+  line-height: 0.85;
+  opacity: 1;
+}
+
+.scrollHint {
+  font-weight: 800;
+  color: #2e0906;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .productIntro {
+    height: auto;
+    padding: 60px 20px;
+  }
+
+  .container {
+    position: relative;
+    top: 0;
+    padding: 0;
+  }
+
+  .imageCard {
+    width: 100% !important;
+    height: 500px;
+    border-radius: 20px;
+  }
+
+  .infoOverlay {
+    opacity: 1;
+    transform: none;
+    padding: 20px;
+    background: #3e131368;
+  }
+
+  .sideText {
+    display: none;
+  }
+}

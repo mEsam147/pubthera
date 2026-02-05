@@ -1,16 +1,25 @@
-"use client";
+'use client'
 
-import Image from "next/image";
-import styles from "./about.module.css";
-import { useLanguage } from "../contexts/LanguageContext";
+import Image from 'next/image'
+import styles from './about.module.css'
+import { useLanguage } from '../contexts/LanguageContext'
+import AboutSection from '@/components/AboutSection'
+import HeroSection from '@/components/about/hero'
+import OverviewSection from '@/components/about/OverviewSection'
+import VisionMission from '@/components/about/VisionMission'
+import CoreValues from '@/components/about/CoreValues'
+import ProductCategories from '@/components/ProductCategories'
+import KeyIngredients from '@/components/KeyIngredients'
+import AboutProducts from '@/components/about/AboutProducts'
+import ValuesSection from '@/components/about/ValuesSection'
 
 export default function About() {
-  const { language, content } = useLanguage();
+  const { language, content } = useLanguage()
 
   return (
     <>
       {/* Hero Section */}
-      <section
+      {/* <section
         className={styles.hero}
         style={{ paddingTop: "4rem", minHeight: "20vh" }}
       >
@@ -20,10 +29,14 @@ export default function About() {
             <p>{content[language].about.hero.subtitle}</p>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <HeroSection />
+
+      <OverviewSection />
 
       {/* Company Overview Section */}
-      <section className={styles.overview}>
+      {/* <section className={styles.overview}>
         <div className="container">
           <div className={styles.overviewContent}>
             <h2>{content[language].about.overview.title}</h2>
@@ -44,7 +57,7 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Our Story Section */}
       {/* <section className={styles.story}>
@@ -60,7 +73,7 @@ export default function About() {
       </section> */}
 
       {/* Vision & Mission Section */}
-      <section className={styles.visionMission}>
+      {/* <section className={styles.visionMission}>
         <div className="container">
           <div className={styles.vmGrid}>
             <div className={styles.vmItem}>
@@ -73,10 +86,12 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <VisionMission />
 
       {/* Core Values Section */}
-      <section className={styles.coreValues}>
+      {/* <section className={styles.coreValues}>
         <div className="container">
           <h2>{content[language].about.coreValues.title}</h2>
           <div className={styles.valuesGrid}>
@@ -87,10 +102,15 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <CoreValues />
 
       {/* Product Categories Section */}
-      <section className={styles.categories}>
+
+      <ProductCategories />
+
+      {/* <section className={styles.categories}>
         <div className="container">
           <h2>{content[language].about.categories.title}</h2>
           <div className={styles.categoryGrid}>
@@ -98,30 +118,27 @@ export default function About() {
               <div className={styles.categoryIcon}>🏥</div>
               <h3>{content[language].home.sections.healthcare.title}</h3>
               <ul className={styles.categoryList}>
-                {content[language].home.sections.healthcare.content.map(
-                  (item, index) => (
-                    <li key={index}>{item}</li>
-                  )
-                )}
+                {content[language].home.sections.healthcare.content.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
               </ul>
             </div>
             <div className={styles.categoryItem}>
               <div className={styles.categoryIcon}>🧴</div>
               <h3>{content[language].home.sections.skincare.title}</h3>
               <ul className={styles.categoryList}>
-                {content[language].home.sections.skincare.content.map(
-                  (item, index) => (
-                    <li key={index}>{item}</li>
-                  )
-                )}
+                {content[language].home.sections.skincare.content.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
               </ul>
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Key Ingredients Section */}
-      <section className={styles.keyIngredients}>
+
+      {/* <section className={styles.keyIngredients}>
         <div className="container">
           <h2>{content[language].about.keyIngredients.title}</h2>
           <div className={styles.ingredientsGrid}>
@@ -141,19 +158,19 @@ export default function About() {
             <div className={styles.ingredientItem}>
               <h3>{content[language].home.ingredients.ceramides.title}</h3>
               <ul className={styles.benefitsList}>
-                {content[language].home.ingredients.ceramides.benefits.map(
-                  (benefit, index) => (
-                    <li key={index}>{benefit}</li>
-                  )
-                )}
+                {content[language].home.ingredients.ceramides.benefits.map((benefit, index) => (
+                  <li key={index}>{benefit}</li>
+                ))}
               </ul>
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <KeyIngredients />
 
       {/* Our Products Section */}
-      <section className={styles.products}>
+      {/* <section className={styles.products}>
         <div className="container">
           <h2>{content[language].about.products.title}</h2>
           <div className={styles.productsGrid}>
@@ -163,7 +180,7 @@ export default function About() {
                 alt="Prickly Pear - Body Lotion"
                 width={250}
                 height={300}
-                style={{ borderRadius: "8px", objectFit: "cover" }}
+                style={{ borderRadius: '8px', objectFit: 'cover' }}
               />
               <h3>{content[language].about.products.cleanser.title}</h3>
               <p>{content[language].about.products.cleanser.description}</p>
@@ -174,7 +191,7 @@ export default function About() {
                 alt="Prickly Pear - Facial Moisturizer For Oily Skin"
                 width={250}
                 height={300}
-                style={{ borderRadius: "8px", objectFit: "cover" }}
+                style={{ borderRadius: '8px', objectFit: 'cover' }}
               />
               <h3>{content[language].about.products.serum.title}</h3>
               <p>{content[language].about.products.serum.description}</p>
@@ -185,39 +202,20 @@ export default function About() {
                 alt="Prickly Pear - Facial Moisturizer For Dry Skin"
                 width={250}
                 height={300}
-                style={{ borderRadius: "8px", objectFit: "cover" }}
+                style={{ borderRadius: '8px', objectFit: 'cover' }}
               />
               <h3>{content[language].about.products.moisturizer.title}</h3>
               <p>{content[language].about.products.moisturizer.description}</p>
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <AboutProducts />
 
       {/* Values Section */}
-      <section className={styles.values}>
-        <div className="container">
-          <h2>{content[language].about.values.title}</h2>
-          <div className={styles.valuesGrid}>
-            <div className={styles.valueItem}>
-              <h3>{content[language].about.values.quality.title}</h3>
-              <p>{content[language].about.values.quality.description}</p>
-            </div>
-            <div className={styles.valueItem}>
-              <h3>{content[language].about.values.excellence.title}</h3>
-              <p>{content[language].about.values.excellence.description}</p>
-            </div>
-            <div className={styles.valueItem}>
-              <h3>{content[language].about.values.care.title}</h3>
-              <p>{content[language].about.values.care.description}</p>
-            </div>
-            <div className={styles.valueItem}>
-              <h3>{content[language].about.values.innovation.title}</h3>
-              <p>{content[language].about.values.innovation.description}</p>
-            </div>
-          </div>
-        </div>
-      </section>
+
+      <ValuesSection />
     </>
-  );
+  )
 }

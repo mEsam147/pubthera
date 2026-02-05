@@ -2,6 +2,7 @@
   min-height: 100vh;
   font-family: var(--font-geist-sans);
   margin: 0;
+  z-index: 1000;
   padding: 0;
   padding-top: 10rem;
   width: 100%;
@@ -1299,6 +1300,7 @@
 }
 
 /* Footer Styles */
+
 .footer {
   background: linear-gradient(135deg, var(--accent-color) 0%, #1a1a1a 100%);
   color: var(--white);
@@ -2369,7 +2371,7 @@
   .favoritesGrid {
     grid-template-columns: 1fr;
   }
-  
+
   .productShowcase {
     transform: none;
   }
