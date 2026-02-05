@@ -228,7 +228,7 @@
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 3px;
-  font-size: 0.8rem;
+  font-size: 0.6rem;
 }
 
 .overlayTitle {
@@ -239,7 +239,7 @@
 }
 
 .overlayDesc {
-  font-size: 1.1rem;
+  font-size: 0.8rem;
   max-width: 600px;
   opacity: 0.8;
   margin-bottom: 30px;
@@ -276,7 +276,7 @@
 }
 
 .overlayPrice {
-  font-size: 2.5rem;
+  font-size: 1.5rem;
   font-weight: 900;
   color: #fff;
 }
