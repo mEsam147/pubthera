@@ -585,25 +585,6 @@ const Header = () => {
           </div>
 
           {/* Footer with Social Links */}
-          <div className={styles.mobileFooter}>
-            <p className={styles.followText}>{isRTL ? 'تابعنا على:' : 'Follow us:'}</p>
-            <div className={styles.socialIcons}>
-              {socialItems.map((social) => {
-                const IconComponent = social.icon
-                return (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    className={styles.socialIcon}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <IconComponent size={20} />
-                  </a>
-                )
-              })}
-            </div>
-          </div>
         </aside>
       </header>
     </div>

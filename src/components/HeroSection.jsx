@@ -202,7 +202,8 @@ export default function HeroSection() {
         left: '50%',
         xPercent: -50,
         yPercent: -50,
-        scale: 0.6,
+        // scale: 0.6,
+        scale: isMobile ? 0.4 : 0.6,
         opacity: 0,
         zIndex: 100,
       })
@@ -216,15 +217,16 @@ export default function HeroSection() {
       // Luxury Entrance Sequence
       tl.to(productWrapperRef.current, {
         opacity: 1,
-        scale: 1.2,
+        scale: isMobile ? 1.1 : 1.2,
+        // scale: 1.2,
         duration: 1.5,
         ease: 'power4.out',
       })
         .to(productWrapperRef.current, {
           // Desktop: moves to side | Mobile: moves to top center
           left: isMobile ? '50%' : isRTL ? '25%' : '75%',
-          top: isMobile ? '30%' : '50%',
-          scale: isMobile ? 0.8 : 1,
+          top: isMobile ? '18%' : '50%',
+          scale: isMobile ? 1.8 : 1.2,
           duration: 2,
         })
         .to(bgRef.current, { clipPath: 'circle(150% at 50% 50%)', duration: 2 }, '-=2')
@@ -310,8 +312,8 @@ export default function HeroSection() {
           <Image
             src="/جاف/Dry 1.jpg"
             alt="Premium Product"
-            width={450}
-            height={550}
+            width={700}
+            height={700}
             className={styles.mainImg}
             priority
           />

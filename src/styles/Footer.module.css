@@ -380,3 +380,94 @@
     flex-direction: column;
   }
 }
+
+/* ... Keep your existing styles above ... */
+
+/* Modern Grid adjustment for responsiveness */
+@media (max-width: 1024px) {
+  .footerContent {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 60px 0 30px;
+  }
+
+  .footerContent {
+    grid-template-columns: 1fr;
+    /* Stack everything in one column */
+    gap: 0;
+    /* Let sections handle spacing */
+  }
+
+  .footerSection {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .brandSection {
+    border-bottom: none;
+    margin-bottom: 2rem;
+  }
+
+  .footerHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0 !important;
+    padding: 10px 0;
+    cursor: pointer;
+  }
+
+  .footerHeading::after {
+    display: none;
+    /* Hide animated underline on mobile to clean up UI */
+  }
+
+  /* Accordion Logic */
+  .footerLinks {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+    padding-top: 0;
+  }
+
+  .footerLinksOpen {
+    max-height: 300px;
+    /* Adjust based on content */
+    padding-top: 1.5rem;
+  }
+
+  /* Toggle Icon Animation */
+  .footerToggle {
+    display: block;
+    font-size: 1.5rem;
+    color: #E03C31;
+    transition: transform 0.3s ease;
+  }
+
+  .rotate {
+    transform: rotate(45deg);
+    /* Turns + into x */
+  }
+
+  .footerBottom {
+    margin-top: 40px;
+  }
+}
+
+/* Hide toggle icon on desktop */
+@media (min-width: 769px) {
+  .footerToggle {
+    display: none;
+  }
+
+  .footerLinks {
+    max-height: none !important;
+    /* Always show links on desktop */
+  }
+}

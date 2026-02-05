@@ -4,7 +4,7 @@
   margin: 0;
   z-index: 1000;
   padding: 0;
-  padding-top: 10rem;
+  /* padding-top: 10rem; */
   width: 100%;
   /* CSS Variables */
   --primary-color: #E03C31;
@@ -21,6 +21,19 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.clamp-text {
+  display: -webkit-box;
+  /* Use flexbox-like box model for WebKit */
+  -webkit-box-orient: vertical;
+  /* Vertical stacking of lines */
+  -webkit-line-clamp: 3;
+  /* Number of lines to show */
+  overflow: hidden;
+  /* Hide the rest */
+  text-overflow: ellipsis;
+  /* Show '...' at the end */
 }
 
 /* Promotional Banner */

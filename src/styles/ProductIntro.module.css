@@ -72,7 +72,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 30px;
+  /* margin-bottom: 30px; */
 }
 
 .tag {
@@ -84,7 +84,7 @@
   font-weight: 700;
 }
 
-.overlayFooter {
+.oFooterverlay {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -117,7 +117,7 @@
 }
 
 .mainTitle {
-  font-size: 4rem;
+  font-size: rem;
   font-weight: 900;
   opacity: 0.1;
   /* نص باهت خلفي يعطي طابع تصميم عصري */
@@ -228,7 +228,7 @@
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 3px;
-  font-size: 0.6rem;
+  font-size: 0.8rem;
 }
 
 .overlayTitle {
@@ -239,7 +239,7 @@
 }
 
 .overlayDesc {
-  font-size: 0.8rem;
+  font-size: 1.1rem;
   max-width: 600px;
   opacity: 0.8;
   margin-bottom: 30px;
@@ -249,7 +249,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 40px;
+  /* margin-bottom: 40px; */
 }
 
 .tag {
@@ -276,7 +276,7 @@
 }
 
 .overlayPrice {
-  font-size: 1.5rem;
+  font-size: 2.5rem;
   font-weight: 900;
   color: #fff;
 }
@@ -284,7 +284,7 @@
 .overlayBtn {
   background: #E03C31;
   color: white;
-  padding: 14px 40px;
+  padding: 20px 40px;
   border-radius: 50px;
   text-decoration: none;
   font-weight: 800;
@@ -333,7 +333,7 @@
 
   .imageCard {
     width: 100% !important;
-    height: 500px;
+    height: 800px;
     border-radius: 20px;
   }
 
@@ -347,4 +347,93 @@
   .sideText {
     display: none;
   }
+
+}
+
+
+/* Update these in your ProductIntro.module.css */
+
+@media (max-width: 900px) {
+  .productIntro {
+    height: auto;
+    padding: 40px 20px;
+    background: #fff;
+  }
+
+  .imageCard {
+    width: 100% !important;
+    height: 90vh;
+    /* Give it a strong presence */
+    border-radius: 25px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .infoOverlay {
+    transform: translateY(30px);
+    opacity: 0;
+    position: absolute;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 30%, transparent 100%);
+    padding: 25px;
+    display: flex;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+
+  /* When GSAP plays, we enable clicks */
+  .infoOverlay[style*="opacity: 1"] {
+    pointer-events: auto;
+  }
+
+  .mobileVisibleTitle {
+    display: block;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .overlayDesc {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .overlayFooter {
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+    @media (max-width: 500px) {
+
+
+      .oFooterverlay {
+         flex-direction: column;
+        }
+      .overlayBtn{
+        width: 100%;
+      }
+    }
+
+  .overlayBtn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+
+  .overlayPrice {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width:500px){
+  .tag {
+    width: 100%;
+    font-size: 12px;
+    }
+
+
+
+
 }
