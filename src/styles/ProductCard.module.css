@@ -74,6 +74,59 @@
   stroke: currentColor;
 }
 
+
+.iconButtonEye {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  /* Fixed width initially */
+  height: 44px;
+  background: #1a1a1a;
+  /* Dark sleek background */
+  color: #ffffff;
+  /* White icon/text */
+  border-radius: 50px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.buttonContent {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  transition: gap 0.4s ease;
+}
+
+.hoverText {
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+}
+
+/* --- HOVER STATE --- */
+
+
+.iconButtonEye:hover .buttonContent {
+  gap: 8px;
+  /* Adds space between icon and text */
+}
+
+
+/* Active State for click feel */
+.iconButtonEye:active {
+  transform: scale(0.95);
+}
+
+
 /* Product Info */
 .productInfo {
   padding: 1rem 1.25rem 1.25rem;
@@ -341,3 +394,5 @@
   justify-content: center;
   box-shadow: 0 10px 20px rgba(224, 60, 49, 0.3);
 }
+
+

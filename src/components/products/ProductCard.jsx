@@ -1,315 +1,3 @@
-// // // 'use client'
-// // // import Image from 'next/image'
-// // // import Link from 'next/link'
-// // // import styles from '../../styles/ProductCard.module.css'
-
-// // // export default function ProductCard({
-// // //   product,
-// // //   language,
-// // //   content,
-// // //   hoveredProduct,
-// // //   setHoveredProduct,
-// // //   onAddToCart,
-// // // }) {
-// // //   const handleAdd = (e) => {
-// // //     e.preventDefault()
-// // //     e.stopPropagation()
-// // //     const productData = {
-// // //       id: product.id,
-// // //       name: content[language].products.products[product.contentKey].name,
-// // //       price: product.price,
-// // //       image: product.image,
-// // //     }
-// // //     onAddToCart(productData)
-// // //   }
-
-// // //   return (
-// // //     <div key={product.id}>
-// // //       <Link href={`/product/${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-// // //         <div
-// // //           className={`${styles.productCard} ${styles[product.contentKey]}`}
-// // //           onMouseEnter={() => setHoveredProduct(product.id)}
-// // //           onMouseLeave={() => setHoveredProduct(null)}
-// // //         >
-// // //           <div className={styles.productImageWrapper}>
-// // //             <Image
-// // //               src={
-// // //                 hoveredProduct === product.id ? product.image : product.hoverImage || product.image
-// // //               }
-// // //               alt={content[language].products.products[product.contentKey].name}
-// // //               width={350}
-// // //               height={400}
-// // //               className={styles.productImage}
-// // //               priority
-// // //             />
-// // //             <div className={styles.productActions}>
-// // //               <button className={styles.iconButton} onClick={handleAdd}>
-// // //                 <svg
-// // //                   width="20"
-// // //                   height="20"
-// // //                   viewBox="0 0 24 24"
-// // //                   fill="none"
-// // //                   stroke="currentColor"
-// // //                   strokeWidth="2"
-// // //                 >
-// // //                   <circle cx="9" cy="21" r="1"></circle>
-// // //                   <circle cx="20" cy="21" r="1"></circle>
-// // //                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-// // //                 </svg>
-// // //               </button>
-// // //             </div>
-// // //           </div>
-// // //           <div className={styles.productInfo}>
-// // //             <h3 className={styles.productName}>
-// // //               {content[language].products.products[product.contentKey].name}
-// // //             </h3>
-// // //             <div className={styles.priceInfo}>
-// // //               <span className={styles.price}>{product.priceDisplay}</span>
-// // //             </div>
-// // //           </div>
-// // //         </div>
-// // //       </Link>
-// // //     </div>
-// // //   )
-// // // }
-
-// // 'use client'
-// // import { useRef } from 'react'
-// // import Image from 'next/image'
-// // import Link from 'next/link'
-// // import gsap from 'gsap'
-// // import styles from '../../styles/ProductCard.module.css'
-
-// // export default function ProductCard({
-// //   product,
-// //   language,
-// //   content,
-// //   hoveredProduct,
-// //   setHoveredProduct,
-// //   onAddToCart,
-// // }) {
-// //   const cardRef = useRef(null)
-// //   const flareRef = useRef(null)
-
-// //   const handleMouseMove = (e) => {
-// //     const card = cardRef.current
-// //     const flare = flareRef.current
-// //     const rect = card.getBoundingClientRect()
-
-// //     // حساب موقع الماوس داخل الكارت
-// //     const x = e.clientX - rect.left
-// //     const y = e.clientY - rect.top
-
-// //     // تحويل الموقع إلى نسب مئوية للميل (-10 إلى 10 درجات مثلاً)
-// //     const xRotation = ((y - rect.height / 2) / rect.height) * -15
-// //     const yRotation = ((x - rect.width / 2) / rect.width) * 15
-
-// //     gsap.to(card, {
-// //       rotateX: xRotation,
-// //       rotateY: yRotation,
-// //       duration: 0.5,
-// //       ease: 'power2.out',
-// //       transformPerspective: 1000,
-// //     })
-
-// //     // تحريك نقطة الضوء (Flare)
-// //     gsap.to(flare, {
-// //       left: `${x}px`,
-// //       top: `${y}px`,
-// //       opacity: 1,
-// //       duration: 0.2,
-// //     })
-// //   }
-
-// //   const handleMouseLeave = () => {
-// //     setHoveredProduct(null)
-// //     const card = cardRef.current
-// //     const flare = flareRef.current
-
-// //     // إعادة الكارت لوضعه الطبيعي
-// //     gsap.to(card, {
-// //       rotateX: 0,
-// //       rotateY: 0,
-// //       duration: 0.8,
-// //       ease: 'elastic.out(1, 0.5)',
-// //     })
-
-// //     // إخفاء الضوء
-// //     gsap.to(flare, { opacity: 0, duration: 0.5 })
-// //   }
-
-// //   return (
-// //     <div className={styles.cardContainer}>
-// //       <Link href={`/product/${product.id}`} style={{ textDecoration: 'none' }}>
-// //         <div
-// //           ref={cardRef}
-// //           className={`${styles.productCard}`}
-// //           onMouseMove={handleMouseMove}
-// //           onMouseEnter={() => setHoveredProduct(product.id)}
-// //           onMouseLeave={handleMouseLeave}
-// //         >
-// //           {/* طبقة الضوء (The Flare) */}
-// //           <div ref={flareRef} className={styles.flare}></div>
-
-// //           <div className={styles.productImageWrapper}>
-// //             <Image
-// //               src={
-// //                 hoveredProduct === product.id ? product.image : product.hoverImage || product.image
-// //               }
-// //               alt="Product"
-// //               width={350}
-// //               height={400}
-// //               className={styles.productImage}
-// //             />
-// //           </div>
-
-// //           <div className={styles.productInfo}>
-// //             <h3 className={styles.productName}>
-// //               {content[language].products.products[product.contentKey].name}
-// //             </h3>
-// //             <div className={styles.priceInfo}>
-// //               <span className={styles.price}>{product.priceDisplay}</span>
-// //             </div>
-// //           </div>
-// //         </div>
-// //       </Link>
-// //     </div>
-// //   )
-// // }
-
-// 'use client'
-// import { useRef } from 'react'
-// import Image from 'next/image'
-// import Link from 'next/link'
-// import gsap from 'gsap'
-// import styles from '../../styles/ProductCard.module.css'
-
-// export default function ProductCard({
-//   product,
-//   language,
-//   content,
-//   hoveredProduct,
-//   setHoveredProduct,
-//   onAddToCart,
-// }) {
-//   const cardRef = useRef(null)
-//   const flareRef = useRef(null)
-//   const imageRef = useRef(null)
-//   const buttonRef = useRef(null)
-
-//   const handleMouseMove = (e) => {
-//     const card = cardRef.current
-//     const flare = flareRef.current
-//     const rect = card.getBoundingClientRect()
-
-//     const x = e.clientX - rect.left
-//     const y = e.clientY - rect.top
-
-//     const xRotation = ((y - rect.height / 2) / rect.height) * -12 // زاوية ميل أنعم
-//     const yRotation = ((x - rect.width / 2) / rect.width) * 12
-
-//     gsap.to(card, {
-//       rotateX: xRotation,
-//       rotateY: yRotation,
-//       duration: 0.5,
-//       ease: 'power2.out',
-//     })
-
-//     gsap.to(flare, {
-//       left: `${x}px`,
-//       top: `${y}px`,
-//       opacity: 0.8,
-//       duration: 0.3,
-//     })
-//   }
-
-//   const handleMouseLeave = () => {
-//     setHoveredProduct(null)
-//     gsap.to(cardRef.current, {
-//       rotateX: 0,
-//       rotateY: 0,
-//       duration: 1,
-//       ease: 'elastic.out(1, 0.4)',
-//     })
-//     gsap.to(flareRef.current, { opacity: 0, duration: 0.5 })
-//   }
-
-//   const handleAdd = (e) => {
-//     e.preventDefault()
-//     e.stopPropagation()
-
-//     // أنيميشن زر السلة عند النقر
-//     const tl = gsap.timeline()
-//     tl.to(buttonRef.current, { scale: 0.8, duration: 0.1 })
-//       .to(buttonRef.current, { scale: 1.2, duration: 0.2, ease: 'back.out(3)' })
-//       .to(buttonRef.current, { scale: 1, duration: 0.1 })
-
-//     const productData = {
-//       id: product.id,
-//       name: content[language].products.products[product.contentKey].name,
-//       price: product.price,
-//       image: product.image,
-//     }
-//     onAddToCart(productData)
-//   }
-
-//   return (
-//     <div className={styles.cardContainer}>
-//       <Link href={`/product/${product.id}`} style={{ textDecoration: 'none' }}>
-//         <div
-//           ref={cardRef}
-//           className={styles.productCard}
-//           onMouseMove={handleMouseMove}
-//           onMouseEnter={() => setHoveredProduct(product.id)}
-//           onMouseLeave={handleMouseLeave}
-//         >
-//           <div ref={flareRef} className={styles.flare}></div>
-
-//           <div className={styles.productImageWrapper}>
-//             <Image
-//               ref={imageRef}
-//               src={
-//                 hoveredProduct === product.id ? product.image : product.hoverImage || product.image
-//               }
-//               alt="Product"
-//               width={350}
-//               height={400}
-//               className={styles.productImage}
-//             />
-
-//             {/* أزرار الأكشن تظهر فقط عند الهوفر بأنيميشن انسيابي */}
-//             <div className={styles.productActions}>
-//               <button ref={buttonRef} className={styles.iconButton} onClick={handleAdd}>
-//                 <svg
-//                   width="20"
-//                   height="20"
-//                   viewBox="0 0 24 24"
-//                   fill="none"
-//                   stroke="currentColor"
-//                   strokeWidth="2.5"
-//                 >
-//                   <circle cx="9" cy="21" r="1"></circle>
-//                   <circle cx="20" cy="21" r="1"></circle>
-//                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-//                 </svg>
-//               </button>
-//             </div>
-//           </div>
-
-//           <div className={styles.productInfo}>
-//             <h3 className={styles.productName}>
-//               {content[language].products.products[product.contentKey].name}
-//             </h3>
-//             <div className={styles.priceInfo}>
-//               <span className={styles.price}>{product.priceDisplay}</span>
-//             </div>
-//           </div>
-//         </div>
-//       </Link>
-//     </div>
-//   )
-// }
-
 'use client'
 import { useRef } from 'react'
 import Image from 'next/image'
@@ -411,10 +99,30 @@ export default function ProductCard({
             />
 
             <div className={styles.productActions}>
+              {/* Eye Icon Button (Navigate to Product) */}
+              <Link href={`/products/${product.id}`} className={styles.iconButtonEye}>
+                <div className={styles.buttonContent}>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+              </Link>
+
+              {/* Cart Icon Button (Existing) */}
               <button className={styles.iconButton} onClick={handleAdd}>
                 <svg
-                  width="24"
-                  height="24"
+                  width="22"
+                  height="22"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
